@@ -571,4 +571,80 @@ describe('Motor de diagnóstico combinatório', () => {
     expect(getBoletoScore(multiPlayed)).toBeGreaterThan(getBoletoScore(singlePlayed));
     expect(getBoletoScore(multiBeaten)).toBeGreaterThan(getBoletoScore(multiPlayed));
   });
+
+  it('escala o peso da franquia proporcionalmente aos títulos marcados e conta platinas de sequências sem duplicar o pai', () => {
+    const getPilotoScore = (res: ReturnType<typeof evaluateLaudo>) =>
+      res.archetypeScores.find((a) => a.archetype.id === 'piloto-de-sofa')?.score ?? 0;
+
+    // Burnout possui 5 sub-entradas: platinar 1/5 deve valer exatamente 1/5 de platinar 5/5 (ou marcar o pai direto)
+    const oneOfFive = evaluateLaudo(
+      { burnout: 'completed' },
+      'Teste Proporcional',
+      { 'burnout:b3': 'completed' },
+    );
+    const fiveOfFive = evaluateLaudo(
+      { burnout: 'completed' },
+      'Teste Proporcional',
+      {
+        'burnout:b1': 'completed',
+        'burnout:b2': 'completed',
+        'burnout:b3': 'completed',
+        'burnout:revenge': 'completed',
+        'burnout:paradise': 'completed',
+      },
+    );
+    const parentDirect = evaluateLaudo({ burnout: 'completed' }, 'Teste Proporcional');
+
+    expect(getPilotoScore(fiveOfFive)).toBeCloseTo(getPilotoScore(oneOfFive) * 5, 1);
+    expect(getPilotoScore(fiveOfFive)).toBeCloseTo(getPilotoScore(parentDirect), 1);
+
+    // 9 platinas individuais distribuídas em 3 franquias pai em 'completed' NÃO devem duplicar para 12
+    const nineSubPlatinums = evaluateLaudo(
+      {
+        'dark-souls': 'completed',
+        'resident-evil': 'completed',
+        burnout: 'completed',
+      },
+      'Quase Escravo',
+      {
+        'dark-souls:ds1': 'completed',
+        'dark-souls:ds2': 'completed',
+        'dark-souls:ds3': 'completed',
+        'resident-evil:re1': 'completed',
+        'resident-evil:re2': 'completed',
+        'resident-evil:re4': 'completed',
+        'burnout:b1': 'completed',
+        'burnout:b2': 'completed',
+        'burnout:b3': 'completed',
+      },
+    );
+    expect(
+      nineSubPlatinums.unlockedCombos.some((c) => c.title === 'Escravo de troféu digital'),
+    ).toBe(false);
+
+    // A 10ª platina individual dentro das mesmas 3 franquias desbloqueia 'Escravo de troféu digital'
+    const tenSubPlatinums = evaluateLaudo(
+      {
+        'dark-souls': 'completed',
+        'resident-evil': 'completed',
+        burnout: 'completed',
+      },
+      'Escravo Confirmado',
+      {
+        'dark-souls:ds1': 'completed',
+        'dark-souls:ds2': 'completed',
+        'dark-souls:ds3': 'completed',
+        'resident-evil:re1': 'completed',
+        'resident-evil:re2': 'completed',
+        'resident-evil:re4': 'completed',
+        'burnout:b1': 'completed',
+        'burnout:b2': 'completed',
+        'burnout:b3': 'completed',
+        'burnout:paradise': 'completed',
+      },
+    );
+    expect(
+      tenSubPlatinums.unlockedCombos.some((c) => c.title === 'Escravo de troféu digital'),
+    ).toBe(true);
+  });
 });

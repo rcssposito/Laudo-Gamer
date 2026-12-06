@@ -92,6 +92,7 @@ function getAttributeSeverityTag(key: AttributeKey, score: number): string {
 function computeAttributes(
   touchedEntries: Array<{ game: GameEntry; state: GameState; weight: number }>,
   counts: LaudoResult['counts'],
+  effectiveCompleted: number,
 ): AttributeScore[] {
   if (touchedEntries.length === 0) {
     return ATTRIBUTE_META.map((meta) => {
@@ -126,10 +127,10 @@ function computeAttributes(
   }
 
   // Behavioral modifiers from 4-state completion habits
-  raw.masoquismo += counts.completed * 3.5;
-  raw.validacao += counts.completed * 4.5 + counts.beaten * 1.2;
-  raw.socializacao -= counts.completed * 2.2;
-  raw.protagonista += counts.beaten * 1.4 + counts.completed * 2.4;
+  raw.masoquismo += effectiveCompleted * 3.5;
+  raw.validacao += effectiveCompleted * 4.5 + counts.beaten * 1.2;
+  raw.socializacao -= effectiveCompleted * 2.2;
+  raw.protagonista += counts.beaten * 1.4 + effectiveCompleted * 2.4;
 
   const scaleDenom = 28 + totalWeight * 0.42;
   const invDenom = 24 + totalWeight * 0.48;
@@ -164,6 +165,7 @@ function computeArchetypes(
   touchedEntries: Array<{ game: GameEntry; state: GameState; weight: number }>,
   counts: LaudoResult['counts'],
   subSelections: Record<string, GameState>,
+  effectiveCompleted: number,
 ): Array<{ archetype: ArchetypeDefinition; score: number }> {
   const rawScores: Record<ArchetypeId, number> = {
     'masoquista-gourmet': 0,
@@ -234,8 +236,8 @@ function computeArchetypes(
     }
 
     // Extra affinity for 100% completionists in masoquismo/validacao archetypes
-    if (counts.completed >= 5) {
-      scores['masoquista-gourmet'] += counts.completed * 0.55;
+    if (effectiveCompleted >= 5) {
+      scores['masoquista-gourmet'] += Math.min(25, effectiveCompleted) * 0.55;
     }
   }
 
@@ -422,37 +424,51 @@ export function evaluateLaudo(
   }
 
   const touchedEntries: Array<{ game: GameEntry; state: GameState; weight: number }> = [];
+  let effectiveCompleted = 0;
 
   for (const game of GAMES) {
     const state: GameState = selections[game.id] ?? 'unplayed';
     counts[state] += 1;
     if (state !== 'unplayed') {
       const gameSubs = SUB_ENTRIES_BY_GAME[game.id];
-      let extraSubWeight = 0;
+      let weight = STATE_WEIGHTS[state];
+
       if (gameSubs && gameSubs.length > 0) {
         let markedSubs = 0;
         let subWeightSum = 0;
+        let completedSubs = 0;
         for (const sub of gameSubs) {
           const s = subSelections[sub.id];
           if (s && s !== 'unplayed') {
             markedSubs += 1;
             subWeightSum += STATE_WEIGHTS[s];
+            if (s === 'completed') {
+              completedSubs += 1;
+            }
           }
         }
-        if (markedSubs > 1) {
-          extraSubWeight = Math.min(2.4, (subWeightSum - STATE_WEIGHTS[state]) * 0.25);
+        if (markedSubs > 0) {
+          weight = subWeightSum / gameSubs.length;
         }
+        if (completedSubs > 0) {
+          effectiveCompleted += completedSubs;
+        } else if (state === 'completed') {
+          effectiveCompleted += 1;
+        }
+      } else if (state === 'completed') {
+        effectiveCompleted += 1;
       }
+
       touchedEntries.push({
         game,
         state,
-        weight: STATE_WEIGHTS[state] + Math.max(0, extraSubWeight),
+        weight,
       });
     }
   }
 
   const totalTouched = touchedEntries.length;
-  const attributes = computeAttributes(touchedEntries, counts);
+  const attributes = computeAttributes(touchedEntries, counts, effectiveCompleted);
   const attrMap = attributes.reduce(
     (acc, item) => {
       acc[item.key] = item.score;
@@ -461,7 +477,12 @@ export function evaluateLaudo(
     {} as Record<AttributeKey, number>,
   );
 
-  const archetypeScores = computeArchetypes(touchedEntries, counts, subSelections);
+  const archetypeScores = computeArchetypes(
+    touchedEntries,
+    counts,
+    subSelections,
+    effectiveCompleted,
+  );
   const primaryArchetype = archetypeScores[0].archetype;
   const secondaryCandidate = archetypeScores[1];
   const secondaryArchetype =

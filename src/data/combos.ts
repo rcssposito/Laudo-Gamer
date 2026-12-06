@@ -172,14 +172,27 @@ export const COMBOS: ComboRule[] = [
     id: 'escravo-de-trofeu',
     title: 'Escravo de troféu digital',
     description:
-      'Platinou/completou 100% em 10 ou mais franquias. Você não larga um jogo nem quando ele claramente já acabou.',
+      'Platinou/completou 100% em 10 ou mais jogos/franquias. Você não larga um jogo nem quando ele claramente já acabou.',
     severity: 'critico',
     referencedGameIds: [],
-    match: (sel) => {
-      const completed = Object.entries(sel)
-        .filter(([, state]) => state === 'completed')
-        .map(([id]) => id);
-      return completed.length >= 10 ? completed.slice(0, 5) : null;
+    match: (sel, allGames, subSel = {}) => {
+      const completedIds: string[] = [];
+      for (const game of allGames) {
+        const subs = SUB_ENTRIES_BY_GAME[game.id];
+        if (subs && subs.length > 0) {
+          const completedSubs = subs
+            .filter((sub) => subSel[sub.id] === 'completed')
+            .map((sub) => sub.id);
+          if (completedSubs.length > 0) {
+            completedIds.push(...completedSubs);
+            continue;
+          }
+        }
+        if (sel[game.id] === 'completed') {
+          completedIds.push(game.id);
+        }
+      }
+      return completedIds.length >= 10 ? completedIds.slice(0, 5) : null;
     },
   },
   {
