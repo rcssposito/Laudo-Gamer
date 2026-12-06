@@ -1,6 +1,7 @@
 import { memo, useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { SUB_ENTRY_KIND_LABELS } from '../data/subentries';
+import { matchesNormalizedQuery, normalizeSearchText } from '../lib/searchNormalize';
 import type { GameEntry, GameState, SubEntry, SubEntryKind } from '../types/laudo';
 
 interface GameCardProps {
@@ -129,7 +130,7 @@ export const GameCard = memo(function GameCard({
     }
   }
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const normalizedQuery = normalizeSearchText(searchQuery);
 
   const handleMainCycle = () => {
     onCycleState(game.id);
@@ -231,9 +232,10 @@ export const GameCard = memo(function GameCard({
                 const kindLabel = SUB_ENTRY_KIND_LABELS[sub.kind];
                 const matchesSearch =
                   normalizedQuery.length > 0 &&
-                  (sub.name.toLowerCase().includes(normalizedQuery) ||
-                    String(sub.year).includes(normalizedQuery) ||
-                    kindLabel.toLowerCase().includes(normalizedQuery));
+                  matchesNormalizedQuery(
+                    `${game.name} ${sub.name} ${sub.year} ${kindLabel}`,
+                    normalizedQuery,
+                  );
 
                 return (
                   <div

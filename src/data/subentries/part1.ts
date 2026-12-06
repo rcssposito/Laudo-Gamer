@@ -22,6 +22,7 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'donkey-kong:dk64', name: 'Donkey Kong 64', year: 1999, kind: 'sequel' },
     { id: 'donkey-kong:returns', name: 'DK Country Returns', year: 2010, kind: 'sequel' },
     { id: 'donkey-kong:tropical-freeze', name: 'DKC: Tropical Freeze', year: 2014, kind: 'sequel' },
+    { id: 'donkey-kong:bananza', name: 'Donkey Kong Bananza', year: 2025, kind: 'sequel' },
   ],
   'prince-of-persia': [
     { id: 'prince-of-persia:classic', name: 'Prince of Persia (1989)', year: 1989, kind: 'original' },
@@ -149,6 +150,7 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'zelda:echoes', name: 'Echoes of Wisdom', year: 2024, kind: 'sequel' },
     { id: 'zelda:hyrule-warriors', name: 'Hyrule Warriors', year: 2014, kind: 'spinoff' },
     { id: 'zelda:age-calamity', name: 'Age of Calamity', year: 2020, kind: 'prequel' },
+    { id: 'zelda:age-imprisonment', name: 'Hyrule Warriors: Age of Imprisonment', year: 2025, kind: 'prequel' },
   ],
   'crash-bandicoot': [
     { id: 'crash-bandicoot:c1', name: 'Crash Bandicoot', year: 1996, kind: 'original' },
@@ -219,6 +221,7 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'metroid:prime', name: 'Metroid Prime', year: 2002, kind: 'prequel' },
     { id: 'metroid:prime2', name: 'Metroid Prime 2: Echoes', year: 2004, kind: 'spinoff' },
     { id: 'metroid:prime3', name: 'Metroid Prime 3: Corruption', year: 2007, kind: 'spinoff' },
+    { id: 'metroid:prime4', name: 'Metroid Prime 4: Beyond', year: 2025, kind: 'spinoff' },
   ],
   rayman: [
     { id: 'rayman:r1', name: 'Rayman (1995)', year: 1995, kind: 'original' },
@@ -238,6 +241,7 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'kirby:planet-robobot', name: 'Kirby: Planet Robobot', year: 2016, kind: 'sequel' },
     { id: 'kirby:star-allies', name: 'Kirby Star Allies', year: 2018, kind: 'sequel' },
     { id: 'kirby:forgotten-land', name: 'Kirby and the Forgotten Land', year: 2022, kind: 'sequel' },
+    { id: 'kirby:air-riders', name: 'Kirby Air Riders', year: 2025, kind: 'spinoff' },
   ],
   'banjo-kazooie': [
     { id: 'banjo-kazooie:bk1', name: 'Banjo-Kazooie', year: 1998, kind: 'original' },
@@ -327,6 +331,7 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'dragon-quest:dq5', name: 'Dragon Quest V', year: 1992, kind: 'sequel' },
     { id: 'dragon-quest:dq6', name: 'Dragon Quest VI', year: 1995, kind: 'sequel' },
     { id: 'dragon-quest:dq7', name: 'Dragon Quest VII', year: 2000, kind: 'sequel' },
+    { id: 'dragon-quest:dq7-reimagined', name: 'Dragon Quest VII Reimagined', year: 2026, kind: 'remake' },
     { id: 'dragon-quest:dq8', name: 'Dragon Quest VIII', year: 2004, kind: 'sequel' },
     { id: 'dragon-quest:dq9', name: 'Dragon Quest IX', year: 2009, kind: 'sequel' },
     { id: 'dragon-quest:dq11', name: 'Dragon Quest XI', year: 2017, kind: 'sequel' },
@@ -350,6 +355,7 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'pokemon:swsh', name: 'Sword / Shield', year: 2019, kind: 'sequel' },
     { id: 'pokemon:arceus', name: 'Pokémon Legends: Arceus', year: 2022, kind: 'prequel' },
     { id: 'pokemon:sv', name: 'Scarlet / Violet', year: 2022, kind: 'sequel' },
+    { id: 'pokemon:legends-za', name: 'Pokémon Legends: Z-A', year: 2025, kind: 'sequel' },
     { id: 'pokemon:stadium', name: 'Pokémon Stadium', year: 1999, kind: 'spinoff' },
     { id: 'pokemon:stadium2', name: 'Pokémon Stadium 2', year: 2000, kind: 'spinoff' },
     { id: 'pokemon:snap', name: 'Pokémon Snap / New Snap', year: 1999, kind: 'spinoff' },
@@ -379,6 +385,7 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'elder-scrolls:daggerfall', name: 'TES II: Daggerfall', year: 1996, kind: 'sequel' },
     { id: 'elder-scrolls:morrowind', name: 'TES III: Morrowind', year: 2002, kind: 'sequel' },
     { id: 'elder-scrolls:oblivion', name: 'TES IV: Oblivion', year: 2006, kind: 'sequel' },
+    { id: 'elder-scrolls:oblivion-remastered', name: 'TES IV: Oblivion Remastered', year: 2025, kind: 'remake' },
     { id: 'elder-scrolls:skyrim', name: 'The Elder Scrolls V: Skyrim', year: 2011, kind: 'sequel' },
     { id: 'elder-scrolls:eso', name: 'The Elder Scrolls Online', year: 2014, kind: 'prequel' },
   ],
@@ -429,6 +436,7 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'fire-emblem:echoes', name: 'Shadows of Valentia', year: 2017, kind: 'remake' },
     { id: 'fire-emblem:three-houses', name: 'Three Houses', year: 2019, kind: 'sequel' },
     { id: 'fire-emblem:engage', name: 'Fire Emblem Engage', year: 2023, kind: 'sequel' },
+    { id: 'fire-emblem:fortunes-weave', name: "Fire Emblem: Fortune's Weave", year: 2026, kind: 'prequel' },
   ],
   xenoblade: [
     { id: 'xenoblade:xc1', name: 'Xenoblade Chronicles 1', year: 2010, kind: 'original' },
@@ -438,6 +446,7 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'xenoblade:xc3', name: 'Xenoblade Chronicles 3', year: 2022, kind: 'sequel' },
   ],
   'octopath-traveler': [
+    { id: 'octopath-traveler:ot0', name: 'Octopath Traveler 0', year: 2025, kind: 'prequel' },
     { id: 'octopath-traveler:ot1', name: 'Octopath Traveler', year: 2018, kind: 'original' },
     { id: 'octopath-traveler:ot2', name: 'Octopath Traveler II', year: 2023, kind: 'sequel' },
   ],
@@ -447,6 +456,7 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'digimon:world3', name: 'Digimon World 3', year: 2002, kind: 'sequel' },
     { id: 'digimon:cyber-sleuth', name: 'Digimon Story: Cyber Sleuth', year: 2015, kind: 'spinoff' },
     { id: 'digimon:survive', name: 'Digimon Survive', year: 2022, kind: 'spinoff' },
+    { id: 'digimon:time-stranger', name: 'Digimon Story: Time Stranger', year: 2025, kind: 'spinoff' },
   ],
   'yu-gi-oh': [
     { id: 'yu-gi-oh:forbidden', name: 'Forbidden Memories', year: 1999, kind: 'original' },
@@ -465,5 +475,6 @@ export const SUBENTRIES_PART1: Record<string, SubEntry[]> = {
     { id: 'monster-hunter:wilds', name: 'Monster Hunter Wilds', year: 2025, kind: 'sequel' },
     { id: 'monster-hunter:stories', name: 'Monster Hunter Stories', year: 2016, kind: 'spinoff' },
     { id: 'monster-hunter:stories2', name: 'Monster Hunter Stories 2', year: 2021, kind: 'spinoff' },
+    { id: 'monster-hunter:stories3', name: 'Monster Hunter Stories 3: Twisted Reflection', year: 2026, kind: 'spinoff' },
   ],
 };

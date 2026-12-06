@@ -15,6 +15,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'gta:gta4', name: 'Grand Theft Auto IV (+ EFLC)', year: 2008, kind: 'sequel' },
     { id: 'gta:chinatown', name: 'GTA: Chinatown Wars', year: 2009, kind: 'spinoff' },
     { id: 'gta:gta5', name: 'Grand Theft Auto V', year: 2013, kind: 'sequel' },
+    { id: 'gta:gta6', name: 'Grand Theft Auto VI', year: 2026, kind: 'sequel' },
   ],
   'red-dead': [
     { id: 'red-dead:revolver', name: 'Red Dead Revolver', year: 2004, kind: 'original' },
@@ -73,6 +74,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'metal-gear:mgs1', name: 'Metal Gear Solid', year: 1998, kind: 'sequel' },
     { id: 'metal-gear:mgs2', name: 'MGS 2: Sons of Liberty', year: 2001, kind: 'sequel' },
     { id: 'metal-gear:mgs3', name: 'MGS 3: Snake Eater', year: 2004, kind: 'prequel' },
+    { id: 'metal-gear:mgs-delta', name: 'Metal Gear Solid Delta: Snake Eater', year: 2025, kind: 'remake' },
     { id: 'metal-gear:portable-ops', name: 'MGS: Portable Ops', year: 2006, kind: 'prequel' },
     { id: 'metal-gear:mgs4', name: 'MGS 4: Guns of the Patriots', year: 2008, kind: 'sequel' },
     { id: 'metal-gear:peace-walker', name: 'MGS: Peace Walker', year: 2010, kind: 'prequel' },
@@ -115,6 +117,8 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'yakuza:lad', name: 'Yakuza: Like a Dragon (7)', year: 2020, kind: 'sequel' },
     { id: 'yakuza:gaiden', name: 'Like a Dragon Gaiden', year: 2023, kind: 'spinoff' },
     { id: 'yakuza:infinite-wealth', name: 'Like a Dragon: Infinite Wealth', year: 2024, kind: 'sequel' },
+    { id: 'yakuza:pirate', name: 'Like a Dragon: Pirate Yakuza in Hawaii', year: 2025, kind: 'spinoff' },
+    { id: 'yakuza:kiwami3', name: 'Yakuza Kiwami 3 & Dark Ties', year: 2026, kind: 'remake' },
     { id: 'yakuza:judgment', name: 'Judgment', year: 2018, kind: 'spinoff' },
     { id: 'yakuza:lost-judgment', name: 'Lost Judgment', year: 2021, kind: 'spinoff' },
     { id: 'yakuza:ishin', name: 'Like a Dragon: Ishin!', year: 2014, kind: 'spinoff' },
@@ -178,6 +182,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'resident-evil:re6', name: 'Resident Evil 6', year: 2012, kind: 'sequel' },
     { id: 'resident-evil:re7', name: 'Resident Evil 7: Biohazard', year: 2017, kind: 'sequel' },
     { id: 'resident-evil:village', name: 'Resident Evil Village', year: 2021, kind: 'sequel' },
+    { id: 'resident-evil:requiem', name: 'Resident Evil Requiem', year: 2026, kind: 'sequel' },
     { id: 'resident-evil:rev1', name: 'Resident Evil Revelations', year: 2012, kind: 'spinoff' },
     { id: 'resident-evil:rev2', name: 'Resident Evil Revelations 2', year: 2015, kind: 'spinoff' },
     { id: 'resident-evil:outbreak', name: 'Resident Evil Outbreak', year: 2003, kind: 'spinoff' },
@@ -192,6 +197,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'silent-hill:homecoming', name: 'Silent Hill: Homecoming', year: 2008, kind: 'sequel' },
     { id: 'silent-hill:shattered', name: 'Shattered Memories', year: 2009, kind: 'remake' },
     { id: 'silent-hill:downpour', name: 'Silent Hill: Downpour', year: 2012, kind: 'sequel' },
+    { id: 'silent-hill:shf', name: 'Silent Hill f', year: 2025, kind: 'spinoff' },
   ],
   'dead-space': [
     { id: 'dead-space:ds1', name: 'Dead Space / Remake', year: 2008, kind: 'original' },
@@ -206,6 +212,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
   'fatal-frame': [
     { id: 'fatal-frame:ff1', name: 'Fatal Frame (1)', year: 2001, kind: 'original' },
     { id: 'fatal-frame:ff2', name: 'Fatal Frame II: Crimson Butterfly', year: 2003, kind: 'sequel' },
+    { id: 'fatal-frame:ff2-remake', name: 'Fatal Frame II: Crimson Butterfly Remake', year: 2026, kind: 'remake' },
     { id: 'fatal-frame:ff3', name: 'Fatal Frame III: The Tormented', year: 2005, kind: 'sequel' },
     { id: 'fatal-frame:ff4', name: 'Mask of the Lunar Eclipse', year: 2008, kind: 'sequel' },
     { id: 'fatal-frame:ff5', name: 'Maiden of Black Water', year: 2014, kind: 'sequel' },
@@ -225,6 +232,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
   'dying-light': [
     { id: 'dying-light:dl1', name: 'Dying Light', year: 2015, kind: 'original' },
     { id: 'dying-light:dl2', name: 'Dying Light 2 Stay Human', year: 2022, kind: 'sequel' },
+    { id: 'dying-light:the-beast', name: 'Dying Light: The Beast', year: 2025, kind: 'sequel' },
   ],
   'left-4-dead': [
     { id: 'left-4-dead:l4d1', name: 'Left 4 Dead', year: 2008, kind: 'original' },
@@ -253,6 +261,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
   subnautica: [
     { id: 'subnautica:s1', name: 'Subnautica', year: 2018, kind: 'original' },
     { id: 'subnautica:below-zero', name: 'Subnautica: Below Zero', year: 2021, kind: 'sequel' },
+    { id: 'subnautica:s2', name: 'Subnautica 2', year: 2026, kind: 'sequel' },
   ],
   'the-walking-dead': [
     { id: 'the-walking-dead:s1', name: 'TWD: Season One', year: 2012, kind: 'original' },
@@ -314,6 +323,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'call-of-duty:warzone', name: 'Modern Warfare (2019) / Warzone', year: 2019, kind: 'remake' },
     { id: 'call-of-duty:cold-war', name: 'Black Ops Cold War', year: 2020, kind: 'sequel' },
     { id: 'call-of-duty:bo6', name: 'Black Ops 6', year: 2024, kind: 'sequel' },
+    { id: 'call-of-duty:bo7', name: 'Call of Duty: Black Ops 7', year: 2025, kind: 'sequel' },
   ],
   battlefield: [
     { id: 'battlefield:bf1942', name: 'Battlefield 1942', year: 2002, kind: 'original' },
@@ -325,6 +335,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'battlefield:bf1', name: 'Battlefield 1', year: 2016, kind: 'prequel' },
     { id: 'battlefield:bf5', name: 'Battlefield V', year: 2018, kind: 'sequel' },
     { id: 'battlefield:bf2042', name: 'Battlefield 2042', year: 2021, kind: 'sequel' },
+    { id: 'battlefield:bf6', name: 'Battlefield 6', year: 2025, kind: 'sequel' },
   ],
   halo: [
     { id: 'halo:reach', name: 'Halo: Reach', year: 2010, kind: 'prequel' },
@@ -363,6 +374,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'borderlands:bl2', name: 'Borderlands 2', year: 2012, kind: 'sequel' },
     { id: 'borderlands:pre-sequel', name: 'Borderlands: The Pre-Sequel', year: 2014, kind: 'prequel' },
     { id: 'borderlands:bl3', name: 'Borderlands 3', year: 2019, kind: 'sequel' },
+    { id: 'borderlands:bl4', name: 'Borderlands 4', year: 2025, kind: 'sequel' },
     { id: 'borderlands:tales', name: 'Tales from the Borderlands', year: 2014, kind: 'spinoff' },
     { id: 'borderlands:wonderlands', name: "Tiny Tina's Wonderlands", year: 2022, kind: 'spinoff' },
   ],
@@ -373,6 +385,7 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'gears-of-war:judgment', name: 'Gears of War: Judgment', year: 2013, kind: 'prequel' },
     { id: 'gears-of-war:gears4', name: 'Gears of War 4', year: 2016, kind: 'sequel' },
     { id: 'gears-of-war:gears4-5', name: 'Gears 5', year: 2019, kind: 'sequel' },
+    { id: 'gears-of-war:eday', name: 'Gears of War: E-Day', year: 2026, kind: 'prequel' },
   ],
   overwatch: [
     { id: 'overwatch:ow1', name: 'Overwatch (2016)', year: 2016, kind: 'original' },

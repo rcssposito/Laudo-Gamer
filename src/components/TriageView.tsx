@@ -3,6 +3,7 @@ import { ChevronsDownUp, ChevronsUpDown, ClipboardCheck, Search, X } from 'lucid
 import { CATEGORIES } from '../data/categories';
 import { GAMES } from '../data/games';
 import { SUB_ENTRIES_BY_GAME, SUB_ENTRY_KIND_LABELS } from '../data/subentries';
+import { matchesNormalizedQuery, normalizeSearchText } from '../lib/searchNormalize';
 import type { CategoryId, GameState } from '../types/laudo';
 import { GameCard } from './GameCard';
 
@@ -53,7 +54,7 @@ export function TriageView({
   const [activeCategory, setActiveCategory] = useState<CategoryId | 'all'>('all');
   const [expandAllSubs, setExpandAllSubs] = useState(false);
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const normalizedQuery = normalizeSearchText(searchQuery);
 
   const categoryCounts = useMemo(() => {
     const map: Record<CategoryId, number> = {
@@ -97,17 +98,19 @@ export function TriageView({
           }
 
           if (normalizedQuery) {
-            const matchesName = game.name.toLowerCase().includes(normalizedQuery);
-            const matchesYear = String(game.year).includes(normalizedQuery);
+            const matchesParent = matchesNormalizedQuery(
+              `${game.name} ${game.year}`,
+              normalizedQuery,
+            );
             const matchesSub = Boolean(
-              subs?.some(
-                (sub) =>
-                  sub.name.toLowerCase().includes(normalizedQuery) ||
-                  String(sub.year).includes(normalizedQuery) ||
-                  SUB_ENTRY_KIND_LABELS[sub.kind].toLowerCase().includes(normalizedQuery),
+              subs?.some((sub) =>
+                matchesNormalizedQuery(
+                  `${game.name} ${sub.name} ${sub.year} ${SUB_ENTRY_KIND_LABELS[sub.kind]}`,
+                  normalizedQuery,
+                ),
               ),
             );
-            if (!matchesName && !matchesYear && !matchesSub) return false;
+            if (!matchesParent && !matchesSub) return false;
           }
 
           return true;
@@ -115,11 +118,11 @@ export function TriageView({
           const subs = SUB_ENTRIES_BY_GAME[game.id];
           const hasSubMatch = Boolean(
             normalizedQuery &&
-              subs?.some(
-                (sub) =>
-                  sub.name.toLowerCase().includes(normalizedQuery) ||
-                  String(sub.year).includes(normalizedQuery) ||
-                  SUB_ENTRY_KIND_LABELS[sub.kind].toLowerCase().includes(normalizedQuery),
+              subs?.some((sub) =>
+                matchesNormalizedQuery(
+                  `${game.name} ${sub.name} ${sub.year} ${SUB_ENTRY_KIND_LABELS[sub.kind]}`,
+                  normalizedQuery,
+                ),
               ),
           );
           return { game, subs, hasSubMatch };

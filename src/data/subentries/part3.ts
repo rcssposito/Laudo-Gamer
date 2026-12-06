@@ -124,6 +124,7 @@ export const SUBENTRIES_PART3: Record<string, SubEntry[]> = {
   nioh: [
     { id: 'nioh:n1', name: 'Nioh', year: 2017, kind: 'original' },
     { id: 'nioh:n2', name: 'Nioh 2', year: 2020, kind: 'prequel' },
+    { id: 'nioh:n3', name: 'Nioh 3', year: 2026, kind: 'sequel' },
   ],
   bayonetta: [
     { id: 'bayonetta:b1', name: 'Bayonetta', year: 2009, kind: 'original' },
@@ -262,6 +263,7 @@ export const SUBENTRIES_PART3: Record<string, SubEntry[]> = {
     { id: 'forza:horizon3', name: 'Forza Horizon 3', year: 2016, kind: 'spinoff' },
     { id: 'forza:horizon4', name: 'Forza Horizon 4', year: 2018, kind: 'spinoff' },
     { id: 'forza:horizon5', name: 'Forza Horizon 5', year: 2021, kind: 'spinoff' },
+    { id: 'forza:horizon6', name: 'Forza Horizon 6', year: 2026, kind: 'spinoff' },
   ],
   'mario-kart': [
     { id: 'mario-kart:snes', name: 'Super Mario Kart (SNES)', year: 1992, kind: 'original' },
@@ -271,6 +273,7 @@ export const SUBENTRIES_PART3: Record<string, SubEntry[]> = {
     { id: 'mario-kart:wii', name: 'Mario Kart Wii', year: 2008, kind: 'sequel' },
     { id: 'mario-kart:mk7', name: 'Mario Kart 7', year: 2011, kind: 'sequel' },
     { id: 'mario-kart:mk8', name: 'Mario Kart 8 / Deluxe', year: 2014, kind: 'sequel' },
+    { id: 'mario-kart:world', name: 'Mario Kart World', year: 2025, kind: 'sequel' },
   ],
   burnout: [
     { id: 'burnout:b1', name: 'Burnout (2001)', year: 2001, kind: 'original' },
@@ -287,6 +290,7 @@ export const SUBENTRIES_PART3: Record<string, SubEntry[]> = {
     { id: 'tony-hawk:thug1', name: "Tony Hawk's Underground", year: 2003, kind: 'spinoff' },
     { id: 'tony-hawk:thug2', name: "Tony Hawk's Underground 2", year: 2004, kind: 'spinoff' },
     { id: 'tony-hawk:thaw', name: 'American Wasteland', year: 2005, kind: 'sequel' },
+    { id: 'tony-hawk:thps34', name: "Tony Hawk's Pro Skater 3 + 4", year: 2025, kind: 'remake' },
   ],
   'f-zero': [
     { id: 'f-zero:fz1', name: 'F-Zero (SNES)', year: 1990, kind: 'original' },

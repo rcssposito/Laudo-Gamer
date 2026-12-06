@@ -3,6 +3,7 @@ import { CATEGORIES } from '../../data/categories';
 import { COMBOS } from '../../data/combos';
 import { GAMES } from '../../data/games';
 import { ALL_SUB_ENTRIES, SUB_ENTRIES_BY_GAME, SUB_ENTRY_MAP } from '../../data/subentries';
+import { matchesNormalizedQuery, normalizeSearchText } from '../../lib/searchNormalize';
 import type { GameState } from '../../types/laudo';
 import { evaluateLaudo, formatLaudoAsText } from '../diagnosisEngine';
 
@@ -264,5 +265,36 @@ describe('Motor de diagnóstico combinatório', () => {
     expect(
       prequelObsessed.unlockedCombos.some((c) => c.title === 'Ordem Cronológica Compulsiva'),
     ).toBe(true);
+
+    const preOrderBuyer = evaluateLaudo(
+      {
+        'resident-evil': 'beaten',
+        gta: 'played',
+        'octopath-traveler': 'played',
+      },
+      'Day-One',
+      {
+        'resident-evil:requiem': 'beaten',
+        'gta:gta6': 'played',
+        'octopath-traveler:ot0': 'played',
+      },
+    );
+    expect(
+      preOrderBuyer.unlockedCombos.some((c) => c.title === 'Comprador de Pré-Venda'),
+    ).toBe(true);
+  });
+
+  it('normaliza numerais romanos, abreviações e acentos na busca', () => {
+    expect(matchesNormalizedQuery('Octopath Traveler II', normalizeSearchText('octopath 2'))).toBe(
+      true,
+    );
+    expect(matchesNormalizedQuery('Grand Theft Auto VI', normalizeSearchText('gta 6'))).toBe(true);
+    expect(matchesNormalizedQuery('Ghost of Yōtei', normalizeSearchText('yotei'))).toBe(true);
+    expect(matchesNormalizedQuery('Resident Evil Requiem', normalizeSearchText('requiem'))).toBe(
+      true,
+    );
+    expect(matchesNormalizedQuery('Dark Souls III', normalizeSearchText('dark souls 3'))).toBe(
+      true,
+    );
   });
 });

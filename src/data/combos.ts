@@ -395,4 +395,18 @@ export const COMBOS: ComboRule[] = [
     match: (_sel, _allGames, subSel = {}) =>
       isPlayed(subSel['hollow-knight:silksong']) ? ['hollow-knight:silksong'] : null,
   },
+  {
+    id: 'comprador-de-pre-venda',
+    title: 'Comprador de Pré-Venda',
+    description:
+      'Marcou 3 ou mais lançamentos de 2025–2026. Paga preço cheio no dia do lançamento sem esperar review e ainda reclama que a fatura veio alta.',
+    severity: 'leve',
+    referencedGameIds: [],
+    match: (_sel, _allGames, subSel = {}) => {
+      const recent = ALL_SUB_ENTRIES.filter(
+        ({ entry }) => entry.year >= 2025 && isPlayed(subSel[entry.id]),
+      ).map(({ entry }) => entry.id);
+      return recent.length >= 3 ? recent.slice(0, 5) : null;
+    },
+  },
 ];
