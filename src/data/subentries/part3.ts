@@ -1,0 +1,347 @@
+import type { SubEntry } from '../../types/laudo';
+
+export const SUBENTRIES_PART3: Record<string, SubEntry[]> = {
+  // =========================================================================
+  // CAT-07: Luta, Combate e Soulslike
+  // =========================================================================
+  'street-fighter': [
+    { id: 'street-fighter:sf1', name: 'Street Fighter (1987)', year: 1987, kind: 'original' },
+    { id: 'street-fighter:sf2', name: 'Street Fighter II (Turbo / Super)', year: 1991, kind: 'sequel' },
+    { id: 'street-fighter:alpha', name: 'Street Fighter Alpha 1–3', year: 1995, kind: 'prequel' },
+    { id: 'street-fighter:sf3', name: 'Street Fighter III: 3rd Strike', year: 1999, kind: 'sequel' },
+    { id: 'street-fighter:sf4', name: 'Street Fighter IV', year: 2008, kind: 'sequel' },
+    { id: 'street-fighter:sf5', name: 'Street Fighter V', year: 2016, kind: 'sequel' },
+    { id: 'street-fighter:sf6', name: 'Street Fighter 6', year: 2023, kind: 'sequel' },
+  ],
+  'mortal-kombat': [
+    { id: 'mortal-kombat:mk1', name: 'Mortal Kombat (1992)', year: 1992, kind: 'original' },
+    { id: 'mortal-kombat:mk2', name: 'Mortal Kombat II', year: 1993, kind: 'sequel' },
+    { id: 'mortal-kombat:mk1-3', name: 'MK3 / Ultimate MK3', year: 1995, kind: 'sequel' },
+    { id: 'mortal-kombat:mk4', name: 'Mortal Kombat 4', year: 1997, kind: 'sequel' },
+    { id: 'mortal-kombat:deadly-alliance', name: 'Deadly Alliance / Deception / Armageddon', year: 2002, kind: 'sequel' },
+    { id: 'mortal-kombat:shaolin-monks', name: 'MK: Shaolin Monks', year: 2005, kind: 'spinoff' },
+    { id: 'mortal-kombat:mk9', name: 'Mortal Kombat (2011 / MK9)', year: 2011, kind: 'remake' },
+    { id: 'mortal-kombat:mkx', name: 'Mortal Kombat X', year: 2015, kind: 'sequel' },
+    { id: 'mortal-kombat:mkx-11', name: 'Mortal Kombat 11', year: 2019, kind: 'sequel' },
+    { id: 'mortal-kombat:mk1-2023', name: 'Mortal Kombat 1 (2023)', year: 2023, kind: 'remake' },
+  ],
+  tekken: [
+    { id: 'tekken:t1', name: 'Tekken 1', year: 1994, kind: 'original' },
+    { id: 'tekken:t2', name: 'Tekken 2', year: 1995, kind: 'sequel' },
+    { id: 'tekken:t3', name: 'Tekken 3', year: 1997, kind: 'sequel' },
+    { id: 'tekken:t4', name: 'Tekken 4', year: 2001, kind: 'sequel' },
+    { id: 'tekken:t5', name: 'Tekken 5', year: 2004, kind: 'sequel' },
+    { id: 'tekken:t6', name: 'Tekken 6', year: 2007, kind: 'sequel' },
+    { id: 'tekken:t7', name: 'Tekken 7', year: 2015, kind: 'sequel' },
+    { id: 'tekken:t8', name: 'Tekken 8', year: 2024, kind: 'sequel' },
+    { id: 'tekken:tag', name: 'Tekken Tag Tournament 1 & 2', year: 1999, kind: 'spinoff' },
+  ],
+  'king-of-fighters': [
+    { id: 'king-of-fighters:kof94', name: "The King of Fighters '94", year: 1994, kind: 'original' },
+    { id: 'king-of-fighters:kof95', name: "The King of Fighters '95", year: 1995, kind: 'sequel' },
+    { id: 'king-of-fighters:kof96', name: "The King of Fighters '96", year: 1996, kind: 'sequel' },
+    { id: 'king-of-fighters:kof97', name: "The King of Fighters '97", year: 1997, kind: 'sequel' },
+    { id: 'king-of-fighters:kof98', name: "The King of Fighters '98", year: 1998, kind: 'sequel' },
+    { id: 'king-of-fighters:kof99', name: "The King of Fighters '99", year: 1999, kind: 'sequel' },
+    { id: 'king-of-fighters:kof2000', name: 'The King of Fighters 2000', year: 2000, kind: 'sequel' },
+    { id: 'king-of-fighters:kof2001', name: 'The King of Fighters 2001', year: 2001, kind: 'sequel' },
+    { id: 'king-of-fighters:kof2002', name: 'KOF 2002 / UM', year: 2002, kind: 'sequel' },
+    { id: 'king-of-fighters:kof11', name: 'KOF XI', year: 2005, kind: 'sequel' },
+    { id: 'king-of-fighters:kof13', name: 'KOF XIII', year: 2010, kind: 'sequel' },
+    { id: 'king-of-fighters:kof14', name: 'KOF XIV', year: 2016, kind: 'sequel' },
+    { id: 'king-of-fighters:kof14-15', name: 'KOF XV', year: 2022, kind: 'sequel' },
+  ],
+  'smash-bros': [
+    { id: 'smash-bros:64', name: 'Super Smash Bros. (N64)', year: 1999, kind: 'original' },
+    { id: 'smash-bros:melee', name: 'Super Smash Bros. Melee', year: 2001, kind: 'sequel' },
+    { id: 'smash-bros:brawl', name: 'Super Smash Bros. Brawl', year: 2008, kind: 'sequel' },
+    { id: 'smash-bros:wiiu-3ds', name: 'Smash Bros. for 3DS / Wii U', year: 2014, kind: 'sequel' },
+    { id: 'smash-bros:ultimate', name: 'Super Smash Bros. Ultimate', year: 2018, kind: 'sequel' },
+  ],
+  soulcalibur: [
+    { id: 'soulcalibur:soul-edge', name: 'Soul Edge / Soulcalibur 1', year: 1995, kind: 'original' },
+    { id: 'soulcalibur:sc2', name: 'Soulcalibur II', year: 2002, kind: 'sequel' },
+    { id: 'soulcalibur:sc3', name: 'Soulcalibur III', year: 2005, kind: 'sequel' },
+    { id: 'soulcalibur:sc4', name: 'Soulcalibur IV', year: 2008, kind: 'sequel' },
+    { id: 'soulcalibur:sc5', name: 'Soulcalibur V', year: 2012, kind: 'sequel' },
+    { id: 'soulcalibur:sc6', name: 'Soulcalibur VI', year: 2018, kind: 'sequel' },
+  ],
+  'guilty-gear': [
+    { id: 'guilty-gear:xx', name: 'Guilty Gear / XX Accent Core', year: 1998, kind: 'original' },
+    { id: 'guilty-gear:xrd', name: 'Guilty Gear Xrd', year: 2014, kind: 'sequel' },
+    { id: 'guilty-gear:strive', name: 'Guilty Gear -Strive-', year: 2021, kind: 'sequel' },
+  ],
+  'virtua-fighter': [
+    { id: 'virtua-fighter:vf1', name: 'Virtua Fighter 1', year: 1993, kind: 'original' },
+    { id: 'virtua-fighter:vf2', name: 'Virtua Fighter 2', year: 1994, kind: 'sequel' },
+    { id: 'virtua-fighter:vf3', name: 'Virtua Fighter 3', year: 1996, kind: 'sequel' },
+    { id: 'virtua-fighter:vf4', name: 'Virtua Fighter 4', year: 2001, kind: 'sequel' },
+    { id: 'virtua-fighter:vf5', name: 'Virtua Fighter 5', year: 2006, kind: 'sequel' },
+  ],
+  'dark-souls': [
+    { id: 'dark-souls:ds1', name: 'Dark Souls I (Remastered)', year: 2011, kind: 'original' },
+    { id: 'dark-souls:ds2', name: 'Dark Souls II (Scholar)', year: 2014, kind: 'sequel' },
+    { id: 'dark-souls:ds3', name: 'Dark Souls III', year: 2016, kind: 'sequel' },
+  ],
+  'elden-ring': [
+    { id: 'elden-ring:base', name: 'Elden Ring', year: 2022, kind: 'original' },
+    { id: 'elden-ring:sote', name: 'Shadow of the Erdtree', year: 2024, kind: 'sequel' },
+    { id: 'elden-ring:nightreign', name: 'Elden Ring Nightreign', year: 2025, kind: 'spinoff' },
+  ],
+  'dead-or-alive': [
+    { id: 'dead-or-alive:doa1', name: 'Dead or Alive 1', year: 1996, kind: 'original' },
+    { id: 'dead-or-alive:doa2', name: 'Dead or Alive 2', year: 1999, kind: 'sequel' },
+    { id: 'dead-or-alive:doa3', name: 'Dead or Alive 3', year: 2001, kind: 'sequel' },
+    { id: 'dead-or-alive:doa4', name: 'Dead or Alive 4', year: 2005, kind: 'sequel' },
+    { id: 'dead-or-alive:doa5', name: 'Dead or Alive 5', year: 2012, kind: 'sequel' },
+    { id: 'dead-or-alive:doa6', name: 'Dead or Alive 6', year: 2019, kind: 'sequel' },
+  ],
+  'marvel-vs-capcom': [
+    { id: 'marvel-vs-capcom:mvc1', name: 'Marvel vs. Capcom 1', year: 1998, kind: 'original' },
+    { id: 'marvel-vs-capcom:mvc2', name: 'Marvel vs. Capcom 2', year: 2000, kind: 'sequel' },
+    { id: 'marvel-vs-capcom:mvc3', name: 'Ultimate Marvel vs. Capcom 3', year: 2011, kind: 'sequel' },
+    { id: 'marvel-vs-capcom:infinite', name: 'Marvel vs. Capcom: Infinite', year: 2017, kind: 'sequel' },
+  ],
+  'dragon-ball-fighting': [
+    { id: 'dragon-ball-fighting:budokai1', name: 'DBZ: Budokai', year: 2002, kind: 'original' },
+    { id: 'dragon-ball-fighting:budokai2', name: 'DBZ: Budokai 2', year: 2003, kind: 'sequel' },
+    { id: 'dragon-ball-fighting:budokai3', name: 'DBZ: Budokai 3', year: 2004, kind: 'sequel' },
+    { id: 'dragon-ball-fighting:tenkaichi1', name: 'Budokai Tenkaichi 1', year: 2005, kind: 'sequel' },
+    { id: 'dragon-ball-fighting:tenkaichi2', name: 'Budokai Tenkaichi 2', year: 2006, kind: 'sequel' },
+    { id: 'dragon-ball-fighting:tenkaichi3', name: 'Budokai Tenkaichi 3', year: 2007, kind: 'sequel' },
+    { id: 'dragon-ball-fighting:fighterz', name: 'Dragon Ball FighterZ', year: 2018, kind: 'spinoff' },
+    { id: 'dragon-ball-fighting:sparking-zero', name: 'Dragon Ball: Sparking! ZERO', year: 2024, kind: 'sequel' },
+  ],
+  injustice: [
+    { id: 'injustice:i1', name: 'Injustice: Gods Among Us', year: 2013, kind: 'original' },
+    { id: 'injustice:i2', name: 'Injustice 2', year: 2017, kind: 'sequel' },
+  ],
+  nioh: [
+    { id: 'nioh:n1', name: 'Nioh', year: 2017, kind: 'original' },
+    { id: 'nioh:n2', name: 'Nioh 2', year: 2020, kind: 'prequel' },
+  ],
+  bayonetta: [
+    { id: 'bayonetta:b1', name: 'Bayonetta', year: 2009, kind: 'original' },
+    { id: 'bayonetta:b2', name: 'Bayonetta 2', year: 2014, kind: 'sequel' },
+    { id: 'bayonetta:b3', name: 'Bayonetta 3', year: 2022, kind: 'sequel' },
+    { id: 'bayonetta:origins', name: 'Cereza and the Lost Demon', year: 2023, kind: 'prequel' },
+  ],
+
+  // =========================================================================
+  // CAT-08: Estratégia e Simulação
+  // =========================================================================
+  'age-of-empires': [
+    { id: 'age-of-empires:aoe1', name: 'Age of Empires I', year: 1997, kind: 'original' },
+    { id: 'age-of-empires:aoe2', name: 'Age of Empires II (DE)', year: 1999, kind: 'sequel' },
+    { id: 'age-of-empires:aoe3', name: 'Age of Empires III', year: 2005, kind: 'sequel' },
+    { id: 'age-of-empires:aoe4', name: 'Age of Empires IV', year: 2021, kind: 'sequel' },
+    { id: 'age-of-empires:mythology', name: 'Age of Mythology (Retold)', year: 2002, kind: 'spinoff' },
+  ],
+  civilization: [
+    { id: 'civilization:civ1', name: 'Civilization I', year: 1991, kind: 'original' },
+    { id: 'civilization:civ2', name: 'Civilization II', year: 1996, kind: 'sequel' },
+    { id: 'civilization:civ3', name: 'Civilization III', year: 2001, kind: 'sequel' },
+    { id: 'civilization:civ4', name: 'Civilization IV', year: 2005, kind: 'sequel' },
+    { id: 'civilization:civ5', name: 'Civilization V', year: 2010, kind: 'sequel' },
+    { id: 'civilization:civ6', name: 'Civilization VI', year: 2016, kind: 'sequel' },
+    { id: 'civilization:civ7', name: 'Civilization VII', year: 2025, kind: 'sequel' },
+    { id: 'civilization:alpha', name: 'Alpha Centauri / Beyond Earth', year: 1999, kind: 'spinoff' },
+  ],
+  'command-and-conquer': [
+    { id: 'command-and-conquer:tiberian', name: 'Tiberian Dawn / Sun / C&C 3', year: 1995, kind: 'original' },
+    { id: 'command-and-conquer:red-alert1', name: 'Red Alert 1', year: 1996, kind: 'spinoff' },
+    { id: 'command-and-conquer:red-alert2', name: 'Red Alert 2 (+ Yuri Revenge)', year: 2000, kind: 'spinoff' },
+    { id: 'command-and-conquer:red-alert3', name: 'Red Alert 3', year: 2008, kind: 'spinoff' },
+    { id: 'command-and-conquer:generals', name: 'C&C: Generals', year: 2003, kind: 'spinoff' },
+  ],
+  starcraft: [
+    { id: 'starcraft:sc1', name: 'StarCraft + Brood War', year: 1998, kind: 'original' },
+    { id: 'starcraft:sc2', name: 'StarCraft II (WoL / HotS / LotV)', year: 2010, kind: 'sequel' },
+  ],
+  warcraft: [
+    { id: 'warcraft:wc1', name: 'Warcraft: Orcs & Humans', year: 1994, kind: 'original' },
+    { id: 'warcraft:wc2', name: 'Warcraft II: Tides of Darkness', year: 1995, kind: 'sequel' },
+    { id: 'warcraft:wc3', name: 'Warcraft III: Reign of Chaos / TFT', year: 2002, kind: 'sequel' },
+    { id: 'warcraft:wow', name: 'World of Warcraft', year: 2004, kind: 'sequel' },
+    { id: 'warcraft:hearthstone', name: 'Hearthstone', year: 2014, kind: 'spinoff' },
+  ],
+  'the-sims': [
+    { id: 'the-sims:sims1', name: 'The Sims', year: 2000, kind: 'original' },
+    { id: 'the-sims:sims2', name: 'The Sims 2', year: 2004, kind: 'sequel' },
+    { id: 'the-sims:sims3', name: 'The Sims 3', year: 2009, kind: 'prequel' },
+    { id: 'the-sims:sims4', name: 'The Sims 4', year: 2014, kind: 'sequel' },
+  ],
+  simcity: [
+    { id: 'simcity:sc1', name: 'SimCity (1989)', year: 1989, kind: 'original' },
+    { id: 'simcity:sc2000', name: 'SimCity 2000', year: 1993, kind: 'sequel' },
+    { id: 'simcity:sc3000', name: 'SimCity 3000', year: 1999, kind: 'sequel' },
+    { id: 'simcity:sc4', name: 'SimCity 4', year: 2003, kind: 'sequel' },
+    { id: 'simcity:sc2013', name: 'SimCity (2013)', year: 2013, kind: 'sequel' },
+  ],
+  'rollercoaster-tycoon': [
+    { id: 'rollercoaster-tycoon:rct1', name: 'RollerCoaster Tycoon 1', year: 1999, kind: 'original' },
+    { id: 'rollercoaster-tycoon:rct2', name: 'RollerCoaster Tycoon 2', year: 2002, kind: 'sequel' },
+    { id: 'rollercoaster-tycoon:rct3', name: 'RollerCoaster Tycoon 3', year: 2004, kind: 'sequel' },
+  ],
+  xcom: [
+    { id: 'xcom:ufo', name: 'UFO: Enemy Unknown (1994)', year: 1994, kind: 'original' },
+    { id: 'xcom:eu', name: 'XCOM: Enemy Unknown (2012)', year: 2012, kind: 'remake' },
+    { id: 'xcom:xcom2', name: 'XCOM 2 (+ War of the Chosen)', year: 2016, kind: 'sequel' },
+  ],
+  'heroes-might-magic': [
+    { id: 'heroes-might-magic:hmm1', name: 'Heroes of Might & Magic I', year: 1995, kind: 'original' },
+    { id: 'heroes-might-magic:hmm2', name: 'Heroes of Might & Magic II', year: 1996, kind: 'sequel' },
+    { id: 'heroes-might-magic:hmm3', name: 'Heroes III', year: 1999, kind: 'sequel' },
+    { id: 'heroes-might-magic:hmm4', name: 'Heroes IV', year: 2002, kind: 'sequel' },
+    { id: 'heroes-might-magic:hmm5', name: 'Heroes V', year: 2006, kind: 'sequel' },
+    { id: 'heroes-might-magic:hmm6', name: 'Heroes VI', year: 2011, kind: 'sequel' },
+    { id: 'heroes-might-magic:hmm7', name: 'Heroes VII', year: 2015, kind: 'sequel' },
+  ],
+  'crusader-kings': [
+    { id: 'crusader-kings:ck2', name: 'Crusader Kings II', year: 2012, kind: 'sequel' },
+    { id: 'crusader-kings:ck3', name: 'Crusader Kings III', year: 2020, kind: 'sequel' },
+  ],
+  'animal-crossing': [
+    { id: 'animal-crossing:wild-world', name: 'Animal Crossing (GC) / Wild World', year: 2001, kind: 'original' },
+    { id: 'animal-crossing:new-leaf', name: 'New Leaf (3DS)', year: 2012, kind: 'sequel' },
+    { id: 'animal-crossing:new-horizons', name: 'New Horizons (Switch)', year: 2020, kind: 'sequel' },
+  ],
+  'cities-skylines': [
+    { id: 'cities-skylines:cs1', name: 'Cities: Skylines', year: 2015, kind: 'original' },
+    { id: 'cities-skylines:cs2', name: 'Cities: Skylines II', year: 2023, kind: 'sequel' },
+  ],
+  'total-war': [
+    { id: 'total-war:shogun-rome', name: 'Shogun / Medieval / Rome Total War', year: 2000, kind: 'original' },
+    { id: 'total-war:shogun2', name: 'Total War: Shogun 2', year: 2011, kind: 'sequel' },
+    { id: 'total-war:rome2-3k', name: 'Rome II / Three Kingdoms', year: 2013, kind: 'sequel' },
+    { id: 'total-war:warhammer', name: 'Total War: Warhammer 1–3', year: 2016, kind: 'spinoff' },
+  ],
+  'euro-truck-simulator': [
+    { id: 'euro-truck-simulator:ets1', name: 'Euro Truck Simulator 1', year: 2008, kind: 'original' },
+    { id: 'euro-truck-simulator:ets2', name: 'Euro Truck Simulator 2', year: 2012, kind: 'sequel' },
+    { id: 'euro-truck-simulator:ats', name: 'American Truck Simulator', year: 2016, kind: 'spinoff' },
+  ],
+
+  // =========================================================================
+  // CAT-09: Corrida, Esportes e Ritmo
+  // =========================================================================
+  'need-for-speed': [
+    { id: 'need-for-speed:hot-pursuit', name: 'NFS III / Hot Pursuit', year: 1998, kind: 'original' },
+    { id: 'need-for-speed:underground', name: 'NFS: Underground', year: 2003, kind: 'sequel' },
+    { id: 'need-for-speed:underground2', name: 'NFS: Underground 2', year: 2004, kind: 'sequel' },
+    { id: 'need-for-speed:most-wanted', name: 'NFS: Most Wanted (2005)', year: 2005, kind: 'sequel' },
+    { id: 'need-for-speed:carbon', name: 'NFS: Carbon', year: 2006, kind: 'sequel' },
+    { id: 'need-for-speed:prostreet', name: 'NFS: ProStreet', year: 2007, kind: 'sequel' },
+    { id: 'need-for-speed:rivals', name: 'NFS: Rivals', year: 2013, kind: 'sequel' },
+    { id: 'need-for-speed:heat', name: 'NFS Heat', year: 2019, kind: 'sequel' },
+    { id: 'need-for-speed:unbound', name: 'NFS Unbound', year: 2022, kind: 'sequel' },
+  ],
+  'gran-turismo': [
+    { id: 'gran-turismo:gt1', name: 'Gran Turismo 1', year: 1997, kind: 'original' },
+    { id: 'gran-turismo:gt2', name: 'Gran Turismo 2', year: 1999, kind: 'sequel' },
+    { id: 'gran-turismo:gt3', name: 'Gran Turismo 3: A-Spec', year: 2001, kind: 'sequel' },
+    { id: 'gran-turismo:gt4', name: 'Gran Turismo 4', year: 2004, kind: 'sequel' },
+    { id: 'gran-turismo:gt5', name: 'Gran Turismo 5', year: 2010, kind: 'sequel' },
+    { id: 'gran-turismo:gt6', name: 'Gran Turismo 6', year: 2013, kind: 'sequel' },
+    { id: 'gran-turismo:sport', name: 'Gran Turismo Sport', year: 2017, kind: 'spinoff' },
+    { id: 'gran-turismo:gt7', name: 'Gran Turismo 7', year: 2022, kind: 'sequel' },
+  ],
+  forza: [
+    { id: 'forza:motorsport', name: 'Forza Motorsport (1–8)', year: 2005, kind: 'original' },
+    { id: 'forza:horizon1', name: 'Forza Horizon 1', year: 2012, kind: 'spinoff' },
+    { id: 'forza:horizon2', name: 'Forza Horizon 2', year: 2014, kind: 'spinoff' },
+    { id: 'forza:horizon3', name: 'Forza Horizon 3', year: 2016, kind: 'spinoff' },
+    { id: 'forza:horizon4', name: 'Forza Horizon 4', year: 2018, kind: 'spinoff' },
+    { id: 'forza:horizon5', name: 'Forza Horizon 5', year: 2021, kind: 'spinoff' },
+  ],
+  'mario-kart': [
+    { id: 'mario-kart:snes', name: 'Super Mario Kart (SNES)', year: 1992, kind: 'original' },
+    { id: 'mario-kart:mk64', name: 'Mario Kart 64', year: 1996, kind: 'sequel' },
+    { id: 'mario-kart:double-dash', name: 'Mario Kart: Double Dash!!', year: 2003, kind: 'sequel' },
+    { id: 'mario-kart:ds', name: 'Mario Kart DS', year: 2005, kind: 'sequel' },
+    { id: 'mario-kart:wii', name: 'Mario Kart Wii', year: 2008, kind: 'sequel' },
+    { id: 'mario-kart:mk7', name: 'Mario Kart 7', year: 2011, kind: 'sequel' },
+    { id: 'mario-kart:mk8', name: 'Mario Kart 8 / Deluxe', year: 2014, kind: 'sequel' },
+  ],
+  burnout: [
+    { id: 'burnout:b1', name: 'Burnout (2001)', year: 2001, kind: 'original' },
+    { id: 'burnout:b2', name: 'Burnout 2: Point of Impact', year: 2002, kind: 'sequel' },
+    { id: 'burnout:b3', name: 'Burnout 3: Takedown', year: 2004, kind: 'sequel' },
+    { id: 'burnout:revenge', name: 'Burnout Revenge', year: 2005, kind: 'sequel' },
+    { id: 'burnout:paradise', name: 'Burnout Paradise', year: 2008, kind: 'sequel' },
+  ],
+  'tony-hawk': [
+    { id: 'tony-hawk:thps1', name: "Tony Hawk's Pro Skater (1)", year: 1999, kind: 'original' },
+    { id: 'tony-hawk:thps2', name: "Tony Hawk's Pro Skater 2 (1+2 Remake)", year: 2000, kind: 'sequel' },
+    { id: 'tony-hawk:thps3', name: 'THPS 3', year: 2001, kind: 'sequel' },
+    { id: 'tony-hawk:thps4', name: 'THPS 4', year: 2002, kind: 'sequel' },
+    { id: 'tony-hawk:thug1', name: "Tony Hawk's Underground", year: 2003, kind: 'spinoff' },
+    { id: 'tony-hawk:thug2', name: "Tony Hawk's Underground 2", year: 2004, kind: 'spinoff' },
+    { id: 'tony-hawk:thaw', name: 'American Wasteland', year: 2005, kind: 'sequel' },
+  ],
+  'f-zero': [
+    { id: 'f-zero:fz1', name: 'F-Zero (SNES)', year: 1990, kind: 'original' },
+    { id: 'f-zero:x', name: 'F-Zero X', year: 1998, kind: 'sequel' },
+    { id: 'f-zero:gx', name: 'F-Zero GX', year: 2003, kind: 'sequel' },
+    { id: 'f-zero:99', name: 'F-Zero 99', year: 2023, kind: 'spinoff' },
+  ],
+  'guitar-hero': [
+    { id: 'guitar-hero:gh1', name: 'Guitar Hero 1', year: 2005, kind: 'original' },
+    { id: 'guitar-hero:gh2', name: 'Guitar Hero II', year: 2006, kind: 'sequel' },
+    { id: 'guitar-hero:gh3', name: 'Guitar Hero III: Legends of Rock', year: 2007, kind: 'sequel' },
+    { id: 'guitar-hero:wt', name: 'World Tour / Metallica / Warriors', year: 2008, kind: 'sequel' },
+  ],
+  'rock-band': [
+    { id: 'rock-band:rb1', name: 'Rock Band 1', year: 2007, kind: 'original' },
+    { id: 'rock-band:rb2', name: 'Rock Band 2', year: 2008, kind: 'sequel' },
+    { id: 'rock-band:rb3', name: 'Rock Band 3', year: 2010, kind: 'sequel' },
+    { id: 'rock-band:rb4', name: 'Rock Band 4', year: 2015, kind: 'sequel' },
+    { id: 'rock-band:beatles', name: 'The Beatles: Rock Band', year: 2009, kind: 'spinoff' },
+  ],
+  'midnight-club': [
+    { id: 'midnight-club:mc1', name: 'Midnight Club: Street Racing', year: 2000, kind: 'original' },
+    { id: 'midnight-club:mc2', name: 'Midnight Club II', year: 2003, kind: 'sequel' },
+    { id: 'midnight-club:mc3', name: 'Midnight Club 3: DUB Edition', year: 2005, kind: 'sequel' },
+    { id: 'midnight-club:la', name: 'Midnight Club: Los Angeles', year: 2008, kind: 'sequel' },
+  ],
+  'assetto-corsa': [
+    { id: 'assetto-corsa:ac1', name: 'Assetto Corsa', year: 2014, kind: 'original' },
+    { id: 'assetto-corsa:acc', name: 'Assetto Corsa Competizione', year: 2019, kind: 'sequel' },
+    { id: 'assetto-corsa:evo', name: 'Assetto Corsa EVO', year: 2025, kind: 'sequel' },
+  ],
+  'top-gear': [
+    { id: 'top-gear:tg1', name: 'Top Gear (1992)', year: 1992, kind: 'original' },
+    { id: 'top-gear:tg2', name: 'Top Gear 2', year: 1993, kind: 'sequel' },
+    { id: 'top-gear:tg3000', name: 'Top Gear 3000', year: 1995, kind: 'sequel' },
+  ],
+
+  // =========================================================================
+  // CAT-10: Fenômenos Modernos, Gacha e Indies
+  // =========================================================================
+  minecraft: [
+    { id: 'minecraft:base', name: 'Minecraft (Java / Bedrock)', year: 2011, kind: 'original' },
+    { id: 'minecraft:story-mode', name: 'Minecraft: Story Mode', year: 2015, kind: 'spinoff' },
+    { id: 'minecraft:dungeons', name: 'Minecraft Dungeons', year: 2020, kind: 'spinoff' },
+    { id: 'minecraft:legends', name: 'Minecraft Legends', year: 2023, kind: 'spinoff' },
+  ],
+  dota: [
+    { id: 'dota:allstars', name: 'DotA Allstars (Warcraft III Mod)', year: 2003, kind: 'original' },
+    { id: 'dota:dota2', name: 'Dota 2', year: 2013, kind: 'sequel' },
+  ],
+  portal: [
+    { id: 'portal:p1', name: 'Portal', year: 2007, kind: 'original' },
+    { id: 'portal:p2', name: 'Portal 2', year: 2011, kind: 'sequel' },
+  ],
+  'hollow-knight': [
+    { id: 'hollow-knight:hk1', name: 'Hollow Knight', year: 2017, kind: 'original' },
+    { id: 'hollow-knight:silksong', name: 'Hollow Knight: Silksong', year: 2025, kind: 'sequel' },
+  ],
+  undertale: [
+    { id: 'undertale:ut', name: 'Undertale', year: 2015, kind: 'original' },
+    { id: 'undertale:deltarune', name: 'Deltarune', year: 2018, kind: 'spinoff' },
+  ],
+  hades: [
+    { id: 'hades:hades1', name: 'Hades', year: 2020, kind: 'original' },
+    { id: 'hades:hades2', name: 'Hades II', year: 2024, kind: 'sequel' },
+  ],
+};

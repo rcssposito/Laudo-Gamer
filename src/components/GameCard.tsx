@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { SUB_ENTRY_KIND_LABELS } from '../data/subentries';
 import type { GameEntry, GameState, SubEntry, SubEntryKind } from '../types/laudo';
@@ -9,6 +9,7 @@ interface GameCardProps {
   subEntries?: SubEntry[];
   subSelections?: Record<string, GameState>;
   forceExpanded?: boolean;
+  expandAll?: boolean;
   searchQuery?: string;
   onCycleState: (gameId: string) => void;
   onSetState: (gameId: string, state: GameState) => void;
@@ -103,17 +104,22 @@ export const GameCard = memo(function GameCard({
   subEntries,
   subSelections,
   forceExpanded = false,
+  expandAll = false,
   searchQuery = '',
   onCycleState,
   onSetState,
   onCycleSubState,
   onSetSubState,
 }: GameCardProps) {
-  const [localExpanded, setLocalExpanded] = useState(false);
+  const [localExpanded, setLocalExpanded] = useState<boolean | null>(null);
   const style = STATE_STYLES[state];
 
+  useEffect(() => {
+    setLocalExpanded(null);
+  }, [expandAll]);
+
   const hasSubs = Boolean(subEntries && subEntries.length > 0);
-  const isExpanded = hasSubs && (localExpanded || forceExpanded);
+  const isExpanded = hasSubs && (forceExpanded || (localExpanded ?? expandAll));
 
   let markedSubCount = 0;
   if (subEntries && subSelections) {
@@ -125,6 +131,13 @@ export const GameCard = memo(function GameCard({
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
+  const handleMainCycle = () => {
+    onCycleState(game.id);
+    if (hasSubs) {
+      setLocalExpanded(state !== 'completed');
+    }
+  };
+
   return (
     <div
       className={`group relative rounded-sm border transition-all duration-150 overflow-hidden flex flex-col justify-between ${style.card}`}
@@ -135,7 +148,7 @@ export const GameCard = memo(function GameCard({
       {/* Main clickable area to cycle state */}
       <button
         type="button"
-        onClick={() => onCycleState(game.id)}
+        onClick={handleMainCycle}
         aria-label={`${game.name} (${game.year}) — Estado atual: ${style.label}. Clique para alternar.`}
         className="w-full text-left pl-3.5 pr-3 pt-2.5 pb-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#A81C1C]"
       >
@@ -169,6 +182,9 @@ export const GameCard = memo(function GameCard({
                 onClick={(e) => {
                   e.stopPropagation();
                   onSetState(game.id, isActive ? 'unplayed' : btn.target);
+                  if (hasSubs) {
+                    setLocalExpanded(!isActive);
+                  }
                 }}
                 className={`min-h-[30px] min-w-[30px] px-1.5 rounded-sm border font-mono text-[10px] font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81C1C] ${
                   isActive
@@ -188,7 +204,7 @@ export const GameCard = memo(function GameCard({
         <>
           <button
             type="button"
-            onClick={() => setLocalExpanded((prev) => !prev)}
+            onClick={() => setLocalExpanded((prev) => !(prev ?? expandAll))}
             aria-expanded={isExpanded}
             className="w-full pl-3.5 pr-2.5 py-1.5 border-t border-dashed border-[#D3C7B2] bg-[#F3EBD9]/65 hover:bg-[#EDE3D0] flex items-center justify-between gap-2 font-mono text-[10px] font-semibold text-[#5C544B] hover:text-[#1E1B18] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#A81C1C]"
           >
@@ -203,13 +219,13 @@ export const GameCard = memo(function GameCard({
                   ? `Ocultar títulos (${markedSubCount}/${subEntries.length})`
                   : markedSubCount > 0
                     ? `${markedSubCount}/${subEntries.length} títulos marcados`
-                    : `+${subEntries.length} sequências / prequels`}
+                    : `+${subEntries.length} títulos da saga`}
               </span>
             </span>
           </button>
 
           {isExpanded && (
-            <div className="pl-3 pr-2 py-2 bg-[#F6EFE2] border-t border-[#D3C7B2] space-y-1.5">
+            <div className="pl-3 pr-2 py-2 bg-[#F6EFE2] border-t border-[#D3C7B2] space-y-1.5 max-h-72 overflow-y-auto">
               {subEntries.map((sub) => {
                 const subState = subSelections?.[sub.id] ?? 'unplayed';
                 const kindLabel = SUB_ENTRY_KIND_LABELS[sub.kind];

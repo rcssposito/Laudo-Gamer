@@ -1,27 +1,25 @@
 # Dependencies
 node_modules/
 
-# Build outputs
+# Build output
 dist/
 dist-ssr/
 
-# TypeScript incremental build caches
+# TypeScript incremental cache
 *.tsbuildinfo
 
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
-
-# Environment files
+# Environment variables
 .env
 .env.*
 !.env.example
 
-# OS & Editor artifacts
+# Logs
+*.log
+npm-debug.log*
+
+# OS & Editor files
 .DS_Store
 Thumbs.db
-.idea
 .vscode/*
 !.vscode/extensions.json
+.idea/

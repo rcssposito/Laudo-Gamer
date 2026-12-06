@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ClipboardCheck, Search, X } from 'lucide-react';
+import { ChevronsDownUp, ChevronsUpDown, ClipboardCheck, Search, X } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { GAMES } from '../data/games';
 import { SUB_ENTRIES_BY_GAME, SUB_ENTRY_KIND_LABELS } from '../data/subentries';
@@ -51,6 +51,7 @@ export function TriageView({
   const [searchQuery, setSearchQuery] = useState('');
   const [stateFilter, setStateFilter] = useState<StateFilter>('all');
   const [activeCategory, setActiveCategory] = useState<CategoryId | 'all'>('all');
+  const [expandAllSubs, setExpandAllSubs] = useState(false);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -208,6 +209,24 @@ export function TriageView({
                 </button>
               );
             })}
+
+            <button
+              type="button"
+              onClick={() => setExpandAllSubs((prev) => !prev)}
+              aria-pressed={expandAllSubs}
+              className={`min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm font-mono text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81C1C] ${
+                expandAllSubs
+                  ? 'bg-[#A81C1C] text-[#FAF6EE] border-[#A81C1C]'
+                  : 'bg-[#FAF6EE] text-[#A81C1C] border-[#A81C1C]/60 hover:bg-[#A81C1C]/10'
+              }`}
+            >
+              {expandAllSubs ? (
+                <ChevronsDownUp className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <ChevronsUpDown className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+              <span>{expandAllSubs ? 'Recolher listas' : 'Expandir listas'}</span>
+            </button>
           </div>
         </div>
 
@@ -314,6 +333,7 @@ export function TriageView({
                     subEntries={subs}
                     subSelections={subs ? subSelections : undefined}
                     forceExpanded={hasSubMatch}
+                    expandAll={subs ? expandAllSubs : false}
                     searchQuery={hasSubMatch ? searchQuery : ''}
                     onCycleState={onCycleState}
                     onSetState={onSetState}

@@ -46,7 +46,8 @@ describe('Catálogo histórico de 200 franquias', () => {
     }
 
     expect(subIds.size).toBe(ALL_SUB_ENTRIES.length);
-    expect(ALL_SUB_ENTRIES.length).toBeGreaterThanOrEqual(200);
+    expect(Object.keys(SUB_ENTRIES_BY_GAME).length).toBeGreaterThanOrEqual(145);
+    expect(ALL_SUB_ENTRIES.length).toBeGreaterThanOrEqual(600);
   });
 });
 
