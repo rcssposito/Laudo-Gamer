@@ -1,4 +1,10 @@
-import type { AttributeKey, AttributeScore, ExportFormat, LaudoResult } from '../types/laudo';
+import type {
+  AttributeKey,
+  AttributeScore,
+  ExportFormat,
+  InsufferabilityResult,
+  LaudoResult,
+} from '../types/laudo';
 
 const COLORS = {
   desk: '#E5DCCB',
@@ -345,6 +351,110 @@ function drawCanvasRadar(
   ctx.textBaseline = 'top';
 }
 
+function drawCanvasInsufferabilityGauge(
+  ctx: CanvasRenderingContext2D,
+  insufferability: InsufferabilityResult,
+  boxX: number,
+  boxY: number,
+  boxW: number,
+  boxH: number,
+): void {
+  ctx.fillStyle = COLORS.paperAlt;
+  drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 6);
+  ctx.fill();
+  ctx.strokeStyle = COLORS.border;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  const cx = boxX + boxW / 2;
+  ctx.fillStyle = COLORS.inkMuted;
+  ctx.font = '700 11px "IBM Plex Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.fillText('ÍNDICE DE INSUPORTABILIDADE', cx, boxY + 12);
+
+  const gaugeCy = boxY + boxH - 42;
+  const innerR = Math.min(boxW * 0.31, boxH * 0.44);
+  const outerR = innerR + 17;
+  const segmentsTotal = 32;
+  const stepRad = Math.PI / segmentsTotal;
+  const gapRad = 0.016;
+
+  // End caps
+  const capRadius = (outerR - innerR) / 2;
+  const midR = (innerR + outerR) / 2;
+  ctx.fillStyle = '#C5B9A3';
+  ctx.beginPath();
+  ctx.arc(cx - midR, gaugeCy, capRadius, 0, Math.PI * 2);
+  ctx.arc(cx + midR, gaugeCy, capRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  for (let idx = 0; idx < segmentsTotal; idx++) {
+    const startAngle = -Math.PI + idx * stepRad + gapRad / 2;
+    const endAngle = -Math.PI + (idx + 1) * stepRad - gapRad / 2;
+    const frac = (idx + 0.5) / segmentsTotal;
+    ctx.fillStyle =
+      frac < 0.25
+        ? '#6B8566'
+        : frac < 0.55
+          ? '#B89242'
+          : frac < 0.8
+            ? '#B8602B'
+            : '#A81C1C';
+    ctx.beginPath();
+    ctx.arc(cx, gaugeCy, outerR, startAngle, endAngle, false);
+    ctx.arc(cx, gaugeCy, innerR, endAngle, startAngle, true);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Score & classification inside arc
+  const score = Math.max(0, Math.min(100, insufferability.score));
+  ctx.fillStyle = COLORS.ink;
+  ctx.font = '800 32px "Fraunces", Georgia, serif';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText(`${score}%`, cx, gaugeCy - 26);
+
+  ctx.fillStyle =
+    score >= 80 ? COLORS.crimson : score >= 40 ? COLORS.amberRisk : COLORS.greenRisk;
+  ctx.font = '700 10.5px "IBM Plex Mono", monospace';
+  ctx.textBaseline = 'top';
+  const classLines = wrapLines(ctx, insufferability.classification.toUpperCase(), innerR * 1.85, 2);
+  classLines.forEach((line, idx) => {
+    ctx.fillText(line, cx, gaugeCy - 22 + idx * 12);
+  });
+
+  // Analog needle
+  const needleRad = -Math.PI + (score / 100) * Math.PI;
+  const tipX = cx + Math.cos(needleRad) * (outerR - 4);
+  const tipY = gaugeCy + Math.sin(needleRad) * (outerR - 4);
+  ctx.save();
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 2.8;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx, gaugeCy);
+  ctx.lineTo(tipX, tipY);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, gaugeCy, 5.5, 0, Math.PI * 2);
+  ctx.fillStyle = COLORS.paper;
+  ctx.fill();
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  // Bottom scale anchors
+  ctx.fillStyle = COLORS.inkMuted;
+  ctx.font = '600 10.5px "IBM Plex Mono", monospace';
+  ctx.textBaseline = 'top';
+  ctx.fillText('Tolerável', cx - midR, gaugeCy + 14);
+  ctx.fillText('Insuportável', cx + midR, gaugeCy + 14);
+
+  ctx.textAlign = 'left';
+}
+
 export async function renderLaudoCanvas(
   result: LaudoResult,
   format: ExportFormat,
@@ -455,38 +565,61 @@ export async function renderLaudoCanvas(
   drawDashedLine(ctx, innerX, y, innerX + innerW, y);
   y += isStory ? 28 : 22;
 
-  // 4. Primary Archetype Diagnosis
+  // 4. Primary Archetype Diagnosis + Insufferability Gauge
+  const diagStartY = y;
+  const diagColW = 580;
+  const diagGap = 26;
+  const gaugeW = innerW - diagColW - diagGap;
+  const gaugeH = isStory ? 184 : 168;
+
   ctx.fillStyle = COLORS.crimson;
   ctx.font = '700 17px "IBM Plex Mono", monospace';
   ctx.fillText(result.primaryArchetype.cidCode.toUpperCase(), innerX, y);
   y += 26;
 
   ctx.fillStyle = COLORS.ink;
-  ctx.font = isStory ? '800 54px "Fraunces", Georgia, serif' : '800 46px "Fraunces", Georgia, serif';
-  const archLines = wrapLines(ctx, result.primaryArchetype.name, innerW, 2);
+  ctx.font = isStory ? '800 50px "Fraunces", Georgia, serif' : '800 42px "Fraunces", Georgia, serif';
+  const archLines = wrapLines(ctx, result.primaryArchetype.name, diagColW, 2);
   archLines.forEach((line, idx) => {
-    ctx.fillText(line, innerX, y + idx * (isStory ? 58 : 50));
+    ctx.fillText(line, innerX, y + idx * (isStory ? 54 : 46));
   });
-  y += archLines.length * (isStory ? 58 : 50) + 6;
+  y += archLines.length * (isStory ? 54 : 46) + 6;
 
   ctx.fillStyle = COLORS.inkMuted;
-  ctx.font = 'italic 600 26px "Fraunces", Georgia, serif';
-  const tagLines = wrapLines(ctx, `"${result.primaryArchetype.tagline}"`, innerW, 2);
+  ctx.font = 'italic 600 24px "Fraunces", Georgia, serif';
+  const tagLines = wrapLines(ctx, `"${result.primaryArchetype.tagline}"`, diagColW, 2);
   tagLines.forEach((line, idx) => {
-    ctx.fillText(line, innerX, y + idx * 32);
+    ctx.fillText(line, innerX, y + idx * 30);
   });
-  y += tagLines.length * 32 + 10;
+  y += tagLines.length * 30 + 10;
 
   if (result.secondaryArchetype) {
     ctx.fillStyle = COLORS.ink;
-    ctx.font = '600 18px "IBM Plex Mono", monospace';
-    ctx.fillText(`COMORBIDADE ASSOCIADA: ${result.secondaryArchetype.name.toUpperCase()}`, innerX, y);
-    y += 28;
+    ctx.font = '600 16px "IBM Plex Mono", monospace';
+    const secLines = wrapLines(
+      ctx,
+      `COMORBIDADE ASSOCIADA: ${result.secondaryArchetype.name.toUpperCase()}`,
+      diagColW,
+      2,
+    );
+    secLines.forEach((line, idx) => {
+      ctx.fillText(line, innerX, y + idx * 20);
+    });
+    y += secLines.length * 20 + 6;
   }
 
-  y += 6;
+  drawCanvasInsufferabilityGauge(
+    ctx,
+    result.insufferability,
+    innerX + diagColW + diagGap,
+    diagStartY,
+    gaugeW,
+    gaugeH,
+  );
+
+  y = Math.max(y, diagStartY + gaugeH) + 12;
   drawDashedLine(ctx, innerX, y, innerX + innerW, y);
-  y += isStory ? 28 : 20;
+  y += isStory ? 26 : 18;
 
   // 5. 8 Clinical Indicators (Unified hairline bar chart + Card radar)
   ctx.fillStyle = COLORS.ink;

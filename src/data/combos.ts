@@ -1,5 +1,31 @@
 import { ALL_SUB_ENTRIES, SUB_ENTRIES_BY_GAME } from './subentries';
-import type { ComboRule, GameState } from '../types/laudo';
+import type { ComboRule, GameEntry, GameState } from '../types/laudo';
+
+function collectEffectiveCompletedIds(
+  sel: Record<string, GameState>,
+  allGames: GameEntry[],
+  subSel: Record<string, GameState> = {},
+  allowedIds?: Set<string>,
+): string[] {
+  const completedIds: string[] = [];
+  for (const game of allGames) {
+    if (allowedIds && !allowedIds.has(game.id)) continue;
+    const subs = SUB_ENTRIES_BY_GAME[game.id];
+    if (subs && subs.length > 0) {
+      const completedSubs = subs
+        .filter((sub) => subSel[sub.id] === 'completed')
+        .map((sub) => sub.id);
+      if (completedSubs.length > 0) {
+        completedIds.push(...completedSubs);
+        continue;
+      }
+    }
+    if (sel[game.id] === 'completed') {
+      completedIds.push(game.id);
+    }
+  }
+  return completedIds;
+}
 
 function isPlayed(state: GameState | undefined): boolean {
   return state !== undefined && state !== 'unplayed';
@@ -176,35 +202,20 @@ export const COMBOS: ComboRule[] = [
     severity: 'critico',
     referencedGameIds: [],
     match: (sel, allGames, subSel = {}) => {
-      const completedIds: string[] = [];
-      for (const game of allGames) {
-        const subs = SUB_ENTRIES_BY_GAME[game.id];
-        if (subs && subs.length > 0) {
-          const completedSubs = subs
-            .filter((sub) => subSel[sub.id] === 'completed')
-            .map((sub) => sub.id);
-          if (completedSubs.length > 0) {
-            completedIds.push(...completedSubs);
-            continue;
-          }
-        }
-        if (sel[game.id] === 'completed') {
-          completedIds.push(game.id);
-        }
-      }
+      const completedIds = collectEffectiveCompletedIds(sel, allGames, subSel);
       return completedIds.length >= 10 ? completedIds.slice(0, 5) : null;
     },
   },
   {
     id: 'acumulador-de-backlog',
-    title: 'Acumulador crônico de backlog',
+    title: 'Acumulador de cadáveres narrativos',
     description:
-      'Marcou 25+ jogos como "Joguei", mas zerou menos de 20% deles. Você coleciona telas iniciais igual a gente compra livro sem ler.',
+      'Começou 20+ jogos e terminou menos de 20% deles. Você coleciona telas iniciais igual a gente compra livro sem ler.',
     severity: 'grave',
     referencedGameIds: [],
     match: (sel) => {
       const entries = Object.entries(sel).filter(([, s]) => s !== 'unplayed');
-      if (entries.length < 25) return null;
+      if (entries.length < 20) return null;
       const beaten = entries.filter(([, s]) => s === 'beaten' || s === 'completed').length;
       if (beaten / entries.length < 0.2) {
         return entries
@@ -244,9 +255,9 @@ export const COMBOS: ComboRule[] = [
   },
   {
     id: 'kojima-dependente',
-    title: 'Vítima consensual de Hideo Kojima',
+    title: 'Testemunha de Kojima',
     description:
-      'Metal Gear + Death Stranding zerados. Você assiste a uma cutscene de 45 minutos sobre nanomaquinas e ainda chama de conciso.',
+      'Metal Gear + Death Stranding zerados. Você assiste a uma cutscene de 45 minutos sobre nanomáquinas e ainda chama de conciso.',
     severity: 'grave',
     referencedGameIds: ['metal-gear', 'death-stranding'],
     match: (sel) => hasAll(sel, ['metal-gear', 'death-stranding'], 'beaten'),
@@ -420,6 +431,177 @@ export const COMBOS: ComboRule[] = [
         ({ entry }) => entry.year >= 2025 && isPlayed(subSel[entry.id]),
       ).map(({ entry }) => entry.id);
       return recent.length >= 3 ? recent.slice(0, 5) : null;
+    },
+  },
+  // =========================================================================
+  // Comorbidades por contradição e comprometimento extremo
+  // =========================================================================
+  {
+    id: 'hipocrita-gourmet',
+    title: 'Hipócrita gourmet',
+    description:
+      'Platina indies autorais para posar de refinado no Twitter, mas abre FIFA e Call of Duty escondido toda sexta-feira.',
+    severity: 'grave',
+    referencedGameIds: ['fifa', 'call-of-duty'],
+    match: (sel) => {
+      if (!isPlayed(sel['fifa']) || !isPlayed(sel['call-of-duty'])) return null;
+      const indies = [
+        'hollow-knight',
+        'celeste',
+        'undertale',
+        'hades',
+        'dead-cells',
+        'cuphead',
+        'balatro',
+        'outer-wilds',
+        'stardew-valley',
+        'terraria',
+        'disco-elysium',
+      ].filter((id) => sel[id] === 'completed');
+      return indies.length >= 2 ? [...indies.slice(0, 3), 'fifa', 'call-of-duty'] : null;
+    },
+  },
+  {
+    id: 'sofrimento-horario-comercial',
+    title: 'Sofrimento em horário comercial',
+    description:
+      'Platina Soulslike de madrugada para relaxar e depois dirige caminhão ou administra fazenda em simulador de trabalho.',
+    severity: 'grave',
+    referencedGameIds: [],
+    match: (sel) => {
+      const soulsCompleted = [
+        'dark-souls',
+        'elden-ring',
+        'bloodborne',
+        'sekiro',
+        'lies-of-p',
+        'demons-souls',
+        'nioh',
+      ].filter((id) => sel[id] === 'completed');
+      const workSims = [
+        'stardew-valley',
+        'farming-simulator',
+        'euro-truck-simulator',
+        'factorio',
+        'cities-skylines',
+        'the-sims',
+        'animal-crossing',
+        'rollercoaster-tycoon',
+        'football-manager',
+      ].filter((id) => isPlayed(sel[id]));
+      if (soulsCompleted.length >= 2 && workSims.length >= 2) {
+        return [...soulsCompleted.slice(0, 2), ...workSims.slice(0, 2)];
+      }
+      return null;
+    },
+  },
+  {
+    id: 'sindrome-estocolmo-corporativa',
+    title: 'Síndrome de Estocolmo corporativa',
+    description:
+      'Zerou múltiplas franquias da Ubisoft mesmo reclamando de torre no mapa, ícone infinito e mapa genérico desde 2014.',
+    severity: 'grave',
+    referencedGameIds: ['assassins-creed', 'far-cry', 'splinter-cell'],
+    match: (sel) => {
+      const ubi = [
+        'assassins-creed',
+        'far-cry',
+        'splinter-cell',
+        'prince-of-persia',
+        'rayman',
+        'just-dance',
+      ].filter((id) => isBeatenOrMore(sel[id]));
+      return ubi.length >= 3 ? ubi.slice(0, 4) : null;
+    },
+  },
+  {
+    id: 'fiscal-diversao-alheia',
+    title: 'Fiscal de diversão alheia',
+    description:
+      'Zerou 4+ pedreiras difíceis e passou longe de qualquer jogo casual. Acredita que videogame sem punição é "filminho".',
+    severity: 'critico',
+    referencedGameIds: [],
+    match: (sel) => {
+      const casualIds = [
+        'the-sims',
+        'animal-crossing',
+        'stardew-valley',
+        'wii-sports',
+        'just-dance',
+        'mario-kart',
+        'minecraft',
+        'roblox',
+        'among-us',
+        'kirby',
+        'littlebigplanet',
+        'it-takes-two',
+      ];
+      if (casualIds.some((id) => isPlayed(sel[id]))) return null;
+      const hardBeaten = [
+        'dark-souls',
+        'elden-ring',
+        'bloodborne',
+        'sekiro',
+        'lies-of-p',
+        'demons-souls',
+        'nioh',
+        'celeste',
+        'cuphead',
+        'hollow-knight',
+        'dead-cells',
+        'battletoads',
+        'ghosts-n-goblins',
+        'contra',
+      ].filter((id) => isBeatenOrMore(sel[id]));
+      return hardBeaten.length >= 4 ? hardBeaten.slice(0, 5) : null;
+    },
+  },
+  {
+    id: 'poligamia-emocional-japonesa',
+    title: 'Poligamia emocional japonesa',
+    description:
+      'Final Fantasy, Persona, Kingdom Hearts e NieR zerados. Seu coração pertence simultaneamente a 14 personagens de cabelo espetado.',
+    severity: 'critico',
+    referencedGameIds: ['final-fantasy', 'persona', 'kingdom-hearts', 'nier'],
+    match: (sel) => hasAll(sel, ['final-fantasy', 'persona', 'kingdom-hearts', 'nier'], 'beaten'),
+  },
+  {
+    id: 'desempregado-honorario',
+    title: 'Desempregado honorário',
+    description:
+      'Platinou/completou 100% em 50 ou mais jogos. O INSS e a Receita Federal deveriam abrir sindicância sobre suas horas acordado.',
+    severity: 'critico',
+    referencedGameIds: [],
+    match: (sel, allGames, subSel = {}) => {
+      const completedIds = collectEffectiveCompletedIds(sel, allGames, subSel);
+      return completedIds.length >= 50 ? completedIds.slice(0, 5) : null;
+    },
+  },
+  {
+    id: 'funcionario-fromsoftware',
+    title: 'Funcionário não remunerado da FromSoftware',
+    description:
+      'Platinou 5 ou mais títulos da FromSoftware. Já decorou cada frame de rolamento e recusa férias remuneradas fora de pântano venenoso.',
+    severity: 'critico',
+    referencedGameIds: ['dark-souls', 'elden-ring', 'bloodborne', 'sekiro', 'demons-souls'],
+    match: (sel, allGames, subSel = {}) => {
+      const fromIds = new Set(['dark-souls', 'elden-ring', 'bloodborne', 'sekiro', 'demons-souls']);
+      const completedIds = collectEffectiveCompletedIds(sel, allGames, subSel, fromIds);
+      return completedIds.length >= 5 ? completedIds.slice(0, 5) : null;
+    },
+  },
+  {
+    id: 'assinante-vitalicio-ea',
+    title: 'Assinante vitalício da EA',
+    description:
+      'Marcou 5 ou mais edições de FIFA / EA Sports FC. Paga o salário anual do elenco do jogo para começar o Ultimate Team do zero todo setembro.',
+    severity: 'grave',
+    referencedGameIds: ['fifa'],
+    match: (_sel, _allGames, subSel = {}) => {
+      const fifaPlayed = (SUB_ENTRIES_BY_GAME['fifa'] ?? [])
+        .filter((e) => isPlayed(subSel[e.id]))
+        .map((e) => e.id);
+      return fifaPlayed.length >= 5 ? fifaPlayed.slice(0, 5) : null;
     },
   },
 ];

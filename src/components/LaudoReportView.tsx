@@ -2,6 +2,7 @@ import { ArrowLeft, Copy, Download, AlertTriangle, ShieldAlert, FileCheck2 } fro
 import { COMBOS } from '../data/combos';
 import type { LaudoResult, UnlockedCombo } from '../types/laudo';
 import { ClinicalCharts } from './ClinicalCharts';
+import { InsufferabilityGauge } from './InsufferabilityGauge';
 
 interface LaudoReportViewProps {
   result: LaudoResult;
@@ -95,32 +96,38 @@ export function LaudoReportView({
           </div>
         </div>
 
-        {/* Primary & Secondary Diagnosis */}
-        <section className="py-6 border-b border-dashed border-[#B8AA92]">
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#A81C1C]">
-            {result.primaryArchetype.cidCode}
-          </span>
-          <h3
-            className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1B18]"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            {result.primaryArchetype.name}
-          </h3>
-          <p
-            className="mt-2 text-lg sm:text-xl italic text-[#5C544B]"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            “{result.primaryArchetype.tagline}”
-          </p>
+        {/* Primary & Secondary Diagnosis + Insufferability Gauge */}
+        <section className="py-6 border-b border-dashed border-[#B8AA92] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#A81C1C]">
+              {result.primaryArchetype.cidCode}
+            </span>
+            <h3
+              className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1B18]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              {result.primaryArchetype.name}
+            </h3>
+            <p
+              className="mt-2 text-lg sm:text-xl italic text-[#5C544B]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              “{result.primaryArchetype.tagline}”
+            </p>
 
-          {result.secondaryArchetype && (
-            <div className="mt-4 inline-flex flex-wrap items-center gap-2 px-3 py-1.5 paper-card-sub rounded-sm font-mono text-xs">
-              <span className="font-bold text-[#A81C1C] uppercase">Comorbidade Secundária:</span>
-              <span className="font-semibold text-[#1E1B18]">
-                {result.secondaryArchetype.name}
-              </span>
-            </div>
-          )}
+            {result.secondaryArchetype && (
+              <div className="mt-4 inline-flex flex-wrap items-center gap-2 px-3 py-1.5 paper-card-sub rounded-sm font-mono text-xs">
+                <span className="font-bold text-[#A81C1C] uppercase">Comorbidade Secundária:</span>
+                <span className="font-semibold text-[#1E1B18]">
+                  {result.secondaryArchetype.name}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-5">
+            <InsufferabilityGauge insufferability={result.insufferability} />
+          </div>
         </section>
 
         {/* 8 Clinical Indicators */}

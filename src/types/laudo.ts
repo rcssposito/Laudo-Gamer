@@ -103,6 +103,12 @@ export interface ContradictionNote {
   detail: string;
 }
 
+export interface InsufferabilityResult {
+  score: number;
+  classification: string;
+  summary: string;
+}
+
 export interface AttributeMeta {
   key: AttributeKey;
   label: string;
@@ -149,6 +155,7 @@ export interface LaudoResult {
   attributes: AttributeScore[];
   unlockedCombos: UnlockedCombo[];
   contradictions: ContradictionNote[];
+  insufferability: InsufferabilityResult;
   categoryStats: CategoryStat[];
   diagnosisParagraphs: string[];
   prescription: string;

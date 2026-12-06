@@ -12,15 +12,16 @@ import type {
   ContradictionNote,
   GameEntry,
   GameState,
+  InsufferabilityResult,
   LaudoResult,
   UnlockedCombo,
 } from '../types/laudo';
 
 export const STATE_WEIGHTS: Record<GameState, number> = {
   unplayed: 0,
-  played: 1.0,
-  beaten: 2.2,
-  completed: 3.8,
+  played: 1,
+  beaten: 3,
+  completed: 5,
 };
 
 const SEVERITY_ORDER: Record<UnlockedCombo['severity'], number> = {
@@ -56,6 +57,28 @@ const ARCHETYPE_SUPPLY: Record<ArchetypeId, number> = (() => {
   return supply;
 })();
 
+const ATTRIBUTE_CATALOG_AVG: Record<AttributeKey, number> = (() => {
+  const totals: Record<AttributeKey, number> = {
+    masoquismo: 0,
+    pretensao: 0,
+    nostalgia: 0,
+    socializacao: 0,
+    emocional: 0,
+    financeiro: 0,
+    validacao: 0,
+    protagonista: 0,
+  };
+  for (const game of GAMES) {
+    for (const [k, delta] of Object.entries(game.attributes) as Array<[AttributeKey, number]>) {
+      totals[k] += delta;
+    }
+  }
+  for (const key of Object.keys(totals) as AttributeKey[]) {
+    totals[key] /= GAMES.length;
+  }
+  return totals;
+})();
+
 function clampInt(value: number, min = 0, max = 100): number {
   if (!Number.isFinite(value)) return min;
   return Math.max(min, Math.min(max, Math.round(value)));
@@ -89,9 +112,26 @@ function getAttributeSeverityTag(key: AttributeKey, score: number): string {
   return 'RESIDUAL';
 }
 
+function getEffectiveGameYear(
+  game: GameEntry,
+  subSelections: Record<string, GameState>,
+): number {
+  const gameSubs = SUB_ENTRIES_BY_GAME[game.id];
+  if (!gameSubs || gameSubs.length === 0) return game.year;
+  let maxSubYear = 0;
+  for (const sub of gameSubs) {
+    const s = subSelections[sub.id];
+    if (s && s !== 'unplayed' && sub.year > maxSubYear) {
+      maxSubYear = sub.year;
+    }
+  }
+  return maxSubYear > 0 ? maxSubYear : game.year;
+}
+
 function computeAttributes(
   touchedEntries: Array<{ game: GameEntry; state: GameState; weight: number }>,
   counts: LaudoResult['counts'],
+  subSelections: Record<string, GameState>,
   effectiveCompleted: number,
 ): AttributeScore[] {
   if (touchedEntries.length === 0) {
@@ -121,34 +161,45 @@ function computeAttributes(
   let totalWeight = 0;
   for (const { game, weight } of touchedEntries) {
     totalWeight += weight;
+    const effectiveYear = getEffectiveGameYear(game, subSelections);
     for (const [k, delta] of Object.entries(game.attributes) as Array<[AttributeKey, number]>) {
-      raw[k] += delta * weight;
+      const multiplier = k === 'nostalgia' && effectiveYear >= 2012 ? 0.45 : 1;
+      raw[k] += delta * weight * multiplier;
     }
   }
 
-  // Behavioral modifiers from 4-state completion habits
-  raw.masoquismo += effectiveCompleted * 3.5;
-  raw.validacao += effectiveCompleted * 4.5 + counts.beaten * 1.2;
-  raw.socializacao -= effectiveCompleted * 2.2;
-  raw.protagonista += counts.beaten * 1.4 + effectiveCompleted * 2.4;
-
-  const scaleDenom = 28 + totalWeight * 0.42;
-  const invDenom = 24 + totalWeight * 0.48;
+  const totalTouched = touchedEntries.length;
+  const safeWeight = Math.max(0.01, totalWeight);
+  const confidence = totalWeight / (totalWeight + 4.5);
+  const completedRatio = counts.completed / totalTouched;
+  const finishedRatio = (counts.beaten + counts.completed) / totalTouched;
+  const platinumLog = Math.log1p(effectiveCompleted);
 
   return ATTRIBUTE_META.map((meta) => {
-    const val = raw[meta.key];
-    let score: number;
+    const mean = raw[meta.key] / safeWeight;
+    let effectiveMean = mean;
 
-    if (meta.invertedGood) {
-      const base = meta.key === 'socializacao' ? 72 : 80;
-      const shift = Math.tanh(val / invDenom) * 62;
-      score = clampInt(base + shift, 4, 98);
+    if (meta.key === 'masoquismo') {
+      effectiveMean += completedRatio * 1.4 + Math.min(1.6, platinumLog * 0.35);
+    } else if (meta.key === 'validacao') {
+      effectiveMean += completedRatio * 2.0 + finishedRatio * 0.6 + Math.min(1.8, platinumLog * 0.4);
+    } else if (meta.key === 'protagonista') {
+      effectiveMean += finishedRatio * 1.1 + completedRatio * 0.8;
+    } else if (meta.key === 'socializacao') {
+      effectiveMean -= completedRatio * 1.6 + Math.min(1.8, Math.log1p(totalTouched) * 0.35);
+    }
+
+    let score: number;
+    if (meta.key === 'financeiro') {
+      score = clampInt(86 + Math.tanh(effectiveMean / 4.2) * 76 * confidence, 4, 98);
+    } else if (meta.key === 'socializacao') {
+      score = clampInt(70 + Math.tanh(effectiveMean / 4.0) * 60 * confidence, 4, 98);
     } else {
-      const positivePart = Math.max(0, val);
-      const negativeDrag = Math.min(0, val) * 0.25;
-      const curve = 1 - Math.exp(-positivePart / scaleDenom);
-      const base = 12 + Math.min(8, touchedEntries.length * 0.35);
-      score = clampInt(base + curve * 86 + negativeDrag, 5, 99);
+      const scale = Math.max(1.0, ATTRIBUTE_CATALOG_AVG[meta.key]) * 1.15 + 1.4;
+      const positiveMean = Math.max(0, effectiveMean);
+      const negativeDrag = Math.min(0, effectiveMean) * 3.5;
+      const curve = 1 - Math.exp(-positiveMean / scale);
+      score = clampInt(10 + 88 * confidence * curve + negativeDrag, 5, 99);
     }
 
     return {
@@ -191,20 +242,7 @@ function computeArchetypes(
       rawScores[archId] += affinity * weight;
     }
 
-    const gameSubs = SUB_ENTRIES_BY_GAME[game.id];
-    let effectiveYear = game.year;
-    if (gameSubs && gameSubs.length > 0) {
-      let maxSubYear = 0;
-      for (const sub of gameSubs) {
-        const s = subSelections[sub.id];
-        if (s && s !== 'unplayed' && sub.year > maxSubYear) {
-          maxSubYear = sub.year;
-        }
-      }
-      if (maxSubYear > 0) {
-        effectiveYear = maxSubYear;
-      }
-    }
+    const effectiveYear = getEffectiveGameYear(game, subSelections);
     if (effectiveYear >= 2012) {
       modernCount += 1;
     }
@@ -314,6 +352,111 @@ function detectContradictions(
   }
 
   return notes.slice(0, 3);
+}
+
+export function classifyInsufferability(score: number): {
+  classification: string;
+  summary: string;
+} {
+  const s = clampInt(score, 0, 100);
+  if (s >= 100) {
+    return {
+      classification: 'Administrador de fórum',
+      summary:
+        'Atingiu a forma final: modera discussões de internet às 3h da manhã e corrige a pronúncia de nomes japoneses em voz alta.',
+    };
+  }
+  if (s >= 95) {
+    return {
+      classification: 'Inimigo do convívio humano',
+      summary:
+        'Já perdeu amizades reais defendendo a honra de estúdio bilionário e dificuldade artificial.',
+    };
+  }
+  if (s >= 80) {
+    return {
+      classification: 'Socialmente exaustivo',
+      summary:
+        'O paciente apresenta risco elevado de transformar qualquer conversa casual em uma discussão sobre game design.',
+    };
+  }
+  if (s >= 60) {
+    return {
+      classification: 'Socialmente inconveniente',
+      summary:
+        'Interrompe conversas normais para explicar a lore de franquia obscura que ninguém perguntou.',
+    };
+  }
+  if (s >= 40) {
+    return {
+      classification: 'Portador de opiniões questionáveis',
+      summary:
+        'Já defendeu jogo ruim em roda de amigos usando o argumento de que "melhora depois de 40 horas".',
+    };
+  }
+  if (s >= 20) {
+    return {
+      classification: 'Casual funcional',
+      summary:
+        'Joga por diversão e fecha o videogame sem abrir planilha. Um espécime cada vez mais raro na natureza.',
+    };
+  }
+  return {
+    classification: 'Civil desinformado',
+    summary:
+      'Ainda consegue participar de um churrasco sem citar taxa de quadros, latência ou nota no Metacritic.',
+  };
+}
+
+function computeInsufferability(
+  attrMap: Record<AttributeKey, number>,
+  totalTouched: number,
+  totalSubTouched: number,
+  counts: LaudoResult['counts'],
+  effectiveCompleted: number,
+  unlockedCombos: UnlockedCombo[],
+  contradictions: ContradictionNote[],
+): InsufferabilityResult {
+  if (totalTouched === 0) {
+    return {
+      score: 0,
+      ...classifyInsufferability(0),
+    };
+  }
+
+  const attrSignal =
+    (attrMap.pretensao * 1.35 +
+      attrMap.masoquismo * 1.25 +
+      attrMap.validacao * 1.15 +
+      attrMap.nostalgia * 1.05 +
+      (100 - attrMap.socializacao) * 1.15 +
+      attrMap.emocional * 0.65 +
+      attrMap.protagonista * 0.65 +
+      (100 - attrMap.financeiro) * 0.55) /
+    7.8;
+
+  const volumeSignal = Math.min(24, Math.log1p(totalTouched + totalSubTouched * 0.35) * 4.6);
+  const completionSignal = Math.min(
+    20,
+    Math.log1p(effectiveCompleted) * 3.8 + (counts.completed / totalTouched) * 5.0,
+  );
+  const comboSignal = Math.min(
+    22,
+    unlockedCombos.reduce(
+      (acc, c) => acc + (c.severity === 'critico' ? 3.2 : c.severity === 'grave' ? 1.8 : 1.0),
+      0,
+    ) +
+      contradictions.length * 1.5,
+  );
+
+  const confidence = 0.45 + 0.55 * Math.min(1, totalTouched / 6);
+  const rawScore = (attrSignal * 0.62 + volumeSignal + completionSignal + comboSignal) * confidence;
+  const score = clampInt(rawScore, 0, 100);
+
+  return {
+    score,
+    ...classifyInsufferability(score),
+  };
 }
 
 function buildDiagnosisParagraphs(
@@ -468,7 +611,7 @@ export function evaluateLaudo(
   }
 
   const totalTouched = touchedEntries.length;
-  const attributes = computeAttributes(touchedEntries, counts, effectiveCompleted);
+  const attributes = computeAttributes(touchedEntries, counts, subSelections, effectiveCompleted);
   const attrMap = attributes.reduce(
     (acc, item) => {
       acc[item.key] = item.score;
@@ -509,6 +652,15 @@ export function evaluateLaudo(
   unlockedCombos.sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity]);
 
   const contradictions = detectContradictions(selections, touchedEntries, counts, attrMap);
+  const insufferability = computeInsufferability(
+    attrMap,
+    totalTouched,
+    totalSubTouched,
+    counts,
+    effectiveCompleted,
+    unlockedCombos,
+    contradictions,
+  );
 
   const categoryStats: CategoryStat[] = CATEGORIES.map((cat) => {
     const catGames = GAMES.filter((g) => g.category === cat.id);
@@ -571,6 +723,7 @@ export function evaluateLaudo(
     attributes,
     unlockedCombos,
     contradictions,
+    insufferability,
     categoryStats,
     diagnosisParagraphs: paragraphs,
     prescription,
@@ -584,6 +737,7 @@ export function formatLaudoAsText(result: LaudoResult): string {
     `📋 LAUDO GAMER — Protocolo ${result.protocolId}`,
     `Paciente: ${result.patientName}`,
     `Carimbo: [${result.clinicalStamp}]`,
+    `🌡️ Índice de Insuportabilidade: ${result.insufferability.score}% — ${result.insufferability.classification}`,
     '',
     `🩺 Diagnóstico Principal: ${result.primaryArchetype.name}`,
     `   "${result.primaryArchetype.tagline}"`,
