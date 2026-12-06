@@ -175,53 +175,17 @@ export function TriageView({
     <div className="pb-28">
       {/* Clinical Instructions + Legend */}
       <section className="paper-dossier rounded-sm p-4 sm:p-5 mb-4">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
           <div>
             <h2 className="text-xs font-mono font-bold uppercase tracking-[0.12em] text-[#A81C1C]">
               Protocolo de Anamnese — Passo 1
             </h2>
-          </div>
-
-          <div className="flex flex-col gap-2 md:items-end text-xs font-mono">
-            <div
-              className="inline-flex self-start md:self-end rounded-sm border border-[#B8AA92] bg-[#F6EFE2] p-0.5"
-              role="group"
-              aria-label="Modo de preenchimento"
-            >
-              <button
-                type="button"
-                onClick={() => setTriageMode('list')}
-                aria-pressed={triageMode === 'list'}
-                className={`min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-mono text-xs font-semibold cursor-pointer transition-colors ${
-                  triageMode === 'list'
-                    ? 'bg-[#1E1B18] text-[#FAF6EE]'
-                    : 'text-[#5C544B] hover:text-[#1E1B18]'
-                }`}
-              >
-                <List className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Lista</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setTriageMode('quick')}
-                aria-pressed={triageMode === 'quick'}
-                className={`min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-mono text-xs font-semibold cursor-pointer transition-colors ${
-                  triageMode === 'quick'
-                    ? 'bg-[#A81C1C] text-[#FAF6EE]'
-                    : 'text-[#A81C1C] hover:bg-[#A81C1C]/10'
-                }`}
-              >
-                <Zap className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Triagem Rápida</span>
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#EFE8D8] border border-[#D3C7B2] text-[#5C544B]">
+            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#EFE8D8] border border-[#D3C7B2] text-[#5C544B]">
                 ⬜ Nunca joguei
               </span>
               <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E]">
-                🟨 Joguei
+                🟨 Jogou mais de uma vez por opção
               </span>
               <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#DCFCE7] border border-[#22C55E] text-[#166534]">
                 🟩 Zerei
@@ -230,6 +194,39 @@ export function TriageView({
                 🟪 100%
               </span>
             </div>
+          </div>
+
+          <div
+            className="inline-flex self-start shrink-0 rounded-sm border border-[#B8AA92] bg-[#F6EFE2] p-0.5 text-xs font-mono"
+            role="group"
+            aria-label="Modo de preenchimento"
+          >
+            <button
+              type="button"
+              onClick={() => setTriageMode('list')}
+              aria-pressed={triageMode === 'list'}
+              className={`min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-mono text-xs font-semibold cursor-pointer transition-colors ${
+                triageMode === 'list'
+                  ? 'bg-[#1E1B18] text-[#FAF6EE]'
+                  : 'text-[#5C544B] hover:text-[#1E1B18]'
+              }`}
+            >
+              <List className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Lista</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTriageMode('quick')}
+              aria-pressed={triageMode === 'quick'}
+              className={`min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-mono text-xs font-semibold cursor-pointer transition-colors ${
+                triageMode === 'quick'
+                  ? 'bg-[#A81C1C] text-[#FAF6EE]'
+                  : 'text-[#A81C1C] hover:bg-[#A81C1C]/10'
+              }`}
+            >
+              <Zap className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Triagem Rápida</span>
+            </button>
           </div>
         </div>
 
