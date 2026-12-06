@@ -31,6 +31,31 @@ const SEVERITY_ORDER: Record<UnlockedCombo['severity'], number> = {
 
 const GAMES_BY_ID = new Map<string, GameEntry>(GAMES.map((g) => [g.id, g]));
 
+const ARCHETYPE_SUPPLY: Record<ArchetypeId, number> = (() => {
+  const supply: Record<ArchetypeId, number> = {
+    'masoquista-gourmet': 0,
+    'depressivo-orquestrado': 0,
+    'insalubre-social': 0,
+    'assinante-de-boleto': 0,
+    'clt-voluntario': 0,
+    'procrastinador-medieval': 0,
+    'viuvo-da-industria': 0,
+    'sommelier-de-pixels': 0,
+    'ansioso-recreativo': 0,
+    'ditador-de-apartamento': 0,
+    'piloto-de-sofa': 0,
+    'turista-de-tutorial': 0,
+  };
+  for (const game of GAMES) {
+    for (const [archId, affinity] of Object.entries(game.archetypes) as Array<
+      [ArchetypeId, number]
+    >) {
+      supply[archId] += affinity;
+    }
+  }
+  return supply;
+})();
+
 function clampInt(value: number, min = 0, max = 100): number {
   if (!Number.isFinite(value)) return min;
   return Math.max(min, Math.min(max, Math.round(value)));
@@ -138,8 +163,9 @@ function computeAttributes(
 function computeArchetypes(
   touchedEntries: Array<{ game: GameEntry; state: GameState; weight: number }>,
   counts: LaudoResult['counts'],
+  subSelections: Record<string, GameState>,
 ): Array<{ archetype: ArchetypeDefinition; score: number }> {
-  const scores: Record<ArchetypeId, number> = {
+  const rawScores: Record<ArchetypeId, number> = {
     'masoquista-gourmet': 0,
     'depressivo-orquestrado': 0,
     'insalubre-social': 0,
@@ -154,29 +180,62 @@ function computeArchetypes(
     'turista-de-tutorial': 0,
   };
 
+  let modernCount = 0;
+
   for (const { game, weight } of touchedEntries) {
     for (const [archId, affinity] of Object.entries(game.archetypes) as Array<
       [ArchetypeId, number]
     >) {
-      scores[archId] += affinity * weight;
+      rawScores[archId] += affinity * weight;
+    }
+
+    const gameSubs = SUB_ENTRIES_BY_GAME[game.id];
+    let effectiveYear = game.year;
+    if (gameSubs && gameSubs.length > 0) {
+      let maxSubYear = 0;
+      for (const sub of gameSubs) {
+        const s = subSelections[sub.id];
+        if (s && s !== 'unplayed' && sub.year > maxSubYear) {
+          maxSubYear = sub.year;
+        }
+      }
+      if (maxSubYear > 0) {
+        effectiveYear = maxSubYear;
+      }
+    }
+    if (effectiveYear >= 2012) {
+      modernCount += 1;
     }
   }
 
   const totalTouched = touchedEntries.length;
   const finished = counts.beaten + counts.completed;
 
+  const scores: Record<ArchetypeId, number> = { ...rawScores };
+  for (const id of Object.keys(ARCHETYPES) as ArchetypeId[]) {
+    if (id === 'turista-de-tutorial') continue;
+    const supply = Math.max(45, ARCHETYPE_SUPPLY[id]);
+    scores[id] = (rawScores[id] / Math.pow(supply, 0.7)) * 18;
+  }
+
   if (totalTouched === 0) {
     scores['turista-de-tutorial'] = 100;
   } else {
+    const modernRatio = modernCount / totalTouched;
+    if (modernRatio > 0.3) {
+      const dampener = Math.max(0.22, 1 - (modernRatio - 0.3) * 1.25);
+      scores['viuvo-da-industria'] *= dampener;
+    }
+
     if (totalTouched <= 4 && finished === 0) {
-      scores['turista-de-tutorial'] += 18;
+      scores['turista-de-tutorial'] += 14;
     } else if (totalTouched >= 6 && finished / totalTouched < 0.12) {
-      scores['turista-de-tutorial'] += totalTouched * 0.9;
+      scores['turista-de-tutorial'] += totalTouched * 0.65;
     }
 
     // Extra affinity for 100% completionists in masoquismo/validacao archetypes
     if (counts.completed >= 5) {
-      scores['masoquista-gourmet'] += counts.completed * 0.8;
+      scores['masoquista-gourmet'] += counts.completed * 0.55;
     }
   }
 
@@ -402,7 +461,7 @@ export function evaluateLaudo(
     {} as Record<AttributeKey, number>,
   );
 
-  const archetypeScores = computeArchetypes(touchedEntries, counts);
+  const archetypeScores = computeArchetypes(touchedEntries, counts, subSelections);
   const primaryArchetype = archetypeScores[0].archetype;
   const secondaryCandidate = archetypeScores[1];
   const secondaryArchetype =

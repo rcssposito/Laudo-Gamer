@@ -9,7 +9,7 @@ export const GAMES: GameEntry[] = [
     name: 'Pong',
     year: 1972,
     category: 'classicos',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 9, pretensao: 4 },
   },
   {
@@ -33,7 +33,7 @@ export const GAMES: GameEntry[] = [
     name: 'Space Invaders',
     year: 1978,
     category: 'classicos',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 8 },
   },
   {
@@ -49,7 +49,7 @@ export const GAMES: GameEntry[] = [
     name: 'Asteroids',
     year: 1979,
     category: 'classicos',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 8, pretensao: 3 },
   },
   {
@@ -57,7 +57,7 @@ export const GAMES: GameEntry[] = [
     name: 'Galaga',
     year: 1981,
     category: 'classicos',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 8 },
   },
   {
@@ -89,7 +89,7 @@ export const GAMES: GameEntry[] = [
     name: 'Contra',
     year: 1987,
     category: 'classicos',
-    archetypes: { 'viuvo-da-industria': 4, 'masoquista-gourmet': 2 },
+    archetypes: { 'viuvo-da-industria': 3, 'masoquista-gourmet': 2 },
     attributes: { nostalgia: 8, masoquismo: 6 },
   },
   {
@@ -97,7 +97,7 @@ export const GAMES: GameEntry[] = [
     name: 'Double Dragon',
     year: 1987,
     category: 'classicos',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 8 },
   },
   {
@@ -105,7 +105,7 @@ export const GAMES: GameEntry[] = [
     name: 'Streets of Rage',
     year: 1991,
     category: 'classicos',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 8, emocional: 2 },
   },
   {
@@ -113,7 +113,7 @@ export const GAMES: GameEntry[] = [
     name: 'Golden Axe',
     year: 1989,
     category: 'classicos',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 8 },
   },
   {
@@ -129,7 +129,7 @@ export const GAMES: GameEntry[] = [
     name: 'Earthworm Jim',
     year: 1994,
     category: 'classicos',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 8, masoquismo: 4 },
   },
   {
@@ -153,7 +153,7 @@ export const GAMES: GameEntry[] = [
     name: 'Frogger',
     year: 1981,
     category: 'classicos',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 8 },
   },
   {
@@ -173,7 +173,7 @@ export const GAMES: GameEntry[] = [
     name: 'Super Mario',
     year: 1985,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 2 },
+    archetypes: { 'procrastinador-medieval': 1 },
     attributes: { nostalgia: 6, socializacao: 2 },
   },
   {
@@ -181,7 +181,7 @@ export const GAMES: GameEntry[] = [
     name: 'Sonic the Hedgehog',
     year: 1991,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 3 },
+    archetypes: { 'viuvo-da-industria': 2 },
     attributes: { nostalgia: 7, emocional: 2, validacao: 3 },
   },
   {
@@ -189,7 +189,7 @@ export const GAMES: GameEntry[] = [
     name: 'The Legend of Zelda',
     year: 1986,
     category: 'plataforma',
-    archetypes: { 'procrastinador-medieval': 2, 'viuvo-da-industria': 2, 'sommelier-de-pixels': 1 },
+    archetypes: { 'procrastinador-medieval': 2, 'sommelier-de-pixels': 1 },
     attributes: { nostalgia: 6, pretensao: 4, protagonista: 4 },
   },
   {
@@ -197,7 +197,7 @@ export const GAMES: GameEntry[] = [
     name: 'Crash Bandicoot',
     year: 1996,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 3, 'masoquista-gourmet': 1 },
+    archetypes: { 'viuvo-da-industria': 2, 'masoquista-gourmet': 1 },
     attributes: { nostalgia: 7, masoquismo: 4 },
   },
   {
@@ -205,7 +205,7 @@ export const GAMES: GameEntry[] = [
     name: 'Spyro the Dragon',
     year: 1998,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 3 },
+    archetypes: { 'viuvo-da-industria': 2 },
     attributes: { nostalgia: 7 },
   },
   {
@@ -213,7 +213,7 @@ export const GAMES: GameEntry[] = [
     name: 'Mega Man',
     year: 1987,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 4, 'masoquista-gourmet': 2 },
+    archetypes: { 'viuvo-da-industria': 3, 'masoquista-gourmet': 2 },
     attributes: { nostalgia: 8, masoquismo: 6 },
   },
   {
@@ -221,7 +221,7 @@ export const GAMES: GameEntry[] = [
     name: 'Castlevania',
     year: 1986,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 3, 'sommelier-de-pixels': 2, 'masoquista-gourmet': 1 },
+    archetypes: { 'viuvo-da-industria': 2, 'sommelier-de-pixels': 2, 'masoquista-gourmet': 1 },
     attributes: { nostalgia: 8, pretensao: 5, masoquismo: 5 },
   },
   {
@@ -237,7 +237,7 @@ export const GAMES: GameEntry[] = [
     name: 'Rayman',
     year: 1995,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 2, 'sommelier-de-pixels': 1 },
+    archetypes: { 'sommelier-de-pixels': 2 },
     attributes: { nostalgia: 6, masoquismo: 3 },
   },
   {
@@ -245,7 +245,7 @@ export const GAMES: GameEntry[] = [
     name: 'Kirby',
     year: 1992,
     category: 'plataforma',
-    archetypes: { 'clt-voluntario': 2, 'viuvo-da-industria': 2 },
+    archetypes: { 'clt-voluntario': 2 },
     attributes: { nostalgia: 5, masoquismo: -3, emocional: 3 },
   },
   {
@@ -253,7 +253,7 @@ export const GAMES: GameEntry[] = [
     name: 'Banjo-Kazooie',
     year: 1998,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 8 },
   },
   {
@@ -261,7 +261,7 @@ export const GAMES: GameEntry[] = [
     name: 'Ratchet & Clank',
     year: 2002,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 2 },
+    archetypes: { 'procrastinador-medieval': 1 },
     attributes: { nostalgia: 5, protagonista: 2 },
   },
   {
@@ -269,7 +269,7 @@ export const GAMES: GameEntry[] = [
     name: 'Jak and Daxter',
     year: 2001,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 3 },
+    archetypes: { 'viuvo-da-industria': 2 },
     attributes: { nostalgia: 6 },
   },
   {
@@ -277,7 +277,7 @@ export const GAMES: GameEntry[] = [
     name: 'Sly Cooper',
     year: 2002,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 3 },
+    archetypes: { 'viuvo-da-industria': 2 },
     attributes: { nostalgia: 6, pretensao: 2 },
   },
   {
@@ -309,7 +309,7 @@ export const GAMES: GameEntry[] = [
     name: 'Astro Bot',
     year: 2018,
     category: 'plataforma',
-    archetypes: { 'viuvo-da-industria': 2 },
+    archetypes: { 'sommelier-de-pixels': 1 },
     attributes: { nostalgia: 5, emocional: 3 },
   },
   {
@@ -337,7 +337,7 @@ export const GAMES: GameEntry[] = [
     name: 'Final Fantasy',
     year: 1987,
     category: 'rpg',
-    archetypes: { 'depressivo-orquestrado': 5, 'viuvo-da-industria': 2 },
+    archetypes: { 'depressivo-orquestrado': 5 },
     attributes: { emocional: 8, nostalgia: 6, protagonista: 6, socializacao: -2 },
   },
   {
@@ -345,7 +345,7 @@ export const GAMES: GameEntry[] = [
     name: 'Dragon Quest',
     year: 1986,
     category: 'rpg',
-    archetypes: { 'viuvo-da-industria': 3, 'depressivo-orquestrado': 3 },
+    archetypes: { 'depressivo-orquestrado': 3 },
     attributes: { nostalgia: 7, emocional: 4, pretensao: 3 },
   },
   {
@@ -353,7 +353,7 @@ export const GAMES: GameEntry[] = [
     name: 'Chrono (Trigger / Cross)',
     year: 1995,
     category: 'rpg',
-    archetypes: { 'depressivo-orquestrado': 4, 'viuvo-da-industria': 4 },
+    archetypes: { 'depressivo-orquestrado': 4, 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 9, emocional: 7, pretensao: 5 },
   },
   {
@@ -361,7 +361,7 @@ export const GAMES: GameEntry[] = [
     name: 'Pokémon',
     year: 1996,
     category: 'rpg',
-    archetypes: { 'viuvo-da-industria': 2, 'assinante-de-boleto': 2 },
+    archetypes: { 'assinante-de-boleto': 2 },
     attributes: { nostalgia: 7, financeiro: -4, emocional: 3 },
   },
   {
@@ -393,7 +393,7 @@ export const GAMES: GameEntry[] = [
     name: 'Fallout',
     year: 1997,
     category: 'rpg',
-    archetypes: { 'procrastinador-medieval': 4, 'viuvo-da-industria': 2 },
+    archetypes: { 'procrastinador-medieval': 4 },
     attributes: { protagonista: 6, pretensao: 4, nostalgia: 4 },
   },
   {
@@ -409,7 +409,7 @@ export const GAMES: GameEntry[] = [
     name: 'Diablo',
     year: 1996,
     category: 'rpg',
-    archetypes: { 'clt-voluntario': 2, 'viuvo-da-industria': 2 },
+    archetypes: { 'clt-voluntario': 2 },
     attributes: { nostalgia: 5, masoquismo: 4, financeiro: -3 },
   },
   {
@@ -457,7 +457,7 @@ export const GAMES: GameEntry[] = [
     name: 'Octopath Traveler',
     year: 2018,
     category: 'rpg',
-    archetypes: { 'depressivo-orquestrado': 3, 'viuvo-da-industria': 2 },
+    archetypes: { 'depressivo-orquestrado': 3, 'sommelier-de-pixels': 2 },
     attributes: { nostalgia: 5, pretensao: 4, emocional: 4 },
   },
   {
@@ -465,7 +465,7 @@ export const GAMES: GameEntry[] = [
     name: 'Digimon',
     year: 1999,
     category: 'rpg',
-    archetypes: { 'viuvo-da-industria': 2, 'depressivo-orquestrado': 2 },
+    archetypes: { 'depressivo-orquestrado': 2 },
     attributes: { nostalgia: 7, emocional: 4 },
   },
   {
@@ -473,7 +473,7 @@ export const GAMES: GameEntry[] = [
     name: 'Yu-Gi-Oh!',
     year: 1998,
     category: 'rpg',
-    archetypes: { 'viuvo-da-industria': 2, 'insalubre-social': 1 },
+    archetypes: { 'insalubre-social': 1, 'assinante-de-boleto': 1 },
     attributes: { nostalgia: 6, financeiro: -5, validacao: 4 },
   },
   {
@@ -533,7 +533,7 @@ export const GAMES: GameEntry[] = [
     name: 'Tomb Raider',
     year: 1996,
     category: 'acao',
-    archetypes: { 'viuvo-da-industria': 2, 'procrastinador-medieval': 2 },
+    archetypes: { 'procrastinador-medieval': 2 },
     attributes: { nostalgia: 5, protagonista: 4 },
   },
   {
@@ -549,7 +549,7 @@ export const GAMES: GameEntry[] = [
     name: 'Metal Gear',
     year: 1987,
     category: 'acao',
-    archetypes: { 'sommelier-de-pixels': 3, 'depressivo-orquestrado': 2, 'viuvo-da-industria': 2 },
+    archetypes: { 'sommelier-de-pixels': 3, 'depressivo-orquestrado': 2 },
     attributes: { pretensao: 8, protagonista: 7, nostalgia: 5 },
   },
   {
@@ -597,7 +597,7 @@ export const GAMES: GameEntry[] = [
     name: 'Shenmue',
     year: 1999,
     category: 'acao',
-    archetypes: { 'viuvo-da-industria': 4, 'clt-voluntario': 2 },
+    archetypes: { 'viuvo-da-industria': 3, 'clt-voluntario': 2 },
     attributes: { nostalgia: 8, pretensao: 5 },
   },
   {
@@ -613,7 +613,7 @@ export const GAMES: GameEntry[] = [
     name: 'Splinter Cell',
     year: 2002,
     category: 'acao',
-    archetypes: { 'viuvo-da-industria': 3 },
+    archetypes: { 'viuvo-da-industria': 2 },
     attributes: { nostalgia: 6, protagonista: 4 },
   },
   {
@@ -665,7 +665,7 @@ export const GAMES: GameEntry[] = [
     name: 'Resident Evil',
     year: 1996,
     category: 'terror',
-    archetypes: { 'ansioso-recreativo': 5, 'viuvo-da-industria': 2 },
+    archetypes: { 'ansioso-recreativo': 5 },
     attributes: { masoquismo: 4, nostalgia: 5, protagonista: 4 },
   },
   {
@@ -721,7 +721,7 @@ export const GAMES: GameEntry[] = [
     name: 'Alone in the Dark',
     year: 1992,
     category: 'terror',
-    archetypes: { 'ansioso-recreativo': 3, 'viuvo-da-industria': 4 },
+    archetypes: { 'ansioso-recreativo': 3, 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 7, pretensao: 4 },
   },
   {
@@ -829,7 +829,7 @@ export const GAMES: GameEntry[] = [
     name: 'Doom',
     year: 1993,
     category: 'fps',
-    archetypes: { 'viuvo-da-industria': 3, 'masoquista-gourmet': 2 },
+    archetypes: { 'masoquista-gourmet': 2 },
     attributes: { nostalgia: 6, protagonista: 5, masoquismo: 4 },
   },
   {
@@ -837,7 +837,7 @@ export const GAMES: GameEntry[] = [
     name: 'Quake',
     year: 1996,
     category: 'fps',
-    archetypes: { 'viuvo-da-industria': 4, 'insalubre-social': 2 },
+    archetypes: { 'viuvo-da-industria': 3, 'insalubre-social': 2 },
     attributes: { nostalgia: 7, masoquismo: 4 },
   },
   {
@@ -845,7 +845,7 @@ export const GAMES: GameEntry[] = [
     name: 'Half-Life',
     year: 1998,
     category: 'fps',
-    archetypes: { 'viuvo-da-industria': 3, 'sommelier-de-pixels': 3 },
+    archetypes: { 'sommelier-de-pixels': 3 },
     attributes: { nostalgia: 6, pretensao: 7 },
   },
   {
@@ -877,7 +877,7 @@ export const GAMES: GameEntry[] = [
     name: 'Halo',
     year: 2001,
     category: 'fps',
-    archetypes: { 'viuvo-da-industria': 2, 'insalubre-social': 2 },
+    archetypes: { 'insalubre-social': 2 },
     attributes: { nostalgia: 5, protagonista: 6 },
   },
   {
@@ -901,7 +901,7 @@ export const GAMES: GameEntry[] = [
     name: 'GoldenEye 007',
     year: 1997,
     category: 'fps',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 8, socializacao: 3 },
   },
   {
@@ -909,7 +909,7 @@ export const GAMES: GameEntry[] = [
     name: 'Max Payne',
     year: 2001,
     category: 'fps',
-    archetypes: { 'depressivo-orquestrado': 3, 'viuvo-da-industria': 2 },
+    archetypes: { 'depressivo-orquestrado': 3 },
     attributes: { emocional: 6, nostalgia: 5, protagonista: 5 },
   },
   {
@@ -925,7 +925,7 @@ export const GAMES: GameEntry[] = [
     name: 'Gears of War',
     year: 2006,
     category: 'fps',
-    archetypes: { 'viuvo-da-industria': 2, 'insalubre-social': 2 },
+    archetypes: { 'insalubre-social': 2 },
     attributes: { nostalgia: 4, protagonista: 5 },
   },
   {
@@ -949,7 +949,7 @@ export const GAMES: GameEntry[] = [
     name: 'Team Fortress 2',
     year: 2007,
     category: 'fps',
-    archetypes: { 'insalubre-social': 3, 'viuvo-da-industria': 2 },
+    archetypes: { 'insalubre-social': 3 },
     attributes: { nostalgia: 5, financeiro: -3, socializacao: 2 },
   },
   {
@@ -973,7 +973,7 @@ export const GAMES: GameEntry[] = [
     name: 'Wolfenstein',
     year: 1992,
     category: 'fps',
-    archetypes: { 'viuvo-da-industria': 3 },
+    archetypes: { 'masoquista-gourmet': 1 },
     attributes: { nostalgia: 6, protagonista: 4 },
   },
   {
@@ -993,7 +993,7 @@ export const GAMES: GameEntry[] = [
     name: 'Street Fighter',
     year: 1987,
     category: 'luta',
-    archetypes: { 'viuvo-da-industria': 3, 'insalubre-social': 2, 'masoquista-gourmet': 2 },
+    archetypes: { 'insalubre-social': 2, 'masoquista-gourmet': 2 },
     attributes: { nostalgia: 6, validacao: 5, masoquismo: 4 },
   },
   {
@@ -1001,7 +1001,7 @@ export const GAMES: GameEntry[] = [
     name: 'Mortal Kombat',
     year: 1992,
     category: 'luta',
-    archetypes: { 'viuvo-da-industria': 3, 'assinante-de-boleto': 1 },
+    archetypes: { 'assinante-de-boleto': 1, 'insalubre-social': 1 },
     attributes: { nostalgia: 6, validacao: 4, financeiro: -2 },
   },
   {
@@ -1017,7 +1017,7 @@ export const GAMES: GameEntry[] = [
     name: 'The King of Fighters',
     year: 1994,
     category: 'luta',
-    archetypes: { 'viuvo-da-industria': 4, 'masoquista-gourmet': 2 },
+    archetypes: { 'viuvo-da-industria': 3, 'masoquista-gourmet': 2 },
     attributes: { nostalgia: 8, masoquismo: 5, validacao: 4 },
   },
   {
@@ -1033,7 +1033,7 @@ export const GAMES: GameEntry[] = [
     name: 'Soulcalibur',
     year: 1998,
     category: 'luta',
-    archetypes: { 'viuvo-da-industria': 3 },
+    archetypes: { 'viuvo-da-industria': 2 },
     attributes: { nostalgia: 6, protagonista: 3 },
   },
   {
@@ -1049,7 +1049,7 @@ export const GAMES: GameEntry[] = [
     name: 'Virtua Fighter',
     year: 1993,
     category: 'luta',
-    archetypes: { 'viuvo-da-industria': 4 },
+    archetypes: { 'viuvo-da-industria': 3 },
     attributes: { nostalgia: 7, pretensao: 4 },
   },
   {
@@ -1097,7 +1097,7 @@ export const GAMES: GameEntry[] = [
     name: "Demon's Souls",
     year: 2009,
     category: 'luta',
-    archetypes: { 'masoquista-gourmet': 5, 'viuvo-da-industria': 2 },
+    archetypes: { 'masoquista-gourmet': 5 },
     attributes: { masoquismo: 9, pretensao: 6, nostalgia: 4 },
   },
   {
@@ -1105,7 +1105,7 @@ export const GAMES: GameEntry[] = [
     name: 'Dead or Alive',
     year: 1996,
     category: 'luta',
-    archetypes: { 'viuvo-da-industria': 2 },
+    archetypes: { 'insalubre-social': 1 },
     attributes: { nostalgia: 5, validacao: 2 },
   },
   {
@@ -1113,7 +1113,7 @@ export const GAMES: GameEntry[] = [
     name: 'Marvel vs. Capcom',
     year: 1998,
     category: 'luta',
-    archetypes: { 'viuvo-da-industria': 4, 'masoquista-gourmet': 1 },
+    archetypes: { 'viuvo-da-industria': 3, 'masoquista-gourmet': 1 },
     attributes: { nostalgia: 7, validacao: 4 },
   },
   {
@@ -1121,7 +1121,7 @@ export const GAMES: GameEntry[] = [
     name: 'Dragon Ball (Budokai / FighterZ)',
     year: 2002,
     category: 'luta',
-    archetypes: { 'viuvo-da-industria': 2, 'insalubre-social': 1 },
+    archetypes: { 'insalubre-social': 1 },
     attributes: { nostalgia: 6, protagonista: 5, validacao: 4 },
   },
   {
@@ -1157,7 +1157,7 @@ export const GAMES: GameEntry[] = [
     name: 'Age of Empires',
     year: 1997,
     category: 'estrategia',
-    archetypes: { 'ditador-de-apartamento': 4, 'viuvo-da-industria': 2 },
+    archetypes: { 'ditador-de-apartamento': 4 },
     attributes: { nostalgia: 6, pretensao: 5, socializacao: -2 },
   },
   {
@@ -1173,7 +1173,7 @@ export const GAMES: GameEntry[] = [
     name: 'Command & Conquer',
     year: 1995,
     category: 'estrategia',
-    archetypes: { 'ditador-de-apartamento': 3, 'viuvo-da-industria': 3 },
+    archetypes: { 'ditador-de-apartamento': 3, 'viuvo-da-industria': 2 },
     attributes: { nostalgia: 7, pretensao: 4 },
   },
   {
@@ -1189,7 +1189,7 @@ export const GAMES: GameEntry[] = [
     name: 'Warcraft',
     year: 1994,
     category: 'estrategia',
-    archetypes: { 'ditador-de-apartamento': 3, 'viuvo-da-industria': 2 },
+    archetypes: { 'ditador-de-apartamento': 3 },
     attributes: { nostalgia: 6, socializacao: -3, financeiro: -3 },
   },
   {
@@ -1229,7 +1229,7 @@ export const GAMES: GameEntry[] = [
     name: 'Heroes of Might and Magic',
     year: 1995,
     category: 'estrategia',
-    archetypes: { 'ditador-de-apartamento': 3, 'viuvo-da-industria': 3 },
+    archetypes: { 'ditador-de-apartamento': 3, 'viuvo-da-industria': 2 },
     attributes: { nostalgia: 7, pretensao: 4 },
   },
   {
@@ -1321,7 +1321,7 @@ export const GAMES: GameEntry[] = [
     name: 'Need for Speed',
     year: 1994,
     category: 'corrida',
-    archetypes: { 'piloto-de-sofa': 5, 'viuvo-da-industria': 1 },
+    archetypes: { 'piloto-de-sofa': 5 },
     attributes: { nostalgia: 5, protagonista: 4 },
   },
   {
@@ -1369,7 +1369,7 @@ export const GAMES: GameEntry[] = [
     name: 'PES / eFootball',
     year: 2001,
     category: 'corrida',
-    archetypes: { 'assinante-de-boleto': 5, 'viuvo-da-industria': 2 },
+    archetypes: { 'assinante-de-boleto': 5 },
     attributes: { financeiro: -6, nostalgia: 5, validacao: 4 },
   },
   {
@@ -1377,7 +1377,7 @@ export const GAMES: GameEntry[] = [
     name: "Tony Hawk's Pro Skater",
     year: 1999,
     category: 'corrida',
-    archetypes: { 'viuvo-da-industria': 3, 'piloto-de-sofa': 2 },
+    archetypes: { 'viuvo-da-industria': 2, 'piloto-de-sofa': 2 },
     attributes: { nostalgia: 8, validacao: 3 },
   },
   {
@@ -1393,7 +1393,7 @@ export const GAMES: GameEntry[] = [
     name: 'F-Zero',
     year: 1990,
     category: 'corrida',
-    archetypes: { 'piloto-de-sofa': 3, 'viuvo-da-industria': 3 },
+    archetypes: { 'piloto-de-sofa': 3, 'viuvo-da-industria': 2 },
     attributes: { nostalgia: 7, masoquismo: 4 },
   },
   {
@@ -1417,7 +1417,7 @@ export const GAMES: GameEntry[] = [
     name: 'Guitar Hero',
     year: 2005,
     category: 'corrida',
-    archetypes: { 'viuvo-da-industria': 3 },
+    archetypes: { 'piloto-de-sofa': 1 },
     attributes: { nostalgia: 7, socializacao: 4, validacao: 3 },
   },
   {
@@ -1425,7 +1425,7 @@ export const GAMES: GameEntry[] = [
     name: 'Rock Band',
     year: 2007,
     category: 'corrida',
-    archetypes: { 'viuvo-da-industria': 2 },
+    archetypes: { 'piloto-de-sofa': 1 },
     attributes: { nostalgia: 6, socializacao: 5, financeiro: -3 },
   },
   {
@@ -1441,7 +1441,7 @@ export const GAMES: GameEntry[] = [
     name: 'Wii Sports',
     year: 2006,
     category: 'corrida',
-    archetypes: { 'viuvo-da-industria': 1 },
+    archetypes: { 'clt-voluntario': 1 },
     attributes: { socializacao: 7, nostalgia: 5 },
   },
   {
@@ -1465,7 +1465,7 @@ export const GAMES: GameEntry[] = [
     name: 'Crash Team Racing',
     year: 1999,
     category: 'corrida',
-    archetypes: { 'piloto-de-sofa': 3, 'viuvo-da-industria': 3 },
+    archetypes: { 'piloto-de-sofa': 3, 'viuvo-da-industria': 2 },
     attributes: { nostalgia: 7, socializacao: 3 },
   },
   {
@@ -1473,7 +1473,7 @@ export const GAMES: GameEntry[] = [
     name: 'Top Gear',
     year: 1992,
     category: 'corrida',
-    archetypes: { 'viuvo-da-industria': 4, 'piloto-de-sofa': 3 },
+    archetypes: { 'viuvo-da-industria': 3, 'piloto-de-sofa': 3 },
     attributes: { nostalgia: 9, emocional: 3 },
   },
 

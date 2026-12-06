@@ -297,4 +297,227 @@ describe('Motor de diagnóstico combinatório', () => {
       true,
     );
   });
+
+  it('evita viés de Viúvo da Indústria e classifica corretamente múltiplos perfis', () => {
+    const viuvoTotalSupply = GAMES.reduce(
+      (sum, g) => sum + (g.archetypes['viuvo-da-industria'] ?? 0),
+      0,
+    );
+    expect(viuvoTotalSupply).toBeLessThanOrEqual(140);
+
+    // Jogador eclético mainstream não deve cair em Viúvo da Indústria
+    const eclectic = evaluateLaudo({
+      'super-mario': 'beaten',
+      zelda: 'beaten',
+      gta: 'beaten',
+      'red-dead': 'completed',
+      'elder-scrolls': 'beaten',
+      'the-witcher': 'beaten',
+      'resident-evil': 'beaten',
+      'god-of-war': 'beaten',
+      'final-fantasy': 'played',
+      'elden-ring': 'beaten',
+      'spider-man': 'beaten',
+      'cyberpunk-2077': 'beaten',
+      'ghost-of-tsushima': 'beaten',
+      'the-last-of-us': 'beaten',
+      'hollow-knight': 'beaten',
+    });
+    expect(eclectic.primaryArchetype.id).not.toBe('viuvo-da-industria');
+
+    // Jogador que marca lançamentos modernos dentro de franquias clássicas não deve virar Viúvo
+    const modernSubEntries = evaluateLaudo(
+      {
+        'final-fantasy': 'beaten',
+        'resident-evil': 'beaten',
+        zelda: 'beaten',
+        'street-fighter': 'played',
+        gta: 'played',
+        doom: 'beaten',
+      },
+      'Modernista',
+      {
+        'final-fantasy:ff16': 'beaten',
+        'resident-evil:requiem': 'beaten',
+        'zelda:totk': 'beaten',
+        'street-fighter:sf6': 'played',
+        'gta:gta6': 'played',
+        'doom:eternal': 'beaten',
+      },
+    );
+    expect(modernSubEntries.primaryArchetype.id).not.toBe('viuvo-da-industria');
+
+    // Perfis equivalentes aos 4 arquétipos de exemplo
+    expect(
+      evaluateLaudo(
+        {
+          'dark-souls': 'completed',
+          'elden-ring': 'completed',
+          bloodborne: 'completed',
+          sekiro: 'beaten',
+          'lies-of-p': 'beaten',
+          'demons-souls': 'beaten',
+          'final-fantasy': 'completed',
+          nier: 'completed',
+          'kingdom-hearts': 'beaten',
+          persona: 'beaten',
+          'hollow-knight': 'completed',
+          'death-stranding': 'beaten',
+        },
+        'Arthur Silva',
+        {
+          'dark-souls:ds1': 'completed',
+          'dark-souls:ds2': 'beaten',
+          'dark-souls:ds3': 'completed',
+        },
+      ).primaryArchetype.id,
+    ).toBe('masoquista-gourmet');
+
+    expect(['sommelier-de-pixels', 'clt-voluntario']).toContain(
+      evaluateLaudo({
+        'stardew-valley': 'completed',
+        'animal-crossing': 'completed',
+        'the-sims': 'beaten',
+        minecraft: 'played',
+        factorio: 'beaten',
+        'hollow-knight': 'completed',
+        celeste: 'completed',
+        undertale: 'beaten',
+        'outer-wilds': 'beaten',
+        'disco-elysium': 'beaten',
+        hades: 'completed',
+        balatro: 'played',
+      }).primaryArchetype.id,
+    );
+
+    expect(['assinante-de-boleto', 'insalubre-social']).toContain(
+      evaluateLaudo({
+        fifa: 'played',
+        fortnite: 'played',
+        'call-of-duty': 'played',
+        'league-of-legends': 'played',
+        valorant: 'played',
+        'nba-2k': 'played',
+        'genshin-impact': 'played',
+        'honkai-star-rail': 'played',
+        nikke: 'played',
+        gta: 'beaten',
+        'elder-scrolls': 'played',
+      }).primaryArchetype.id,
+    );
+
+    expect(
+      evaluateLaudo(
+        {
+          chrono: 'completed',
+          'mega-man': 'completed',
+          castlevania: 'beaten',
+          'earthworm-jim': 'beaten',
+          'final-fantasy': 'beaten',
+          'dragon-quest': 'beaten',
+          'street-fighter': 'played',
+          'king-of-fighters': 'played',
+          'top-gear': 'completed',
+          contra: 'beaten',
+          'metal-slug': 'beaten',
+          'super-mario': 'completed',
+          zelda: 'completed',
+          gta: 'beaten',
+        },
+        'Cláudio CRT',
+        {
+          'chrono:trigger': 'completed',
+          'mega-man:mm2': 'completed',
+          'mega-man:x': 'completed',
+          'castlevania:sotn': 'beaten',
+          'final-fantasy:ff6': 'beaten',
+          'street-fighter:sf2': 'played',
+          'gta:vice-city': 'beaten',
+          'gta:san-andreas': 'beaten',
+        },
+      ).primaryArchetype.id,
+    ).toBe('viuvo-da-industria');
+
+    // Perfis dedicados por arquétipo
+    expect(
+      evaluateLaudo({
+        'resident-evil': 'beaten',
+        'silent-hill': 'beaten',
+        'dead-space': 'beaten',
+        outlast: 'beaten',
+      }).primaryArchetype.id,
+    ).toBe('ansioso-recreativo');
+
+    expect(
+      evaluateLaudo({
+        'need-for-speed': 'beaten',
+        'gran-turismo': 'beaten',
+        forza: 'beaten',
+        'assetto-corsa': 'beaten',
+      }).primaryArchetype.id,
+    ).toBe('piloto-de-sofa');
+
+    expect(
+      evaluateLaudo({
+        civilization: 'beaten',
+        stellaris: 'beaten',
+        'crusader-kings': 'beaten',
+        'total-war': 'beaten',
+      }).primaryArchetype.id,
+    ).toBe('ditador-de-apartamento');
+
+    expect(
+      evaluateLaudo({
+        'final-fantasy': 'beaten',
+        'kingdom-hearts': 'beaten',
+        nier: 'beaten',
+        persona: 'beaten',
+      }).primaryArchetype.id,
+    ).toBe('depressivo-orquestrado');
+
+    expect(
+      evaluateLaudo({
+        'elder-scrolls': 'beaten',
+        'red-dead': 'beaten',
+        'the-witcher': 'beaten',
+        'assassins-creed': 'beaten',
+      }).primaryArchetype.id,
+    ).toBe('procrastinador-medieval');
+
+    expect(
+      evaluateLaudo({
+        'stardew-valley': 'beaten',
+        'animal-crossing': 'beaten',
+        'farming-simulator': 'beaten',
+        'the-sims': 'beaten',
+      }).primaryArchetype.id,
+    ).toBe('clt-voluntario');
+
+    expect(
+      evaluateLaudo({
+        'league-of-legends': 'played',
+        dota: 'played',
+        valorant: 'played',
+        'counter-strike': 'played',
+      }).primaryArchetype.id,
+    ).toBe('insalubre-social');
+
+    expect(
+      evaluateLaudo({
+        fifa: 'played',
+        'nba-2k': 'played',
+        madden: 'played',
+        pes: 'played',
+      }).primaryArchetype.id,
+    ).toBe('assinante-de-boleto');
+
+    expect(
+      evaluateLaudo({
+        'hollow-knight': 'beaten',
+        celeste: 'beaten',
+        undertale: 'beaten',
+        'outer-wilds': 'beaten',
+      }).primaryArchetype.id,
+    ).toBe('sommelier-de-pixels');
+  });
 });
