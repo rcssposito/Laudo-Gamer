@@ -585,7 +585,7 @@ function computeInsufferability(
   );
 
   const confidence = 0.45 + 0.55 * Math.min(1, totalTouched / 6);
-  const rawScore = (attrSignal * 0.62 + volumeSignal + completionSignal + comboSignal) * confidence;
+  const rawScore = (attrSignal * 0.65 + volumeSignal + completionSignal + comboSignal) * confidence;
   const score = clampInt(rawScore, 0, 100);
 
   return {

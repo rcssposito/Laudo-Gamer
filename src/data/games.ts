@@ -474,7 +474,7 @@ export const GAMES: GameEntry[] = [
     year: 1998,
     category: 'rpg',
     archetypes: { 'insalubre-social': 1, 'assinante-de-boleto': 1 },
-    attributes: { nostalgia: 6, financeiro: -5, validacao: 4 },
+    attributes: { nostalgia: 6, financeiro: -5 },
   },
   {
     id: 'monster-hunter',
@@ -786,7 +786,7 @@ export const GAMES: GameEntry[] = [
     year: 2016,
     category: 'terror',
     archetypes: { 'insalubre-social': 4, 'ansioso-recreativo': 3 },
-    attributes: { socializacao: -4, validacao: 4, financeiro: -4 },
+    attributes: { socializacao: -4, financeiro: -4 },
   },
   {
     id: 'subnautica',
@@ -870,7 +870,7 @@ export const GAMES: GameEntry[] = [
     year: 2002,
     category: 'fps',
     archetypes: { 'insalubre-social': 3, 'assinante-de-boleto': 2 },
-    attributes: { socializacao: -2, validacao: 4, financeiro: -3 },
+    attributes: { socializacao: -2, financeiro: -3 },
   },
   {
     id: 'halo',
@@ -966,7 +966,7 @@ export const GAMES: GameEntry[] = [
     year: 2014,
     category: 'fps',
     archetypes: { 'clt-voluntario': 3, 'assinante-de-boleto': 3 },
-    attributes: { financeiro: -6, validacao: 5, socializacao: -2 },
+    attributes: { financeiro: -6, socializacao: -2 },
   },
   {
     id: 'wolfenstein',
@@ -994,7 +994,7 @@ export const GAMES: GameEntry[] = [
     year: 1987,
     category: 'luta',
     archetypes: { 'insalubre-social': 2, 'masoquista-gourmet': 2 },
-    attributes: { nostalgia: 6, validacao: 5, masoquismo: 4 },
+    attributes: { nostalgia: 6, masoquismo: 4 },
   },
   {
     id: 'mortal-kombat',
@@ -1002,7 +1002,7 @@ export const GAMES: GameEntry[] = [
     year: 1992,
     category: 'luta',
     archetypes: { 'assinante-de-boleto': 1, 'insalubre-social': 1 },
-    attributes: { nostalgia: 6, validacao: 4, financeiro: -2 },
+    attributes: { nostalgia: 6, financeiro: -2 },
   },
   {
     id: 'tekken',
@@ -1010,7 +1010,7 @@ export const GAMES: GameEntry[] = [
     year: 1994,
     category: 'luta',
     archetypes: { 'masoquista-gourmet': 2, 'insalubre-social': 2 },
-    attributes: { masoquismo: 4, validacao: 5, nostalgia: 4 },
+    attributes: { masoquismo: 4, nostalgia: 4 },
   },
   {
     id: 'king-of-fighters',
@@ -1018,7 +1018,7 @@ export const GAMES: GameEntry[] = [
     year: 1994,
     category: 'luta',
     archetypes: { 'viuvo-da-industria': 3, 'masoquista-gourmet': 2 },
-    attributes: { nostalgia: 8, masoquismo: 5, validacao: 4 },
+    attributes: { nostalgia: 8, masoquismo: 5 },
   },
   {
     id: 'smash-bros',
@@ -1026,7 +1026,7 @@ export const GAMES: GameEntry[] = [
     year: 1999,
     category: 'luta',
     archetypes: { 'insalubre-social': 2 },
-    attributes: { socializacao: 4, validacao: 5, nostalgia: 4 },
+    attributes: { socializacao: 4, nostalgia: 4 },
   },
   {
     id: 'soulcalibur',
@@ -1042,7 +1042,7 @@ export const GAMES: GameEntry[] = [
     year: 1998,
     category: 'luta',
     archetypes: { 'masoquista-gourmet': 3, 'sommelier-de-pixels': 2 },
-    attributes: { pretensao: 5, masoquismo: 5, validacao: 5 },
+    attributes: { pretensao: 5, masoquismo: 5 },
   },
   {
     id: 'virtua-fighter',
@@ -1106,7 +1106,7 @@ export const GAMES: GameEntry[] = [
     year: 1996,
     category: 'luta',
     archetypes: { 'insalubre-social': 1 },
-    attributes: { nostalgia: 5, validacao: 2 },
+    attributes: { nostalgia: 5 },
   },
   {
     id: 'marvel-vs-capcom',
@@ -1114,7 +1114,7 @@ export const GAMES: GameEntry[] = [
     year: 1998,
     category: 'luta',
     archetypes: { 'viuvo-da-industria': 3, 'masoquista-gourmet': 1 },
-    attributes: { nostalgia: 7, validacao: 4 },
+    attributes: { nostalgia: 7 },
   },
   {
     id: 'dragon-ball-fighting',
@@ -1122,7 +1122,7 @@ export const GAMES: GameEntry[] = [
     year: 2002,
     category: 'luta',
     archetypes: { 'insalubre-social': 1 },
-    attributes: { nostalgia: 6, protagonista: 5, validacao: 4 },
+    attributes: { nostalgia: 6, protagonista: 5 },
   },
   {
     id: 'injustice',
@@ -1130,7 +1130,7 @@ export const GAMES: GameEntry[] = [
     year: 2013,
     category: 'luta',
     archetypes: { 'assinante-de-boleto': 1 },
-    attributes: { protagonista: 4, validacao: 3 },
+    attributes: { protagonista: 4 },
   },
   {
     id: 'nioh',
@@ -1182,7 +1182,7 @@ export const GAMES: GameEntry[] = [
     year: 1998,
     category: 'estrategia',
     archetypes: { 'ditador-de-apartamento': 3, 'insalubre-social': 3 },
-    attributes: { masoquismo: 4, validacao: 5, socializacao: -4, nostalgia: 5 },
+    attributes: { masoquismo: 4, socializacao: -4, nostalgia: 5 },
   },
   {
     id: 'warcraft',
@@ -1330,7 +1330,7 @@ export const GAMES: GameEntry[] = [
     year: 1997,
     category: 'corrida',
     archetypes: { 'piloto-de-sofa': 5 },
-    attributes: { pretensao: 4, validacao: 4, nostalgia: 4 },
+    attributes: { pretensao: 4, nostalgia: 4 },
   },
   {
     id: 'forza',
@@ -1338,7 +1338,7 @@ export const GAMES: GameEntry[] = [
     year: 2005,
     category: 'corrida',
     archetypes: { 'piloto-de-sofa': 5 },
-    attributes: { validacao: 4, protagonista: 3 },
+    attributes: { protagonista: 3 },
   },
   {
     id: 'mario-kart',
@@ -1458,7 +1458,7 @@ export const GAMES: GameEntry[] = [
     year: 2014,
     category: 'corrida',
     archetypes: { 'piloto-de-sofa': 6 },
-    attributes: { pretensao: 5, financeiro: -4, validacao: 4 },
+    attributes: { pretensao: 5, financeiro: -4 },
   },
   {
     id: 'crash-team-racing',
@@ -1606,7 +1606,7 @@ export const GAMES: GameEntry[] = [
     year: 2006,
     category: 'modernos',
     archetypes: { 'assinante-de-boleto': 3, 'insalubre-social': 2 },
-    attributes: { financeiro: -6, pretensao: -4, validacao: 4 },
+    attributes: { financeiro: -6, pretensao: -4 },
   },
   {
     id: 'among-us',
@@ -1614,7 +1614,7 @@ export const GAMES: GameEntry[] = [
     year: 2018,
     category: 'modernos',
     archetypes: { 'insalubre-social': 2 },
-    attributes: { socializacao: 5, validacao: 3 },
+    attributes: { socializacao: 5 },
   },
   {
     id: 'genshin-impact',
