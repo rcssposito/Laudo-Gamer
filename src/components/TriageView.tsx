@@ -1,11 +1,21 @@
 import { useMemo, useState } from 'react';
-import { ChevronsDownUp, ChevronsUpDown, ClipboardCheck, Search, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronsDownUp,
+  ChevronsUpDown,
+  ClipboardCheck,
+  List,
+  Search,
+  X,
+  Zap,
+} from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { GAMES } from '../data/games';
 import { SUB_ENTRIES_BY_GAME, SUB_ENTRY_KIND_LABELS } from '../data/subentries';
 import { matchesNormalizedQuery, normalizeSearchText } from '../lib/searchNormalize';
 import type { CategoryId, GameState } from '../types/laudo';
 import { GameCard } from './GameCard';
+import { QuickTriageDeck } from './QuickTriageDeck';
 
 type StateFilter = 'all' | 'touched' | 'with-subs' | GameState;
 
@@ -53,6 +63,7 @@ export function TriageView({
   const [stateFilter, setStateFilter] = useState<StateFilter>('all');
   const [activeCategory, setActiveCategory] = useState<CategoryId | 'all'>('all');
   const [expandAllSubs, setExpandAllSubs] = useState(false);
+  const [triageMode, setTriageMode] = useState<'list' | 'quick'>('list');
 
   const normalizedQuery = normalizeSearchText(searchQuery);
 
@@ -135,6 +146,31 @@ export function TriageView({
 
   const totalVisible = filteredByCategory.reduce((acc, g) => acc + g.items.length, 0);
 
+  const flatQuickItems = useMemo(
+    () =>
+      filteredByCategory.flatMap((group) =>
+        group.items.map(({ game, subs }) => ({ game, subs })),
+      ),
+    [filteredByCategory],
+  );
+
+  const activeCategoryIndex =
+    activeCategory === 'all' ? -1 : CATEGORIES.findIndex((c) => c.id === activeCategory);
+  const nextCategory =
+    activeCategoryIndex >= 0 && activeCategoryIndex < CATEGORIES.length - 1
+      ? CATEGORIES[activeCategoryIndex + 1]
+      : null;
+  const activeCategoryLabel =
+    activeCategory === 'all'
+      ? 'Todas as categorias'
+      : CATEGORIES.find((c) => c.id === activeCategory)?.shortName ?? 'Categoria';
+
+  const handleGoToNextCategory = () => {
+    if (!nextCategory) return;
+    setActiveCategory(nextCategory.id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="pb-28">
       {/* Clinical Instructions + Legend */}
@@ -144,26 +180,56 @@ export function TriageView({
             <h2 className="text-xs font-mono font-bold uppercase tracking-[0.12em] text-[#A81C1C]">
               Protocolo de Anamnese — Passo 1
             </h2>
-            <p className="text-sm text-[#1E1B18] mt-1">
-              Clique no cartão para alternar o grau de exposição, use{' '}
-              <span className="font-mono font-semibold">J / Z / 100%</span> ou expanda uma saga
-              para marcar sequências e prequels específicas.
-            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#EFE8D8] border border-[#D3C7B2] text-[#5C544B]">
-              ⬜ Nunca joguei
-            </span>
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E]">
-              🟨 Joguei
-            </span>
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#DCFCE7] border border-[#22C55E] text-[#166534]">
-              🟩 Zerei
-            </span>
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#F3E8FF] border border-[#A855F7] text-[#6B21A8]">
-              🟪 Platinei / 100%
-            </span>
+          <div className="flex flex-col gap-2 md:items-end text-xs font-mono">
+            <div
+              className="inline-flex self-start md:self-end rounded-sm border border-[#B8AA92] bg-[#F6EFE2] p-0.5"
+              role="group"
+              aria-label="Modo de preenchimento"
+            >
+              <button
+                type="button"
+                onClick={() => setTriageMode('list')}
+                aria-pressed={triageMode === 'list'}
+                className={`min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-mono text-xs font-semibold cursor-pointer transition-colors ${
+                  triageMode === 'list'
+                    ? 'bg-[#1E1B18] text-[#FAF6EE]'
+                    : 'text-[#5C544B] hover:text-[#1E1B18]'
+                }`}
+              >
+                <List className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Lista</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTriageMode('quick')}
+                aria-pressed={triageMode === 'quick'}
+                className={`min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-mono text-xs font-semibold cursor-pointer transition-colors ${
+                  triageMode === 'quick'
+                    ? 'bg-[#A81C1C] text-[#FAF6EE]'
+                    : 'text-[#A81C1C] hover:bg-[#A81C1C]/10'
+                }`}
+              >
+                <Zap className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Triagem Rápida</span>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#EFE8D8] border border-[#D3C7B2] text-[#5C544B]">
+                ⬜ Nunca joguei
+              </span>
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E]">
+                🟨 Joguei
+              </span>
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#DCFCE7] border border-[#22C55E] text-[#166534]">
+                🟩 Zerei
+              </span>
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#F3E8FF] border border-[#A855F7] text-[#6B21A8]">
+                🟪 100%
+              </span>
+            </div>
           </div>
         </div>
 
@@ -175,7 +241,9 @@ export function TriageView({
               aria-hidden="true"
             />
             <input
-              type="search"
+              type="text"
+              role="searchbox"
+              autoComplete="off"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar franquia, sequência, prequel ou ano (ex.: Skyrim, RDR 2)..."
@@ -213,23 +281,25 @@ export function TriageView({
               );
             })}
 
-            <button
-              type="button"
-              onClick={() => setExpandAllSubs((prev) => !prev)}
-              aria-pressed={expandAllSubs}
-              className={`min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm font-mono text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81C1C] ${
-                expandAllSubs
-                  ? 'bg-[#A81C1C] text-[#FAF6EE] border-[#A81C1C]'
-                  : 'bg-[#FAF6EE] text-[#A81C1C] border-[#A81C1C]/60 hover:bg-[#A81C1C]/10'
-              }`}
-            >
-              {expandAllSubs ? (
-                <ChevronsDownUp className="w-3.5 h-3.5" aria-hidden="true" />
-              ) : (
-                <ChevronsUpDown className="w-3.5 h-3.5" aria-hidden="true" />
-              )}
-              <span>{expandAllSubs ? 'Recolher listas' : 'Expandir listas'}</span>
-            </button>
+            {triageMode === 'list' && (
+              <button
+                type="button"
+                onClick={() => setExpandAllSubs((prev) => !prev)}
+                aria-pressed={expandAllSubs}
+                className={`min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm font-mono text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81C1C] ${
+                  expandAllSubs
+                    ? 'bg-[#A81C1C] text-[#FAF6EE] border-[#A81C1C]'
+                    : 'bg-[#FAF6EE] text-[#A81C1C] border-[#A81C1C]/60 hover:bg-[#A81C1C]/10'
+                }`}
+              >
+                {expandAllSubs ? (
+                  <ChevronsDownUp className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <ChevronsUpDown className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+                <span>{expandAllSubs ? 'Recolher listas' : 'Expandir listas'}</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -276,8 +346,22 @@ export function TriageView({
         </div>
       </section>
 
-      {/* Catalog Sections */}
-      {totalVisible === 0 ? (
+      {/* Catalog Sections OR Quick Triage Deck */}
+      {triageMode === 'quick' ? (
+        <QuickTriageDeck
+          items={flatQuickItems}
+          selections={selections}
+          subSelections={subSelections}
+          activeCategoryLabel={activeCategoryLabel}
+          onSetState={onSetState}
+          onSetSubState={onSetSubState}
+          onCycleSubState={onCycleSubState}
+          onEmitLaudo={onEmitLaudo}
+          onExitQuickMode={() => setTriageMode('list')}
+          onNextCategory={nextCategory ? handleGoToNextCategory : undefined}
+          nextCategoryLabel={nextCategory?.shortName}
+        />
+      ) : totalVisible === 0 ? (
         <div className="paper-dossier rounded-sm p-8 text-center">
           <p className="font-mono text-sm font-bold text-[#1E1B18]">
             Nenhum sintoma encontrado com esses filtros.
@@ -345,6 +429,19 @@ export function TriageView({
                   />
                 ))}
               </div>
+
+              {activeCategory !== 'all' && nextCategory && (
+                <div className="mt-4 pt-3 border-t border-dashed border-[#D3C7B2] flex justify-end">
+                  <button
+                    type="button"
+                    onClick={handleGoToNextCategory}
+                    className="min-h-[42px] inline-flex items-center gap-1.5 px-4 py-2 bg-[#1E1B18] hover:bg-[#332E29] text-[#FAF6EE] rounded-sm font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                  >
+                    <span>Próxima: {nextCategory.shortName}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
             </section>
           ))}
         </div>
@@ -352,23 +449,26 @@ export function TriageView({
 
       {/* Sticky Bottom Triage Action Bar */}
       <div className="fixed bottom-0 inset-x-0 z-30 border-t-2 border-[#B8AA92] bg-[#FAF6EE]/95 backdrop-blur-sm shadow-[0_-8px_24px_rgba(30,27,24,0.12)]">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono">
-            <span className="font-bold text-[#1E1B18] text-sm">
-              {totalTouched}/200 franquias
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono min-w-0">
+            <span className="font-bold text-[#1E1B18] text-xs sm:text-sm truncate">
+              {totalTouched}/200<span className="hidden sm:inline"> franquias</span>
               {totalSubTouched > 0 && (
-                <span className="ml-1.5 text-xs font-semibold text-[#A81C1C]">
-                  • {totalSubTouched} {totalSubTouched === 1 ? 'título específico' : 'títulos específicos'}
+                <span className="ml-1.5 text-[11px] sm:text-xs font-semibold text-[#A81C1C]">
+                  • {totalSubTouched}{' '}
+                  <span className="hidden sm:inline">
+                    {totalSubTouched === 1 ? 'título específico' : 'títulos específicos'}
+                  </span>
                 </span>
               )}
             </span>
-            <span className="px-2 py-0.5 rounded-sm bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]">
+            <span className="hidden sm:inline-flex px-2 py-0.5 rounded-sm bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]">
               🟨 {counts.played}
             </span>
-            <span className="px-2 py-0.5 rounded-sm bg-[#DCFCE7] text-[#166534] border border-[#22C55E]">
+            <span className="hidden sm:inline-flex px-2 py-0.5 rounded-sm bg-[#DCFCE7] text-[#166534] border border-[#22C55E]">
               🟩 {counts.beaten}
             </span>
-            <span className="px-2 py-0.5 rounded-sm bg-[#F3E8FF] text-[#6B21A8] border border-[#A855F7]">
+            <span className="hidden sm:inline-flex px-2 py-0.5 rounded-sm bg-[#F3E8FF] text-[#6B21A8] border border-[#A855F7]">
               🟪 {counts.completed}
             </span>
           </div>
@@ -382,7 +482,7 @@ export function TriageView({
                 ? 'Marque pelo menos 1 franquia para abrir o prontuário'
                 : 'Gerar Laudo Psiquiátrico Gamer'
             }
-            className={`min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E1B18] ${
+            className={`shrink-0 min-h-[44px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 rounded-sm font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E1B18] ${
               totalTouched === 0
                 ? 'bg-[#D3C7B2] text-[#5C544B] cursor-not-allowed'
                 : 'bg-[#A81C1C] hover:bg-[#881414] active:scale-[0.99] text-[#FAF6EE] shadow-md cursor-pointer'
@@ -390,9 +490,7 @@ export function TriageView({
           >
             <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
             <span>
-              {totalTouched === 0
-                ? 'Marque ao menos 1 jogo'
-                : 'Emitir Laudo Psiquiátrico'}
+              {totalTouched === 0 ? 'Marque 1+ jogo' : 'Emitir Laudo'}
             </span>
           </button>
         </div>

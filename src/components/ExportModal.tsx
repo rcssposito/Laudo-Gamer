@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Copy, Download, Image as ImageIcon, Loader2, X } from 'lucide-react';
+import { Copy, Download, Image as ImageIcon, Loader2, Share2, X } from 'lucide-react';
 import {
+  canSharePngFiles,
   copyLaudoPngToClipboard,
   downloadLaudoPng,
   exportLaudoPngBlob,
+  shareLaudoPng,
 } from '../lib/exportCanvas';
 import type { ExportFormat, LaudoResult } from '../types/laudo';
 
@@ -18,7 +20,8 @@ export function ExportModal({ open, result, onClose, onNotify }: ExportModalProp
   const [format, setFormat] = useState<ExportFormat>('story');
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [rendering, setRendering] = useState(false);
-  const [busyAction, setBusyAction] = useState<'download' | 'copy' | null>(null);
+  const [busyAction, setBusyAction] = useState<'download' | 'copy' | 'share' | null>(null);
+  const canShareImage = canSharePngFiles();
 
   useEffect(() => {
     if (!open) return;
@@ -96,6 +99,20 @@ export function ExportModal({ open, result, onClose, onNotify }: ExportModalProp
       onNotify('Imagem copiada para a área de transferência!');
     } catch {
       onNotify('Seu navegador bloqueou copiar imagem; use "Baixar PNG".', 'error');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleShareImage = async () => {
+    setBusyAction('share');
+    try {
+      const status = await shareLaudoPng(result, format);
+      if (status === 'shared') {
+        onNotify('Laudo PNG compartilhado!');
+      }
+    } catch {
+      onNotify('Não foi possível compartilhar direto; use "Baixar PNG".', 'error');
     } finally {
       setBusyAction(null);
     }
@@ -195,6 +212,18 @@ export function ExportModal({ open, result, onClose, onNotify }: ExportModalProp
             <Copy className="w-4 h-4" aria-hidden="true" />
             <span>{busyAction === 'copy' ? 'Copiando...' : 'Copiar Imagem'}</span>
           </button>
+
+          {canShareImage && (
+            <button
+              type="button"
+              onClick={handleShareImage}
+              disabled={rendering || busyAction !== null}
+              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 bg-[#F6EFE2] hover:bg-[#EDE3D0] border border-[#B8AA92] rounded-sm font-mono text-xs font-semibold uppercase tracking-wider text-[#1E1B18] cursor-pointer disabled:opacity-50"
+            >
+              <Share2 className="w-4 h-4" aria-hidden="true" />
+              <span>{busyAction === 'share' ? 'Abrindo...' : 'Compartilhar'}</span>
+            </button>
+          )}
 
           <button
             type="button"

@@ -198,7 +198,7 @@ export const GameCard = memo(function GameCard({
                     setLocalExpanded(!isActive);
                   }
                 }}
-                className={`min-h-[30px] min-w-[30px] px-1.5 rounded-sm border font-mono text-[10px] font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81C1C] ${
+                className={`min-h-[36px] min-w-[36px] sm:min-h-[30px] sm:min-w-[30px] px-1.5 rounded-sm border font-mono text-[10px] font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81C1C] ${
                   isActive
                     ? btn.activeClass
                     : 'bg-white/75 text-[#5C544B] border-[#D3C7B2] hover:bg-white hover:text-[#1E1B18]'
@@ -335,7 +335,7 @@ export const GameCard = memo(function GameCard({
                                   isActive ? 'unplayed' : btn.target,
                                 )
                               }
-                              className={`min-h-[26px] min-w-[26px] px-1 rounded-sm border font-mono text-[9px] font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A81C1C] ${
+                              className={`min-h-[32px] min-w-[32px] sm:min-h-[26px] sm:min-w-[26px] px-1 rounded-sm border font-mono text-[9px] font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A81C1C] ${
                                 isActive
                                   ? btn.activeClass
                                   : 'bg-white/85 text-[#5C544B] border-[#D3C7B2] hover:bg-white hover:text-[#1E1B18]'

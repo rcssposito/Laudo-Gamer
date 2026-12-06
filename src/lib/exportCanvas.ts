@@ -608,6 +608,19 @@ export async function renderLaudoCanvas(
     y += secLines.length * 20 + 6;
   }
 
+  ctx.fillStyle = COLORS.crimson;
+  ctx.font = '700 15px "IBM Plex Mono", monospace';
+  const eraLines = wrapLines(
+    ctx,
+    `ANO MENTAL: ${result.mentalYear.year} — ${result.mentalYear.eraLabel.toUpperCase()}`,
+    diagColW,
+    2,
+  );
+  eraLines.forEach((line, idx) => {
+    ctx.fillText(line, innerX, y + idx * 19);
+  });
+  y += eraLines.length * 19 + 4;
+
   drawCanvasInsufferabilityGauge(
     ctx,
     result.insufferability,
@@ -799,17 +812,61 @@ export async function exportLaudoPngBlob(
   });
 }
 
+function buildExportFilename(patientName: string, format: ExportFormat): string {
+  const slug =
+    patientName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'paciente';
+  return `laudo-gamer-${slug}-${format}.png`;
+}
+
+export function canSharePngFiles(): boolean {
+  return (
+    typeof navigator !== 'undefined' &&
+    typeof navigator.share === 'function' &&
+    typeof navigator.canShare === 'function' &&
+    typeof File !== 'undefined'
+  );
+}
+
+export async function shareLaudoPng(
+  result: LaudoResult,
+  format: ExportFormat,
+): Promise<'shared' | 'aborted'> {
+  if (!canSharePngFiles()) {
+    throw new Error('Compartilhamento direto de arquivos não suportado neste navegador.');
+  }
+  const blob = await exportLaudoPngBlob(result, format);
+  const filename = buildExportFilename(result.patientName, format);
+  const file = new File([blob], filename, { type: 'image/png' });
+
+  if (!navigator.canShare({ files: [file] })) {
+    throw new Error('Este navegador não permite compartilhar imagens PNG.');
+  }
+
+  try {
+    await navigator.share({
+      files: [file],
+      title: 'Laudo Gamer — Seus jogos são sintomas.',
+      text: `${result.primaryArchetype.name} · Índice de Insuportabilidade: ${result.insufferability.score}% (${result.insufferability.classification})`,
+    });
+    return 'shared';
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      return 'aborted';
+    }
+    throw err;
+  }
+}
+
 export async function downloadLaudoPng(
   result: LaudoResult,
   format: ExportFormat,
 ): Promise<void> {
   const blob = await exportLaudoPngBlob(result, format);
   const url = URL.createObjectURL(blob);
-  const slug = result.patientName
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '') || 'paciente';
-  const filename = `laudo-gamer-${slug}-${format}.png`;
+  const filename = buildExportFilename(result.patientName, format);
 
   const anchor = document.createElement('a');
   anchor.href = url;

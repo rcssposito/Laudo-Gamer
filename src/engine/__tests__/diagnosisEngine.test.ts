@@ -8,6 +8,7 @@ import type { GameState } from '../../types/laudo';
 import {
   STATE_WEIGHTS,
   classifyInsufferability,
+  classifyMentalYear,
   evaluateLaudo,
   formatLaudoAsText,
 } from '../diagnosisEngine';
@@ -683,6 +684,29 @@ describe('Motor de diagnóstico combinatório', () => {
 
     expect(getAttr(soulsSpecialist, 'masoquismo')).toBeGreaterThanOrEqual(80);
     expect(getAttr(soulsSpecialist, 'nostalgia')).toBeLessThan(45);
+
+    // Git gud single-player em 100% não deve inflar Necessidade de Validação
+    const gitGudOnly = evaluateLaudo({
+      'dark-souls': 'completed',
+      'elden-ring': 'completed',
+      bloodborne: 'completed',
+      sekiro: 'completed',
+      cuphead: 'completed',
+      'hollow-knight': 'completed',
+    });
+    expect(getAttr(gitGudOnly, 'masoquismo')).toBeGreaterThanOrEqual(80);
+    expect(getAttr(gitGudOnly, 'validacao')).toBeLessThanOrEqual(15);
+
+    // Competitivos/online/PvP devem pontuar alto em Necessidade de Validação
+    const competitivePvp = evaluateLaudo({
+      valorant: 'played',
+      'league-of-legends': 'played',
+      dota: 'played',
+      'counter-strike': 'beaten',
+      fortnite: 'played',
+      fifa: 'played',
+    });
+    expect(getAttr(competitivePvp, 'validacao')).toBeGreaterThanOrEqual(70);
   });
 
   it('calcula e classifica o Índice de Insuportabilidade Gamer em todas as 7 faixas', () => {
@@ -808,5 +832,83 @@ describe('Motor de diagnóstico combinatório', () => {
         (c) => c.title === 'Acumulador de cadáveres narrativos',
       ),
     ).toBe(true);
+  });
+
+  it('não empurra complecionistas não-punitivos para Masoquista Gourmet e exige comprometimento nas inconsistências', () => {
+    const cozyAndJrpgCollector = evaluateLaudo({
+      'final-fantasy': 'completed',
+      persona: 'completed',
+      'kingdom-hearts': 'completed',
+      nier: 'completed',
+      chrono: 'completed',
+      'dragon-quest': 'completed',
+      zelda: 'completed',
+      'super-mario': 'completed',
+      kirby: 'completed',
+      'stardew-valley': 'completed',
+    });
+    expect(cozyAndJrpgCollector.primaryArchetype.id).not.toBe('masoquista-gourmet');
+
+    // Apenas 'played' em Souls e cozy NÃO dispara Bipolaridade Lúdica
+    const shallowHybrid = evaluateLaudo({
+      'dark-souls': 'played',
+      'stardew-valley': 'played',
+    });
+    expect(shallowHybrid.contradictions.some((c) => c.id === 'souls-cozy')).toBe(false);
+
+    // 'beaten' em ambos dispara Bipolaridade Lúdica
+    const committedHybrid = evaluateLaudo({
+      'dark-souls': 'beaten',
+      'stardew-valley': 'beaten',
+    });
+    expect(committedHybrid.contradictions.some((c) => c.id === 'souls-cozy')).toBe(true);
+
+    // Transtorno de Planilha de Troféus considera platinas em sequências
+    const subSpreadsheet = evaluateLaudo(
+      {
+        'dark-souls': 'completed',
+        'resident-evil': 'completed',
+        burnout: 'completed',
+      },
+      'Planilheiro',
+      {
+        'dark-souls:ds1': 'completed',
+        'dark-souls:ds2': 'completed',
+        'dark-souls:ds3': 'completed',
+        'resident-evil:re1': 'completed',
+        'resident-evil:re2': 'completed',
+        'resident-evil:re4': 'completed',
+        'burnout:b1': 'completed',
+        'burnout:b2': 'completed',
+        'burnout:b3': 'completed',
+      },
+    );
+    expect(subSpreadsheet.contradictions.some((c) => c.id === 'trophy-spreadsheet')).toBe(true);
+  });
+
+  it('calcula e classifica corretamente o Ano Mental Gamer usando subtítulos marcados', () => {
+    expect(classifyMentalYear(1988).eraLabel).toBe('Era Fliperama & Cartucho Soprado');
+    expect(classifyMentalYear(1994).eraLabel).toBe('Era Locadora 16-bit');
+    expect(classifyMentalYear(1999).eraLabel).toBe('Era PS1 / N64');
+    expect(classifyMentalYear(2005).eraLabel).toBe('Era PS2 / Lan House');
+    expect(classifyMentalYear(2011).eraLabel).toBe('Era PS3 / Xbox 360');
+    expect(classifyMentalYear(2017).eraLabel).toBe('Era Mundo Aberto & Backlog');
+    expect(classifyMentalYear(2025).eraLabel).toBe('Era Pré-Venda & Patch Day-One');
+
+    const modernInsideClassic = evaluateLaudo(
+      {
+        'final-fantasy': 'completed',
+        'resident-evil': 'beaten',
+      },
+      'Hype Day One',
+      {
+        'final-fantasy:ff16': 'completed', // 2023
+        'resident-evil:requiem': 'beaten', // 2026
+      },
+    );
+
+    expect(modernInsideClassic.mentalYear.year).toBeGreaterThanOrEqual(2023);
+    expect(modernInsideClassic.mentalYear.eraLabel).toBe('Era Pré-Venda & Patch Day-One');
+    expect(formatLaudoAsText(modernInsideClassic)).toContain('Ano Mental Gamer:');
   });
 });

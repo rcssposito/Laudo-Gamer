@@ -123,6 +123,18 @@ export function LaudoReportView({
                 </span>
               </div>
             )}
+
+            <div className="mt-3 pt-3 border-t border-dashed border-[#D3C7B2]">
+              <div className="inline-flex flex-wrap items-center gap-2 font-mono text-xs">
+                <span className="px-2 py-0.5 bg-[#1E1B18] text-[#FAF6EE] font-bold rounded-sm">
+                  ANO MENTAL: {result.mentalYear.year}
+                </span>
+                <span className="font-bold text-[#1E1B18]">{result.mentalYear.eraLabel}</span>
+              </div>
+              <p className="mt-1 text-xs italic text-[#5C544B] leading-relaxed">
+                {result.mentalYear.caption}
+              </p>
+            </div>
           </div>
 
           <div className="lg:col-span-5">

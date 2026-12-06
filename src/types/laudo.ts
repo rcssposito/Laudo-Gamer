@@ -109,6 +109,12 @@ export interface InsufferabilityResult {
   summary: string;
 }
 
+export interface MentalYearResult {
+  year: number;
+  eraLabel: string;
+  caption: string;
+}
+
 export interface AttributeMeta {
   key: AttributeKey;
   label: string;
@@ -156,6 +162,7 @@ export interface LaudoResult {
   unlockedCombos: UnlockedCombo[];
   contradictions: ContradictionNote[];
   insufferability: InsufferabilityResult;
+  mentalYear: MentalYearResult;
   categoryStats: CategoryStat[];
   diagnosisParagraphs: string[];
   prescription: string;

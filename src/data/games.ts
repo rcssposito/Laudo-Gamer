@@ -182,7 +182,7 @@ export const GAMES: GameEntry[] = [
     year: 1991,
     category: 'plataforma',
     archetypes: { 'viuvo-da-industria': 2 },
-    attributes: { nostalgia: 7, emocional: 2, validacao: 3 },
+    attributes: { nostalgia: 7, emocional: 2 },
   },
   {
     id: 'zelda',
@@ -482,7 +482,7 @@ export const GAMES: GameEntry[] = [
     year: 2004,
     category: 'rpg',
     archetypes: { 'clt-voluntario': 3, 'masoquista-gourmet': 3 },
-    attributes: { masoquismo: 6, socializacao: 2, validacao: 4 },
+    attributes: { masoquismo: 6, socializacao: 2 },
   },
   {
     id: 'disco-elysium',
@@ -518,7 +518,7 @@ export const GAMES: GameEntry[] = [
     year: 2005,
     category: 'acao',
     archetypes: { 'procrastinador-medieval': 2, 'depressivo-orquestrado': 2 },
-    attributes: { protagonista: 8, emocional: 5, validacao: 3 },
+    attributes: { protagonista: 8, emocional: 5 },
   },
   {
     id: 'assassins-creed',
@@ -558,7 +558,7 @@ export const GAMES: GameEntry[] = [
     year: 2001,
     category: 'acao',
     archetypes: { 'masoquista-gourmet': 3 },
-    attributes: { protagonista: 7, masoquismo: 5, validacao: 5 },
+    attributes: { protagonista: 7, masoquismo: 5 },
   },
   {
     id: 'the-witcher',
@@ -574,7 +574,7 @@ export const GAMES: GameEntry[] = [
     year: 2009,
     category: 'acao',
     archetypes: { 'procrastinador-medieval': 3 },
-    attributes: { protagonista: 8, validacao: 3 },
+    attributes: { protagonista: 8 },
   },
   {
     id: 'death-stranding',
@@ -714,7 +714,7 @@ export const GAMES: GameEntry[] = [
     year: 2013,
     category: 'terror',
     archetypes: { 'ansioso-recreativo': 5 },
-    attributes: { masoquismo: 6, validacao: 2 },
+    attributes: { masoquismo: 6 },
   },
   {
     id: 'alone-in-the-dark',
@@ -770,7 +770,7 @@ export const GAMES: GameEntry[] = [
     year: 2014,
     category: 'terror',
     archetypes: { 'ansioso-recreativo': 4 },
-    attributes: { validacao: 4, socializacao: -2 },
+    attributes: { socializacao: -2 },
   },
   {
     id: 'phasmophobia',
@@ -918,7 +918,7 @@ export const GAMES: GameEntry[] = [
     year: 2009,
     category: 'fps',
     archetypes: { 'procrastinador-medieval': 2, 'clt-voluntario': 1 },
-    attributes: { socializacao: 3, validacao: 3 },
+    attributes: { socializacao: 3 },
   },
   {
     id: 'gears-of-war',
@@ -1058,7 +1058,7 @@ export const GAMES: GameEntry[] = [
     year: 2011,
     category: 'luta',
     archetypes: { 'masoquista-gourmet': 6 },
-    attributes: { masoquismo: 10, pretensao: 6, validacao: 6, socializacao: -4, protagonista: 5 },
+    attributes: { masoquismo: 10, pretensao: 6, socializacao: -4, protagonista: 5 },
   },
   {
     id: 'elden-ring',
@@ -1066,7 +1066,7 @@ export const GAMES: GameEntry[] = [
     year: 2022,
     category: 'luta',
     archetypes: { 'masoquista-gourmet': 5, 'procrastinador-medieval': 2 },
-    attributes: { masoquismo: 9, pretensao: 5, validacao: 6, protagonista: 6 },
+    attributes: { masoquismo: 9, pretensao: 5, protagonista: 6 },
   },
   {
     id: 'bloodborne',
@@ -1074,7 +1074,7 @@ export const GAMES: GameEntry[] = [
     year: 2015,
     category: 'luta',
     archetypes: { 'masoquista-gourmet': 6, 'sommelier-de-pixels': 2 },
-    attributes: { masoquismo: 10, pretensao: 7, emocional: 4, validacao: 6 },
+    attributes: { masoquismo: 10, pretensao: 7, emocional: 4 },
   },
   {
     id: 'sekiro',
@@ -1082,7 +1082,7 @@ export const GAMES: GameEntry[] = [
     year: 2019,
     category: 'luta',
     archetypes: { 'masoquista-gourmet': 6 },
-    attributes: { masoquismo: 10, validacao: 7, socializacao: -4 },
+    attributes: { masoquismo: 10, socializacao: -4 },
   },
   {
     id: 'lies-of-p',
@@ -1090,7 +1090,7 @@ export const GAMES: GameEntry[] = [
     year: 2023,
     category: 'luta',
     archetypes: { 'masoquista-gourmet': 5 },
-    attributes: { masoquismo: 8, emocional: 4, validacao: 5 },
+    attributes: { masoquismo: 8, emocional: 4 },
   },
   {
     id: 'demons-souls',
@@ -1138,7 +1138,7 @@ export const GAMES: GameEntry[] = [
     year: 2017,
     category: 'luta',
     archetypes: { 'masoquista-gourmet': 5 },
-    attributes: { masoquismo: 9, validacao: 5 },
+    attributes: { masoquismo: 9 },
   },
   {
     id: 'bayonetta',
@@ -1146,7 +1146,7 @@ export const GAMES: GameEntry[] = [
     year: 2009,
     category: 'luta',
     archetypes: { 'masoquista-gourmet': 3, 'sommelier-de-pixels': 2 },
-    attributes: { protagonista: 6, masoquismo: 4, validacao: 4 },
+    attributes: { protagonista: 6, masoquismo: 4 },
   },
 
   // =========================================================================
@@ -1378,7 +1378,7 @@ export const GAMES: GameEntry[] = [
     year: 1999,
     category: 'corrida',
     archetypes: { 'viuvo-da-industria': 2, 'piloto-de-sofa': 2 },
-    attributes: { nostalgia: 8, validacao: 3 },
+    attributes: { nostalgia: 8 },
   },
   {
     id: 'nba-2k',
@@ -1418,7 +1418,7 @@ export const GAMES: GameEntry[] = [
     year: 2005,
     category: 'corrida',
     archetypes: { 'piloto-de-sofa': 1 },
-    attributes: { nostalgia: 7, socializacao: 4, validacao: 3 },
+    attributes: { nostalgia: 7, socializacao: 4 },
   },
   {
     id: 'rock-band',
@@ -1510,7 +1510,7 @@ export const GAMES: GameEntry[] = [
     year: 2013,
     category: 'modernos',
     archetypes: { 'insalubre-social': 6 },
-    attributes: { socializacao: -9, pretensao: 4, masoquismo: 5 },
+    attributes: { socializacao: -9, pretensao: 4, masoquismo: 5, validacao: 7 },
   },
   {
     id: 'portal',
@@ -1542,7 +1542,7 @@ export const GAMES: GameEntry[] = [
     year: 2017,
     category: 'modernos',
     archetypes: { 'sommelier-de-pixels': 5, 'masoquista-gourmet': 3 },
-    attributes: { pretensao: 7, masoquismo: 6, emocional: 4, validacao: 4 },
+    attributes: { pretensao: 7, masoquismo: 6, emocional: 4 },
   },
   {
     id: 'undertale',
@@ -1582,7 +1582,7 @@ export const GAMES: GameEntry[] = [
     year: 2017,
     category: 'modernos',
     archetypes: { 'masoquista-gourmet': 4, 'sommelier-de-pixels': 3 },
-    attributes: { masoquismo: 8, nostalgia: 4, validacao: 5 },
+    attributes: { masoquismo: 8, nostalgia: 4 },
   },
   {
     id: 'balatro',
@@ -1638,6 +1638,6 @@ export const GAMES: GameEntry[] = [
     year: 2022,
     category: 'modernos',
     archetypes: { 'assinante-de-boleto': 5 },
-    attributes: { financeiro: -10, socializacao: -5, validacao: 3 },
+    attributes: { financeiro: -10, socializacao: -5 },
   },
 ];

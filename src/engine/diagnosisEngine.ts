@@ -14,6 +14,7 @@ import type {
   GameState,
   InsufferabilityResult,
   LaudoResult,
+  MentalYearResult,
   UnlockedCombo,
 } from '../types/laudo';
 
@@ -31,6 +32,23 @@ const SEVERITY_ORDER: Record<UnlockedCombo['severity'], number> = {
 };
 
 const GAMES_BY_ID = new Map<string, GameEntry>(GAMES.map((g) => [g.id, g]));
+
+const PUNITIVE_GAME_IDS = new Set([
+  'dark-souls',
+  'elden-ring',
+  'bloodborne',
+  'sekiro',
+  'lies-of-p',
+  'demons-souls',
+  'nioh',
+  'cuphead',
+  'celeste',
+  'hollow-knight',
+  'dead-cells',
+  'battletoads',
+  'ghosts-n-goblins',
+  'contra',
+]);
 
 const ARCHETYPE_SUPPLY: Record<ArchetypeId, number> = (() => {
   const supply: Record<ArchetypeId, number> = {
@@ -170,7 +188,7 @@ function computeAttributes(
 
   const totalTouched = touchedEntries.length;
   const safeWeight = Math.max(0.01, totalWeight);
-  const confidence = totalWeight / (totalWeight + 4.5);
+  const confidence = totalWeight / (totalWeight + 2.2);
   const completedRatio = counts.completed / totalTouched;
   const finishedRatio = (counts.beaten + counts.completed) / totalTouched;
   const platinumLog = Math.log1p(effectiveCompleted);
@@ -181,8 +199,6 @@ function computeAttributes(
 
     if (meta.key === 'masoquismo') {
       effectiveMean += completedRatio * 1.4 + Math.min(1.6, platinumLog * 0.35);
-    } else if (meta.key === 'validacao') {
-      effectiveMean += completedRatio * 2.0 + finishedRatio * 0.6 + Math.min(1.8, platinumLog * 0.4);
     } else if (meta.key === 'protagonista') {
       effectiveMean += finishedRatio * 1.1 + completedRatio * 0.8;
     } else if (meta.key === 'socializacao') {
@@ -216,7 +232,7 @@ function computeArchetypes(
   touchedEntries: Array<{ game: GameEntry; state: GameState; weight: number }>,
   counts: LaudoResult['counts'],
   subSelections: Record<string, GameState>,
-  effectiveCompleted: number,
+  punitiveCompleted: number,
 ): Array<{ archetype: ArchetypeDefinition; score: number }> {
   const rawScores: Record<ArchetypeId, number> = {
     'masoquista-gourmet': 0,
@@ -273,9 +289,9 @@ function computeArchetypes(
       scores['turista-de-tutorial'] += totalTouched * 0.65;
     }
 
-    // Extra affinity for 100% completionists in masoquismo/validacao archetypes
-    if (effectiveCompleted >= 5) {
-      scores['masoquista-gourmet'] += Math.min(25, effectiveCompleted) * 0.55;
+    // Extra affinity for 100% completionists in punitive / hardcore titles
+    if (punitiveCompleted >= 3) {
+      scores['masoquista-gourmet'] += Math.min(12, punitiveCompleted) * 0.65;
     }
   }
 
@@ -292,32 +308,49 @@ function detectContradictions(
   touchedEntries: Array<{ game: GameEntry; state: GameState; weight: number }>,
   counts: LaudoResult['counts'],
   attrMap: Record<AttributeKey, number>,
+  effectiveCompleted: number,
 ): ContradictionNote[] {
   const notes: ContradictionNote[] = [];
   const hasAny = (ids: string[]) =>
     ids.some((id) => selections[id] && selections[id] !== 'unplayed');
+  const hasBeatenOrMore = (ids: string[]) =>
+    ids.some((id) => selections[id] === 'beaten' || selections[id] === 'completed');
 
-  const hasSouls = hasAny(['dark-souls', 'elden-ring', 'bloodborne', 'sekiro', 'lies-of-p']);
-  const hasCozy = hasAny(['stardew-valley', 'animal-crossing', 'the-sims', 'kirby']);
-  if (hasSouls && hasCozy) {
+  const hasSoulsBeaten = hasBeatenOrMore([
+    'dark-souls',
+    'elden-ring',
+    'bloodborne',
+    'sekiro',
+    'lies-of-p',
+  ]);
+  const hasCozyBeaten = hasBeatenOrMore(['stardew-valley', 'animal-crossing', 'the-sims', 'kirby']);
+  if (hasSoulsBeaten && hasCozyBeaten) {
     notes.push({
       id: 'souls-cozy',
       title: 'Bipolaridade Lúdica: Dor vs. Nabo',
       detail:
-        'Oscila entre apanhar de chefe sem camisa e regar plantação fofinha antes de dormir. Seu sistema nervoso não confia em meio-termo.',
+        'Zerou chefes punitivos e também campanhas fofinhas sem qualquer remorso. Seu sistema nervoso não confia em meio-termo.',
     });
   }
 
-  const hasIndieSnob = hasAny(['disco-elysium', 'outer-wilds', 'hollow-knight', 'undertale']);
-  const hasBoletoOrGacha = hasAny([
+  const hasIndieBeaten = hasBeatenOrMore([
+    'disco-elysium',
+    'outer-wilds',
+    'hollow-knight',
+    'undertale',
+  ]);
+  const boletoOrGachaIds = [
     'fifa',
     'nba-2k',
     'fortnite',
     'genshin-impact',
     'honkai-star-rail',
     'nikke',
-  ]);
-  if (hasIndieSnob && hasBoletoOrGacha) {
+  ];
+  const boletoPlayedCount = boletoOrGachaIds.filter(
+    (id) => selections[id] && selections[id] !== 'unplayed',
+  ).length;
+  if (hasIndieBeaten && (hasBeatenOrMore(boletoOrGachaIds) || boletoPlayedCount >= 3)) {
     notes.push({
       id: 'snob-gacha',
       title: 'Hipocrisia Curatorial',
@@ -334,15 +367,18 @@ function detectContradictions(
       title: 'Síndrome da Tela Inicial',
       detail: `Marcou ${totalTouched} franquias, mas concluiu apenas ${finished}. Você se diverte mais comprando promoção e lendo menu do que jogando.`,
     });
-  } else if (counts.completed >= 8 && counts.completed / Math.max(1, totalTouched) >= 0.55) {
+  } else if (
+    effectiveCompleted >= 8 &&
+    (counts.completed / Math.max(1, totalTouched) >= 0.45 || effectiveCompleted >= 15)
+  ) {
     notes.push({
       id: 'trophy-spreadsheet',
       title: 'Transtorno de Planilha de Troféus',
-      detail: `Completou 100% em ${counts.completed} franquias. Mesmo quando o jogo implora para acabar, você continua coletando 400 penas no mapa.`,
+      detail: `Completou 100% em ${effectiveCompleted} jogos/franquias. Mesmo quando o jogo implora para acabar, você continua coletando 400 penas no mapa.`,
     });
   }
 
-  if (attrMap.nostalgia >= 68 && hasAny(['valorant', 'fortnite', 'genshin-impact', 'roblox'])) {
+  if (attrMap.nostalgia >= 62 && hasAny(['valorant', 'fortnite', 'genshin-impact', 'roblox'])) {
     notes.push({
       id: 'retro-infiltrated',
       title: 'Saudosista Infiltrado',
@@ -352,6 +388,105 @@ function detectContradictions(
   }
 
   return notes.slice(0, 3);
+}
+
+export function classifyMentalYear(year: number): {
+  eraLabel: string;
+  caption: string;
+} {
+  if (year <= 1990) {
+    return {
+      eraLabel: 'Era Fliperama & Cartucho Soprado',
+      caption:
+        'Ainda acha que save automático é frescura e guarda trauma de ficha presa na máquina.',
+    };
+  }
+  if (year <= 1996) {
+    return {
+      eraLabel: 'Era Locadora 16-bit',
+      caption:
+        'Sua memória afetiva cheira a fita de Super Nintendo alugada na sexta à noite para devolver na segunda.',
+    };
+  }
+  if (year <= 2001) {
+    return {
+      eraLabel: 'Era PS1 / N64',
+      caption:
+        'Acredita genuinamente que boneco feito de 12 triângulos tinha mais alma do que Ray Tracing.',
+    };
+  }
+  if (year <= 2007) {
+    return {
+      eraLabel: 'Era PS2 / Lan House',
+      caption:
+        'Formado em mídia de 3 por R$ 10, corujão de lan house e Memory Card de 8 MB lotado.',
+    };
+  }
+  if (year <= 2013) {
+    return {
+      eraLabel: 'Era PS3 / Xbox 360',
+      caption:
+        'Sente saudade de quando todo jogo tinha filtro sépia, tela dividida no sofá e DLC não custava um rim.',
+    };
+  }
+  if (year <= 2019) {
+    return {
+      eraLabel: 'Era Mundo Aberto & Backlog',
+      caption:
+        'Viveu o auge das campanhas de 120 horas e acumulou promoções digitais que jamais vai instalar.',
+    };
+  }
+  return {
+    eraLabel: 'Era Pré-Venda & Patch Day-One',
+    caption: 'Refém do hype de lançamento: paga preço cheio no dia 1 para testar beta em 4K.',
+  };
+}
+
+function getWeightedGameYear(
+  game: GameEntry,
+  subSelections: Record<string, GameState>,
+): number {
+  const gameSubs = SUB_ENTRIES_BY_GAME[game.id];
+  if (!gameSubs || gameSubs.length === 0) return game.year;
+
+  let weightedYearSum = 0;
+  let weightSum = 0;
+  for (const sub of gameSubs) {
+    const s = subSelections[sub.id];
+    if (s && s !== 'unplayed') {
+      const w = STATE_WEIGHTS[s];
+      weightedYearSum += sub.year * w;
+      weightSum += w;
+    }
+  }
+  return weightSum > 0 ? weightedYearSum / weightSum : game.year;
+}
+
+function computeMentalYear(
+  touchedEntries: Array<{ game: GameEntry; state: GameState; weight: number }>,
+  subSelections: Record<string, GameState>,
+): MentalYearResult {
+  if (touchedEntries.length === 0) {
+    return {
+      year: new Date().getFullYear(),
+      eraLabel: 'Sem Registro Histórico',
+      caption: 'Nenhum sintoma datado ainda — ficha clínica em branco.',
+    };
+  }
+
+  let totalWeightedYear = 0;
+  let totalWeight = 0;
+  for (const { game, weight } of touchedEntries) {
+    const effectiveWeight = Math.max(0.1, weight);
+    totalWeightedYear += getWeightedGameYear(game, subSelections) * effectiveWeight;
+    totalWeight += effectiveWeight;
+  }
+
+  const year = Math.round(totalWeightedYear / Math.max(0.1, totalWeight));
+  return {
+    year,
+    ...classifyMentalYear(year),
+  };
 }
 
 export function classifyInsufferability(score: number): {
@@ -568,6 +703,7 @@ export function evaluateLaudo(
 
   const touchedEntries: Array<{ game: GameEntry; state: GameState; weight: number }> = [];
   let effectiveCompleted = 0;
+  let punitiveCompleted = 0;
 
   for (const game of GAMES) {
     const state: GameState = selections[game.id] ?? 'unplayed';
@@ -575,6 +711,7 @@ export function evaluateLaudo(
     if (state !== 'unplayed') {
       const gameSubs = SUB_ENTRIES_BY_GAME[game.id];
       let weight = STATE_WEIGHTS[state];
+      let gameCompletedCount = 0;
 
       if (gameSubs && gameSubs.length > 0) {
         let markedSubs = 0;
@@ -593,13 +730,14 @@ export function evaluateLaudo(
         if (markedSubs > 0) {
           weight = subWeightSum / gameSubs.length;
         }
-        if (completedSubs > 0) {
-          effectiveCompleted += completedSubs;
-        } else if (state === 'completed') {
-          effectiveCompleted += 1;
-        }
+        gameCompletedCount = completedSubs > 0 ? completedSubs : state === 'completed' ? 1 : 0;
       } else if (state === 'completed') {
-        effectiveCompleted += 1;
+        gameCompletedCount = 1;
+      }
+
+      effectiveCompleted += gameCompletedCount;
+      if (PUNITIVE_GAME_IDS.has(game.id)) {
+        punitiveCompleted += gameCompletedCount;
       }
 
       touchedEntries.push({
@@ -624,7 +762,7 @@ export function evaluateLaudo(
     touchedEntries,
     counts,
     subSelections,
-    effectiveCompleted,
+    punitiveCompleted,
   );
   const primaryArchetype = archetypeScores[0].archetype;
   const secondaryCandidate = archetypeScores[1];
@@ -651,7 +789,13 @@ export function evaluateLaudo(
   }
   unlockedCombos.sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity]);
 
-  const contradictions = detectContradictions(selections, touchedEntries, counts, attrMap);
+  const contradictions = detectContradictions(
+    selections,
+    touchedEntries,
+    counts,
+    attrMap,
+    effectiveCompleted,
+  );
   const insufferability = computeInsufferability(
     attrMap,
     totalTouched,
@@ -661,6 +805,7 @@ export function evaluateLaudo(
     unlockedCombos,
     contradictions,
   );
+  const mentalYear = computeMentalYear(touchedEntries, subSelections);
 
   const categoryStats: CategoryStat[] = CATEGORIES.map((cat) => {
     const catGames = GAMES.filter((g) => g.category === cat.id);
@@ -724,6 +869,7 @@ export function evaluateLaudo(
     unlockedCombos,
     contradictions,
     insufferability,
+    mentalYear,
     categoryStats,
     diagnosisParagraphs: paragraphs,
     prescription,
@@ -738,6 +884,7 @@ export function formatLaudoAsText(result: LaudoResult): string {
     `Paciente: ${result.patientName}`,
     `Carimbo: [${result.clinicalStamp}]`,
     `🌡️ Índice de Insuportabilidade: ${result.insufferability.score}% — ${result.insufferability.classification}`,
+    `🕰️ Ano Mental Gamer: ${result.mentalYear.year} — ${result.mentalYear.eraLabel}`,
     '',
     `🩺 Diagnóstico Principal: ${result.primaryArchetype.name}`,
     `   "${result.primaryArchetype.tagline}"`,
