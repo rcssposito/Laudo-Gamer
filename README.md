@@ -6,7 +6,7 @@
 
 ## Funcionalidades
 
-- **Catálogo Histórico de 200 Franquias + 856 Títulos Específicos:**
+- **Catálogo Histórico de 200 Franquias + 876 Títulos Específicos:**
   - 10 categorias históricas (`Clássicos e Pioneiros`, `Plataforma e Aventura`, `RPG e JRPG`, `Ação e Mundo Aberto`, `Terror e Sobrevivência`, `FPS e Tiro`, `Luta, Combate e Soulslike`, `Estratégia e Simulação`, `Corrida, Esportes e Ritmo`, `Fenômenos Modernos, Gacha e Indies`).
   - **151 sagas expansíveis** com títulos principais, sequências, prequels, remakes e spin-offs famosos, busca por subtítulo/ano/tipo e botão global para expandir/recolher listas.
 - **4 Níveis de Envolvimento:**

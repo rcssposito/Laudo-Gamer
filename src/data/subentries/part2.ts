@@ -180,7 +180,8 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'resident-evil:village', name: 'Resident Evil Village', year: 2021, kind: 'sequel' },
     { id: 'resident-evil:rev1', name: 'Resident Evil Revelations', year: 2012, kind: 'spinoff' },
     { id: 'resident-evil:rev2', name: 'Resident Evil Revelations 2', year: 2015, kind: 'spinoff' },
-    { id: 'resident-evil:outbreak', name: 'Resident Evil Outbreak 1 & 2', year: 2003, kind: 'spinoff' },
+    { id: 'resident-evil:outbreak', name: 'Resident Evil Outbreak', year: 2003, kind: 'spinoff' },
+    { id: 'resident-evil:outbreak2', name: 'Resident Evil Outbreak: File #2', year: 2004, kind: 'spinoff' },
   ],
   'silent-hill': [
     { id: 'silent-hill:sh1', name: 'Silent Hill', year: 1999, kind: 'original' },
@@ -245,8 +246,9 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'fnaf:fnaf2', name: "Five Nights at Freddy's 2", year: 2014, kind: 'prequel' },
     { id: 'fnaf:fnaf3', name: "Five Nights at Freddy's 3", year: 2015, kind: 'sequel' },
     { id: 'fnaf:fnaf4', name: "Five Nights at Freddy's 4", year: 2015, kind: 'prequel' },
-    { id: 'fnaf:sl', name: 'Sister Location / Pizzeria Sim', year: 2016, kind: 'sequel' },
-    { id: 'fnaf:sb', name: 'Security Breach / Help Wanted', year: 2019, kind: 'sequel' },
+    { id: 'fnaf:sl', name: 'FNaF: Sister Location', year: 2016, kind: 'sequel' },
+    { id: 'fnaf:pizzeria', name: 'Freddy Fazbear Pizzeria Simulator', year: 2017, kind: 'sequel' },
+    { id: 'fnaf:sb', name: 'FNaF: Security Breach', year: 2021, kind: 'sequel' },
   ],
   subnautica: [
     { id: 'subnautica:s1', name: 'Subnautica', year: 2018, kind: 'original' },
@@ -333,7 +335,8 @@ export const SUBENTRIES_PART2: Record<string, SubEntry[]> = {
     { id: 'halo:halo4', name: 'Halo 4', year: 2012, kind: 'sequel' },
     { id: 'halo:halo5', name: 'Halo 5: Guardians', year: 2015, kind: 'sequel' },
     { id: 'halo:infinite', name: 'Halo Infinite', year: 2021, kind: 'sequel' },
-    { id: 'halo:wars', name: 'Halo Wars 1 & 2', year: 2009, kind: 'spinoff' },
+    { id: 'halo:wars', name: 'Halo Wars', year: 2009, kind: 'spinoff' },
+    { id: 'halo:wars2', name: 'Halo Wars 2', year: 2017, kind: 'spinoff' },
   ],
   bioshock: [
     { id: 'bioshock:b1', name: 'BioShock', year: 2007, kind: 'original' },
