@@ -1,0 +1,379 @@
+import { useMemo, useState } from 'react';
+import { ClipboardCheck, Search, X } from 'lucide-react';
+import { CATEGORIES } from '../data/categories';
+import { GAMES } from '../data/games';
+import { SUB_ENTRIES_BY_GAME, SUB_ENTRY_KIND_LABELS } from '../data/subentries';
+import type { CategoryId, GameState } from '../types/laudo';
+import { GameCard } from './GameCard';
+
+type StateFilter = 'all' | 'touched' | 'with-subs' | GameState;
+
+interface TriageViewProps {
+  selections: Record<string, GameState>;
+  subSelections: Record<string, GameState>;
+  counts: {
+    unplayed: number;
+    played: number;
+    beaten: number;
+    completed: number;
+  };
+  totalTouched: number;
+  totalSubTouched: number;
+  onCycleState: (gameId: string) => void;
+  onSetState: (gameId: string, state: GameState) => void;
+  onCycleSubState: (gameId: string, subId: string) => void;
+  onSetSubState: (gameId: string, subId: string, state: GameState) => void;
+  onEmitLaudo: () => void;
+}
+
+const STATE_FILTER_OPTIONS: Array<{ id: StateFilter; label: string }> = [
+  { id: 'all', label: 'Todos (200)' },
+  { id: 'with-subs', label: 'Com sequências' },
+  { id: 'touched', label: 'Marcados' },
+  { id: 'unplayed', label: 'Nunca joguei' },
+  { id: 'played', label: 'Joguei' },
+  { id: 'beaten', label: 'Zerei' },
+  { id: 'completed', label: '100%' },
+];
+
+export function TriageView({
+  selections,
+  subSelections,
+  counts,
+  totalTouched,
+  totalSubTouched,
+  onCycleState,
+  onSetState,
+  onCycleSubState,
+  onSetSubState,
+  onEmitLaudo,
+}: TriageViewProps) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [stateFilter, setStateFilter] = useState<StateFilter>('all');
+  const [activeCategory, setActiveCategory] = useState<CategoryId | 'all'>('all');
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const categoryCounts = useMemo(() => {
+    const map: Record<CategoryId, number> = {
+      classicos: 0,
+      plataforma: 0,
+      rpg: 0,
+      acao: 0,
+      terror: 0,
+      fps: 0,
+      luta: 0,
+      estrategia: 0,
+      corrida: 0,
+      modernos: 0,
+    };
+    for (const game of GAMES) {
+      const s = selections[game.id] ?? 'unplayed';
+      if (s !== 'unplayed') {
+        map[game.category] += 1;
+      }
+    }
+    return map;
+  }, [selections]);
+
+  const filteredByCategory = useMemo(() => {
+    return CATEGORIES.filter((cat) => activeCategory === 'all' || activeCategory === cat.id)
+      .map((cat) => {
+        const matchedItems = GAMES.filter((game) => {
+          if (game.category !== cat.id) return false;
+          const state = selections[game.id] ?? 'unplayed';
+          const subs = SUB_ENTRIES_BY_GAME[game.id];
+
+          if (stateFilter === 'with-subs' && (!subs || subs.length === 0)) return false;
+          if (stateFilter === 'touched' && state === 'unplayed') return false;
+          if (
+            stateFilter !== 'all' &&
+            stateFilter !== 'touched' &&
+            stateFilter !== 'with-subs' &&
+            state !== stateFilter
+          ) {
+            return false;
+          }
+
+          if (normalizedQuery) {
+            const matchesName = game.name.toLowerCase().includes(normalizedQuery);
+            const matchesYear = String(game.year).includes(normalizedQuery);
+            const matchesSub = Boolean(
+              subs?.some(
+                (sub) =>
+                  sub.name.toLowerCase().includes(normalizedQuery) ||
+                  String(sub.year).includes(normalizedQuery) ||
+                  SUB_ENTRY_KIND_LABELS[sub.kind].toLowerCase().includes(normalizedQuery),
+              ),
+            );
+            if (!matchesName && !matchesYear && !matchesSub) return false;
+          }
+
+          return true;
+        }).map((game) => {
+          const subs = SUB_ENTRIES_BY_GAME[game.id];
+          const hasSubMatch = Boolean(
+            normalizedQuery &&
+              subs?.some(
+                (sub) =>
+                  sub.name.toLowerCase().includes(normalizedQuery) ||
+                  String(sub.year).includes(normalizedQuery) ||
+                  SUB_ENTRY_KIND_LABELS[sub.kind].toLowerCase().includes(normalizedQuery),
+              ),
+          );
+          return { game, subs, hasSubMatch };
+        });
+
+        return { category: cat, items: matchedItems };
+      })
+      .filter((group) => group.items.length > 0);
+  }, [activeCategory, normalizedQuery, selections, stateFilter]);
+
+  const totalVisible = filteredByCategory.reduce((acc, g) => acc + g.items.length, 0);
+
+  return (
+    <div className="pb-28">
+      {/* Clinical Instructions + Legend */}
+      <section className="paper-dossier rounded-sm p-4 sm:p-5 mb-4">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="text-xs font-mono font-bold uppercase tracking-[0.12em] text-[#A81C1C]">
+              Protocolo de Anamnese — Passo 1
+            </h2>
+            <p className="text-sm text-[#1E1B18] mt-1">
+              Clique no cartão para alternar o grau de exposição, use{' '}
+              <span className="font-mono font-semibold">J / Z / 100%</span> ou expanda uma saga
+              para marcar sequências e prequels específicas.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#EFE8D8] border border-[#D3C7B2] text-[#5C544B]">
+              ⬜ Nunca joguei
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E]">
+              🟨 Joguei
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#DCFCE7] border border-[#22C55E] text-[#166534]">
+              🟩 Zerei
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-[#F3E8FF] border border-[#A855F7] text-[#6B21A8]">
+              🟪 Platinei / 100%
+            </span>
+          </div>
+        </div>
+
+        {/* Search & State Filters */}
+        <div className="mt-4 pt-4 border-t border-dashed border-[#D3C7B2] flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative w-full lg:max-w-md">
+            <Search
+              className="w-4 h-4 text-[#5C544B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Buscar franquia, sequência, prequel ou ano (ex.: Skyrim, RDR 2)..."
+              aria-label="Buscar franquia, sequência, prequel ou ano"
+              className="w-full min-h-[44px] pl-9 pr-9 py-2 bg-[#FFFDF8] border border-[#B8AA92] rounded-sm font-sans text-sm text-[#1E1B18] placeholder:text-[#9A8F82] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81C1C]"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Limpar busca"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-[#5C544B] hover:text-[#1E1B18] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por estado">
+            {STATE_FILTER_OPTIONS.map((opt) => {
+              const active = stateFilter === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setStateFilter(opt.id)}
+                  className={`min-h-[38px] px-2.5 py-1.5 rounded-sm font-mono text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81C1C] ${
+                    active
+                      ? 'bg-[#1E1B18] text-[#FAF6EE] border-[#1E1B18]'
+                      : 'bg-[#F6EFE2] text-[#5C544B] border-[#D3C7B2] hover:text-[#1E1B18] hover:border-[#B8AA92]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div
+          className="mt-3 pt-3 border-t border-dashed border-[#D3C7B2] flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"
+          role="tablist"
+          aria-label="Categorias de jogos"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeCategory === 'all'}
+            onClick={() => setActiveCategory('all')}
+            className={`shrink-0 min-h-[38px] px-3 py-1.5 rounded-sm font-mono text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81C1C] ${
+              activeCategory === 'all'
+                ? 'bg-[#A81C1C] text-[#FAF6EE] border-[#A81C1C]'
+                : 'bg-[#FAF6EE] text-[#1E1B18] border-[#D3C7B2] hover:bg-[#F3EBD9]'
+            }`}
+          >
+            Todas ({totalTouched}/200)
+          </button>
+
+          {CATEGORIES.map((cat) => {
+            const active = activeCategory === cat.id;
+            const catTouched = categoryCounts[cat.id];
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`shrink-0 min-h-[38px] px-3 py-1.5 rounded-sm font-mono text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81C1C] ${
+                  active
+                    ? 'bg-[#A81C1C] text-[#FAF6EE] border-[#A81C1C]'
+                    : 'bg-[#FAF6EE] text-[#1E1B18] border-[#D3C7B2] hover:bg-[#F3EBD9]'
+                }`}
+              >
+                {cat.shortName} ({catTouched}/20)
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Catalog Sections */}
+      {totalVisible === 0 ? (
+        <div className="paper-dossier rounded-sm p-8 text-center">
+          <p className="font-mono text-sm font-bold text-[#1E1B18]">
+            Nenhum sintoma encontrado com esses filtros.
+          </p>
+          <p className="text-sm text-[#5C544B] mt-1">
+            Tente limpar a busca ou voltar para todas as categorias.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery('');
+              setStateFilter('all');
+              setActiveCategory('all');
+            }}
+            className="mt-4 min-h-[44px] px-4 py-2 bg-[#1E1B18] text-[#FAF6EE] font-mono text-xs font-semibold uppercase tracking-wider rounded-sm cursor-pointer hover:brightness-110"
+          >
+            Resetar filtros
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-5">
+          {filteredByCategory.map(({ category, items }) => (
+            <section
+              key={category.id}
+              aria-labelledby={`cat-heading-${category.id}`}
+              className="paper-dossier rounded-sm p-4 sm:p-5"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-3.5 border-b border-dashed border-[#B8AA92]">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[#1E1B18] text-[#FAF6EE] rounded-sm">
+                      {category.code}
+                    </span>
+                    <h3
+                      id={`cat-heading-${category.id}`}
+                      className="text-lg sm:text-xl font-bold text-[#1E1B18]"
+                      style={{ fontFamily: 'var(--font-display)' }}
+                    >
+                      {category.name}
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#5C544B] mt-1">{category.subtitle}</p>
+                </div>
+
+                <span className="font-mono text-xs font-bold text-[#5C544B]">
+                  {categoryCounts[category.id]}/20 marcados
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 items-start">
+                {items.map(({ game, subs, hasSubMatch }) => (
+                  <GameCard
+                    key={game.id}
+                    game={game}
+                    state={selections[game.id] ?? 'unplayed'}
+                    subEntries={subs}
+                    subSelections={subs ? subSelections : undefined}
+                    forceExpanded={hasSubMatch}
+                    searchQuery={hasSubMatch ? searchQuery : ''}
+                    onCycleState={onCycleState}
+                    onSetState={onSetState}
+                    onCycleSubState={onCycleSubState}
+                    onSetSubState={onSetSubState}
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
+
+      {/* Sticky Bottom Triage Action Bar */}
+      <div className="fixed bottom-0 inset-x-0 z-30 border-t-2 border-[#B8AA92] bg-[#FAF6EE]/95 backdrop-blur-sm shadow-[0_-8px_24px_rgba(30,27,24,0.12)]">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono">
+            <span className="font-bold text-[#1E1B18] text-sm">
+              {totalTouched}/200 franquias
+              {totalSubTouched > 0 && (
+                <span className="ml-1.5 text-xs font-semibold text-[#A81C1C]">
+                  • {totalSubTouched} {totalSubTouched === 1 ? 'título específico' : 'títulos específicos'}
+                </span>
+              )}
+            </span>
+            <span className="px-2 py-0.5 rounded-sm bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]">
+              🟨 {counts.played}
+            </span>
+            <span className="px-2 py-0.5 rounded-sm bg-[#DCFCE7] text-[#166534] border border-[#22C55E]">
+              🟩 {counts.beaten}
+            </span>
+            <span className="px-2 py-0.5 rounded-sm bg-[#F3E8FF] text-[#6B21A8] border border-[#A855F7]">
+              🟪 {counts.completed}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onEmitLaudo}
+            disabled={totalTouched === 0}
+            title={
+              totalTouched === 0
+                ? 'Marque pelo menos 1 franquia para abrir o prontuário'
+                : 'Gerar Laudo Psiquiátrico Gamer'
+            }
+            className={`min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E1B18] ${
+              totalTouched === 0
+                ? 'bg-[#D3C7B2] text-[#5C544B] cursor-not-allowed'
+                : 'bg-[#A81C1C] hover:bg-[#881414] active:scale-[0.99] text-[#FAF6EE] shadow-md cursor-pointer'
+            }`}
+          >
+            <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
+            <span>
+              {totalTouched === 0
+                ? 'Marque ao menos 1 jogo'
+                : 'Emitir Laudo Psiquiátrico'}
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

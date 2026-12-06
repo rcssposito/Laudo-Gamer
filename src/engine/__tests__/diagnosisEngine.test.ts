@@ -1,0 +1,267 @@
+import { describe, expect, it } from 'vitest';
+import { CATEGORIES } from '../../data/categories';
+import { COMBOS } from '../../data/combos';
+import { GAMES } from '../../data/games';
+import { ALL_SUB_ENTRIES, SUB_ENTRIES_BY_GAME, SUB_ENTRY_MAP } from '../../data/subentries';
+import type { GameState } from '../../types/laudo';
+import { evaluateLaudo, formatLaudoAsText } from '../diagnosisEngine';
+
+describe('Catálogo histórico de 200 franquias', () => {
+  it('possui exatamente 200 franquias únicas distribuídas em 10 categorias de 20 jogos', () => {
+    expect(GAMES).toHaveLength(200);
+    expect(CATEGORIES).toHaveLength(10);
+
+    const ids = new Set(GAMES.map((g) => g.id));
+    expect(ids.size).toBe(200);
+
+    for (const cat of CATEGORIES) {
+      const catGames = GAMES.filter((g) => g.category === cat.id);
+      expect(catGames).toHaveLength(20);
+    }
+  });
+
+  it('todas as combinações referenciam apenas IDs válidos do catálogo e sub-entradas', () => {
+    const ids = new Set(GAMES.map((g) => g.id));
+    for (const combo of COMBOS) {
+      for (const refId of combo.referencedGameIds) {
+        expect(ids.has(refId)).toBe(true);
+      }
+      for (const refSubId of combo.referencedSubIds ?? []) {
+        expect(SUB_ENTRY_MAP.has(refSubId)).toBe(true);
+      }
+    }
+  });
+
+  it('sub-entradas de sequências e prequels possuem IDs únicos e pais válidos', () => {
+    const parentIds = new Set(GAMES.map((g) => g.id));
+    const subIds = new Set<string>();
+
+    for (const [gameId, entries] of Object.entries(SUB_ENTRIES_BY_GAME)) {
+      expect(parentIds.has(gameId)).toBe(true);
+      expect(entries && entries.length > 0).toBe(true);
+      for (const entry of entries ?? []) {
+        expect(subIds.has(entry.id)).toBe(false);
+        subIds.add(entry.id);
+      }
+    }
+
+    expect(subIds.size).toBe(ALL_SUB_ENTRIES.length);
+    expect(ALL_SUB_ENTRIES.length).toBeGreaterThanOrEqual(200);
+  });
+});
+
+describe('Motor de diagnóstico combinatório', () => {
+  it('retorna todos os 8 atributos clínicos como inteiros finitos em [0, 100]', () => {
+    const sampleProfiles: Array<{
+      name: string;
+      selections: Record<string, GameState>;
+      subSelections?: Record<string, GameState>;
+    }> = [
+      {
+        name: 'Masoquista Souls',
+        selections: {
+          'dark-souls': 'completed',
+          'elden-ring': 'completed',
+          bloodborne: 'completed',
+          'final-fantasy': 'completed',
+          nier: 'completed',
+        },
+        subSelections: {
+          'dark-souls:ds1': 'completed',
+          'dark-souls:ds3': 'completed',
+        },
+      },
+      {
+        name: 'Cozy & Indie',
+        selections: {
+          'stardew-valley': 'completed',
+          'animal-crossing': 'completed',
+          'hollow-knight': 'completed',
+          celeste: 'completed',
+          'disco-elysium': 'beaten',
+        },
+      },
+      {
+        name: 'Competitivo & Gacha',
+        selections: {
+          fifa: 'played',
+          fortnite: 'played',
+          'call-of-duty': 'played',
+          'league-of-legends': 'played',
+          'genshin-impact': 'played',
+        },
+      },
+      {
+        name: 'Retrô Clássico',
+        selections: {
+          chrono: 'completed',
+          'mega-man': 'completed',
+          castlevania: 'beaten',
+          'super-mario': 'completed',
+          zelda: 'completed',
+        },
+      },
+    ];
+
+    for (const profile of sampleProfiles) {
+      const result = evaluateLaudo(profile.selections, profile.name, profile.subSelections);
+      expect(result.attributes).toHaveLength(8);
+      for (const attr of result.attributes) {
+        expect(Number.isInteger(attr.score)).toBe(true);
+        expect(attr.score).toBeGreaterThanOrEqual(0);
+        expect(attr.score).toBeLessThanOrEqual(100);
+      }
+    }
+  });
+
+  it('mantém monotonicidade na pontuação do arquétipo ao evoluir Joguei -> Zerei -> 100%', () => {
+    const played = evaluateLaudo({
+      'dark-souls': 'played',
+      bloodborne: 'played',
+      sekiro: 'played',
+    });
+    const beaten = evaluateLaudo({
+      'dark-souls': 'beaten',
+      bloodborne: 'beaten',
+      sekiro: 'beaten',
+    });
+    const completed = evaluateLaudo({
+      'dark-souls': 'completed',
+      bloodborne: 'completed',
+      sekiro: 'completed',
+    });
+
+    const getSoulsScore = (res: ReturnType<typeof evaluateLaudo>) =>
+      res.archetypeScores.find((a) => a.archetype.id === 'masoquista-gourmet')?.score ?? 0;
+
+    expect(getSoulsScore(beaten)).toBeGreaterThan(getSoulsScore(played));
+    expect(getSoulsScore(completed)).toBeGreaterThan(getSoulsScore(beaten));
+    expect(completed.primaryArchetype.id).toBe('masoquista-gourmet');
+  });
+
+  it('seleciona arquétipos primário e secundário distintos para perfis mistos', () => {
+    const result = evaluateLaudo({
+      'dark-souls': 'completed',
+      bloodborne: 'beaten',
+      'final-fantasy': 'completed',
+      nier: 'beaten',
+      persona: 'beaten',
+    });
+
+    expect(result.secondaryArchetype).not.toBeNull();
+    expect(result.primaryArchetype.id).not.toBe(result.secondaryArchetype?.id);
+  });
+
+  it('desbloqueia ofensas secretas exatas e não dispara falso positivo', () => {
+    const npc = evaluateLaudo({
+      fifa: 'played',
+      fortnite: 'played',
+      'call-of-duty': 'played',
+    });
+    expect(npc.unlockedCombos.some((c) => c.title === 'NPC de fábrica')).toBe(true);
+    expect(npc.unlockedCombos.some((c) => c.title === 'Inimigo da própria felicidade')).toBe(
+      false,
+    );
+
+    const souls = evaluateLaudo({
+      'dark-souls': 'beaten',
+      sekiro: 'beaten',
+      bloodborne: 'played',
+    });
+    expect(souls.unlockedCombos.some((c) => c.title === 'Inimigo da própria felicidade')).toBe(true);
+
+    const clt = evaluateLaudo({
+      'the-sims': 'played',
+      'animal-crossing': 'beaten',
+      'stardew-valley': 'completed',
+    });
+    expect(clt.unlockedCombos.some((c) => c.title === 'CLT até na fantasia')).toBe(true);
+
+    const sedexPlayedOnly = evaluateLaudo({ 'death-stranding': 'played' });
+    expect(
+      sedexPlayedOnly.unlockedCombos.some((c) => c.title === 'Sedex com crise existencial'),
+    ).toBe(false);
+
+    const sedexBeaten = evaluateLaudo({ 'death-stranding': 'beaten' });
+    expect(sedexBeaten.unlockedCombos.some((c) => c.title === 'Sedex com crise existencial')).toBe(
+      true,
+    );
+  });
+
+  it('lida com casos extremos: 0 jogos, 1 jogo e todos os 200 jogos em 100%', () => {
+    const empty = evaluateLaudo({}, 'Fantasma');
+    expect(empty.totalTouched).toBe(0);
+    expect(empty.clinicalStamp).toBe('FICHA EM BRANCO');
+    expect(empty.secondaryArchetype).toBeNull();
+
+    const single = evaluateLaudo({ kirby: 'beaten' }, 'Paciente Minimalista');
+    expect(single.totalTouched).toBe(1);
+    expect(single.diagnosisParagraphs.length).toBeGreaterThan(0);
+    expect(formatLaudoAsText(single)).toContain('Paciente Minimalista');
+
+    const allCompleted: Record<string, GameState> = {};
+    for (const g of GAMES) {
+      allCompleted[g.id] = 'completed';
+    }
+    const maxOut = evaluateLaudo(allCompleted, 'Acumulador Máximo');
+    expect(maxOut.totalTouched).toBe(200);
+    expect(maxOut.unlockedCombos.some((c) => c.title === 'Escravo de troféu digital')).toBe(true);
+    expect(
+      maxOut.unlockedCombos.some((c) => c.title === 'Enciclopédia humana sem vida social'),
+    ).toBe(true);
+    for (const attr of maxOut.attributes) {
+      expect(attr.score).toBeGreaterThanOrEqual(0);
+      expect(attr.score).toBeLessThanOrEqual(100);
+    }
+  });
+
+  it('avalia combinações específicas de sequências e prequels e mantém retrocompatibilidade', () => {
+    const skyrimOnly = evaluateLaudo(
+      { 'elder-scrolls': 'beaten' },
+      'Dovahkiin',
+      { 'elder-scrolls:skyrim': 'beaten' },
+    );
+    expect(skyrimOnly.totalSubTouched).toBe(1);
+    expect(skyrimOnly.unlockedCombos.some((c) => c.title === 'Só jogou Skyrim')).toBe(true);
+
+    const elderVeteran = evaluateLaudo(
+      { 'elder-scrolls': 'beaten' },
+      'Veterano de Tamriel',
+      { 'elder-scrolls:skyrim': 'beaten', 'elder-scrolls:morrowind': 'beaten' },
+    );
+    expect(elderVeteran.unlockedCombos.some((c) => c.title === 'Só jogou Skyrim')).toBe(false);
+
+    const dsTrilogy = evaluateLaudo(
+      { 'dark-souls': 'completed' },
+      'Undead',
+      {
+        'dark-souls:ds1': 'completed',
+        'dark-souls:ds2': 'beaten',
+        'dark-souls:ds3': 'completed',
+      },
+    );
+    expect(dsTrilogy.unlockedCombos.some((c) => c.title === 'Sobreviveu a Dark Souls II')).toBe(
+      true,
+    );
+    expect(dsTrilogy.unlockedCombos.some((c) => c.title === 'Trilogia da Dor Completa')).toBe(true);
+
+    const prequelObsessed = evaluateLaudo(
+      {
+        'red-dead': 'beaten',
+        'metal-gear': 'beaten',
+        'batman-arkham': 'beaten',
+        'devil-may-cry': 'beaten',
+      },
+      'Cronologista',
+      {
+        'red-dead:rdr2': 'beaten',
+        'metal-gear:mgs3': 'beaten',
+        'batman-arkham:origins': 'beaten',
+        'devil-may-cry:dmc3': 'beaten',
+      },
+    );
+    expect(
+      prequelObsessed.unlockedCombos.some((c) => c.title === 'Ordem Cronológica Compulsiva'),
+    ).toBe(true);
+  });
+});
