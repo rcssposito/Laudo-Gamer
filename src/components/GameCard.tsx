@@ -122,13 +122,24 @@ export const GameCard = memo(function GameCard({
   const hasSubs = Boolean(subEntries && subEntries.length > 0);
   const isExpanded = hasSubs && (forceExpanded || (localExpanded ?? expandAll));
 
-  let markedSubCount = 0;
+  const totalSubs = subEntries?.length ?? 0;
+  let playedSubCount = 0;
+  let beatenSubCount = 0;
+  let completedSubCount = 0;
   if (subEntries && subSelections) {
     for (const sub of subEntries) {
       const s = subSelections[sub.id];
-      if (s && s !== 'unplayed') markedSubCount += 1;
+      if (s === 'played') playedSubCount += 1;
+      else if (s === 'beaten') beatenSubCount += 1;
+      else if (s === 'completed') completedSubCount += 1;
     }
   }
+  const markedSubCount = playedSubCount + beatenSubCount + completedSubCount;
+  const finishedSubCount = beatenSubCount + completedSubCount;
+  const finishedPct = totalSubs > 0 ? Math.round((finishedSubCount / totalSubs) * 100) : 0;
+  const completedPct = totalSubs > 0 ? (completedSubCount / totalSubs) * 100 : 0;
+  const beatenPct = totalSubs > 0 ? (beatenSubCount / totalSubs) * 100 : 0;
+  const playedPct = totalSubs > 0 ? (playedSubCount / totalSubs) * 100 : 0;
 
   const normalizedQuery = normalizeSearchText(searchQuery);
 
@@ -203,11 +214,36 @@ export const GameCard = memo(function GameCard({
       {/* Expandable Sequels / Prequels Strip */}
       {hasSubs && subEntries && (
         <>
+          <div className="pl-1 border-t border-[#E0D6C3]">
+            <div
+              role="progressbar"
+              aria-valuenow={finishedPct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`Progresso de conclusão em ${game.name}: ${finishedSubCount} de ${totalSubs} zerados (${finishedPct}%)`}
+              title={`${finishedSubCount}/${totalSubs} zerados (${completedSubCount} em 100%, ${beatenSubCount} zerados, ${playedSubCount} só jogados)`}
+              className="h-1 w-full bg-[#E5DCCB]/80 flex overflow-hidden"
+            >
+              <div
+                className="h-full bg-[#9333EA] transition-[width] duration-200"
+                style={{ width: `${completedPct}%` }}
+              />
+              <div
+                className="h-full bg-[#16A34A] transition-[width] duration-200"
+                style={{ width: `${beatenPct}%` }}
+              />
+              <div
+                className="h-full bg-[#D97706]/65 transition-[width] duration-200"
+                style={{ width: `${playedPct}%` }}
+              />
+            </div>
+          </div>
+
           <button
             type="button"
             onClick={() => setLocalExpanded((prev) => !(prev ?? expandAll))}
             aria-expanded={isExpanded}
-            className="w-full pl-3.5 pr-2.5 py-1.5 border-t border-dashed border-[#D3C7B2] bg-[#F3EBD9]/65 hover:bg-[#EDE3D0] flex items-center justify-between gap-2 font-mono text-[10px] font-semibold text-[#5C544B] hover:text-[#1E1B18] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#A81C1C]"
+            className="w-full pl-3.5 pr-2.5 py-1.5 border-t border-black/5 bg-[#F3EBD9]/65 hover:bg-[#EDE3D0] flex items-center justify-between gap-2 font-mono text-[10px] font-semibold text-[#5C544B] hover:text-[#1E1B18] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#A81C1C]"
           >
             <span className="inline-flex items-center gap-1">
               {isExpanded ? (
@@ -217,12 +253,26 @@ export const GameCard = memo(function GameCard({
               )}
               <span>
                 {isExpanded
-                  ? `Ocultar títulos (${markedSubCount}/${subEntries.length})`
+                  ? `Ocultar títulos (${markedSubCount}/${totalSubs})`
                   : markedSubCount > 0
-                    ? `${markedSubCount}/${subEntries.length} títulos marcados`
-                    : `+${subEntries.length} títulos da saga`}
+                    ? `${markedSubCount}/${totalSubs} títulos`
+                    : `+${totalSubs} títulos da saga`}
               </span>
             </span>
+
+            {markedSubCount > 0 && (
+              <span
+                className={`shrink-0 ${
+                  completedSubCount === totalSubs
+                    ? 'text-[#6B21A8] font-bold'
+                    : finishedSubCount > 0
+                      ? 'text-[#166534] font-bold'
+                      : 'text-[#92400E]'
+                }`}
+              >
+                {completedSubCount === totalSubs ? '100% platinado' : `${finishedPct}% zerado`}
+              </span>
+            )}
           </button>
 
           {isExpanded && (
