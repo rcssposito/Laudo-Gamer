@@ -520,4 +520,55 @@ describe('Motor de diagnóstico combinatório', () => {
       }).primaryArchetype.id,
     ).toBe('sommelier-de-pixels');
   });
+
+  it('inclui FIFA / EA Sports FC nas sub-entradas, busca por EA FC e pondera profundidade ao zerar/platinar sequências', () => {
+    const fifaSubs = SUB_ENTRIES_BY_GAME['fifa'] ?? [];
+    expect(fifaSubs).toHaveLength(37);
+    const fifaIds = new Set(fifaSubs.map((s) => s.id));
+    for (const id of [
+      'fifa:fifa-94',
+      'fifa:fifa-98',
+      'fifa:fifa-23',
+      'fifa:street-1',
+      'fifa:ea-fc-24',
+      'fifa:ea-fc-25',
+      'fifa:ea-fc-26',
+      'fifa:ea-fc-27',
+    ]) {
+      expect(fifaIds.has(id)).toBe(true);
+    }
+
+    expect(matchesNormalizedQuery('EA Sports FC 27', normalizeSearchText('eafc 27'))).toBe(true);
+    expect(matchesNormalizedQuery('EA Sports FC 25', normalizeSearchText('ea fc 25'))).toBe(true);
+
+    const getBoletoScore = (res: ReturnType<typeof evaluateLaudo>) =>
+      res.archetypeScores.find((a) => a.archetype.id === 'assinante-de-boleto')?.score ?? 0;
+
+    const singlePlayed = evaluateLaudo(
+      { fifa: 'played' },
+      'Teste FIFA',
+      { 'fifa:ea-fc-25': 'played' },
+    );
+    const multiPlayed = evaluateLaudo(
+      { fifa: 'played' },
+      'Teste FIFA',
+      {
+        'fifa:ea-fc-24': 'played',
+        'fifa:ea-fc-25': 'played',
+        'fifa:ea-fc-26': 'played',
+      },
+    );
+    const multiBeaten = evaluateLaudo(
+      { fifa: 'beaten' },
+      'Teste FIFA',
+      {
+        'fifa:ea-fc-24': 'beaten',
+        'fifa:ea-fc-25': 'beaten',
+        'fifa:ea-fc-26': 'completed',
+      },
+    );
+
+    expect(getBoletoScore(multiPlayed)).toBeGreaterThan(getBoletoScore(singlePlayed));
+    expect(getBoletoScore(multiBeaten)).toBeGreaterThan(getBoletoScore(multiPlayed));
+  });
 });

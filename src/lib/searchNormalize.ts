@@ -24,6 +24,7 @@ export function normalizeSearchText(input: string): string {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/\bgrand theft auto\b/g, 'grand theft auto gta')
+    .replace(/\bea\s+sports\s+fc\b/g, 'ea sports fc eafc')
     .replace(ROMAN_REGEX, (match) => ROMAN_MAP[match] ?? match)
     .replace(/\s+/g, ' ')
     .trim();

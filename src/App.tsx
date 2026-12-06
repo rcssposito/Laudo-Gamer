@@ -152,13 +152,13 @@ export function App() {
     ) => {
       setSelections((prevSel) => {
         const currentParent = prevSel[gameId] ?? 'unplayed';
-        if (newSubState !== 'unplayed') {
+        if (STATE_RANK[newSubState] >= STATE_RANK[prevSubState]) {
           const elevated = maxGameState(currentParent, newSubState);
           if (elevated === currentParent) return prevSel;
           return { ...prevSel, [gameId]: elevated };
         }
 
-        // Sub-entry cleared to 'unplayed'
+        // Sub-entry downgraded or cleared to 'unplayed'
         if (STATE_RANK[currentParent] > STATE_RANK[prevSubState]) {
           return prevSel;
         }
